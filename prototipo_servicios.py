@@ -111,7 +111,7 @@ if "siguiente_codigo" not in st.session_state:
     st.session_state.siguiente_codigo = 1
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Símbolo SILCAB"><path d="M50 7 L87 28 L87 72 L50 93 L13 72 L13 28 Z" fill="#123B78"/><path d="M68 31 C63 24 38 22 31 36 C22 54 68 49 68 65 C68 82 40 82 29 69" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M69 20 L80 20 L80 31" fill="none" stroke="#E5B83F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB con letras S y C en heptágono"><path d="M50 5 L84 20 L96 53 L76 86 L43 96 L12 75 L7 39 Z" fill="#123B78" stroke="#64B5E8" stroke-width="3" stroke-linejoin="round"/><text x="23" y="66" font-family="Arial,sans-serif" font-size="48" font-weight="900" fill="#FFFFFF">S</text><path d="M81 38 C75 30 68 27 60 29 C48 32 44 44 47 57 C50 70 61 76 74 70" fill="none" stroke="#E5B83F" stroke-width="8" stroke-linecap="round"/><path d="M74 70 L82 70" stroke="#E5B83F" stroke-width="8" stroke-linecap="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
     st.markdown("---")
@@ -316,8 +316,8 @@ elif perfil == "Dirección general":
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
-    kpis([("Usuarios", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
-    tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Usuarios", "Catálogo", "Notificaciones"])
+    kpis([("Accesos", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
+    tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
         asignaciones = pd.DataFrame([
