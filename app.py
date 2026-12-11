@@ -143,6 +143,7 @@ def inicializar():
                 fecha TEXT NOT NULL, hora TEXT NOT NULL, motivo TEXT,
                 estado TEXT NOT NULL DEFAULT 'En espera', notas TEXT
             )""")
+        cur.execute("UPDATE citas SET estado='En espera' WHERE LOWER(TRIM(estado))='pendiente'")
         con.commit()
 
 def consultar(sql, params=()):
