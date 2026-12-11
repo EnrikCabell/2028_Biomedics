@@ -22,12 +22,16 @@ st.markdown(f"""
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
 .brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
-.brand-mark {{ width:62px;height:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(145deg,#FFFFFF,#D9EFFB);border:1px solid #8CCBF0;box-shadow:0 7px 18px rgba(0,0,0,.22); }}\n.brand-mark svg {{ width:52px;height:52px;display:block; }}
+.brand-mark {{ width:62px;height:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#FFFFFF;border:1px solid #8CCBF0;box-shadow:0 5px 15px rgba(0,0,0,.20); }}
+.brand-mark svg {{ width:48px;height:48px;display:block; }}
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
-.brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.15px;color:#D9EFFB !important;margin:7px 0 0;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.25); }}
+.brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:23px 26px;border-radius:18px;color:#fff;margin-bottom:20px; }}
 .hero h1 {{ color:white;font-size:38px;font-weight:900;letter-spacing:4px;margin:3px 0 8px 0;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
-.hero p {{ color:#D9EFFB;margin:0;font-size:13px; }}
+.hero > div {{ color:#FFFFFF !important; }}
+.hero h1 {{ color:#FFFFFF !important; }}
+.hero p {{ color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:16px;font-weight:600;line-height:1.55;margin:8px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.35);opacity:1 !important; }}
+
 .section-kicker {{ color:{MID};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 5px; }}
 .panel {{ background:white;border:1px solid #E2E8F0;border-radius:14px;padding:15px 17px;margin-bottom:12px; }}
 .small-muted {{ color:#64748B;font-size:12px; }}
@@ -107,7 +111,7 @@ if "siguiente_codigo" not in st.session_state:
     st.session_state.siguiente_codigo = 1
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB"><defs><linearGradient id="silcabGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64B5E8"/><stop offset="1" stop-color="#123B78"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="none" stroke="#A9C5D9" stroke-width="3"/><path d="M18 50 Q28 28 38 50 T58 50 T78 50" fill="none" stroke="url(#silcabGrad)" stroke-width="7" stroke-linecap="round"/><path d="M50 18 C68 18 78 29 78 40 C78 52 67 57 51 61 C35 65 27 70 27 82 C27 91 37 96 50 96" fill="none" stroke="#123B78" stroke-width="8" stroke-linecap="round"/><circle cx="78" cy="23" r="6" fill="#E5B83F"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Símbolo SILCAB"><path d="M50 7 L87 28 L87 72 L50 93 L13 72 L13 28 Z" fill="#123B78"/><path d="M68 31 C63 24 38 22 31 36 C22 54 68 49 68 65 C68 82 40 82 29 69" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M69 20 L80 20 L80 31" fill="none" stroke="#E5B83F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
     st.markdown("---")
