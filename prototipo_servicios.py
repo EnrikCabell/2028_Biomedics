@@ -73,6 +73,20 @@ h1,h2,h3 {{ color:{NAVY}; }}
   background-color:#FFFFFF !important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill:{NAVY} !important; }}
+/* Código de muestra: texto oscuro sobre bloque claro */
+[data-testid="stSidebar"] [data-testid="stCode"],
+[data-testid="stSidebar"] [data-testid="stCode"] pre,
+[data-testid="stSidebar"] [data-testid="stCode"] code,
+[data-testid="stSidebar"] [data-testid="stCode"] span {{
+  background-color:#FFFFFF !important;
+  color:{NAVY} !important;
+  -webkit-text-fill-color:{NAVY} !important;
+  opacity:1 !important;
+}}
+[data-testid="stSidebar"] [data-testid="stCode"] pre {{
+  border:1px solid #A9C5D9 !important;
+  border-radius:8px !important;
+}}
 footer {{visibility:hidden;}}
 </style>
 """, unsafe_allow_html=True)
