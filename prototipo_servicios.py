@@ -1,6 +1,14 @@
 import streamlit as st
 import pandas as pd
 from datetime import date
+from io import BytesIO
+from html import escape
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import letter, landscape
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
 st.set_page_config(page_title="SILCAB", page_icon="S", layout="wide")
 
@@ -173,6 +181,97 @@ servicios_demo = pd.DataFrame([
     ["SRV-2028-003", "Cliente de ejemplo 2", "Auxiliar auditivo", "Cambio de tubo", "Alberto", "En ejecución"],
 ], columns=["Código", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
 
+def generar_reporte_pdf(registros):
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(
+        buffer, pagesize=landscape(letter),
+        rightMargin=14*mm, leftMargin=14*mm,
+        topMargin=14*mm, bottomMargin=14*mm
+    )
+    styles = getSampleStyleSheet()
+    titulo = ParagraphStyle(
+        "TituloSILCAB", parent=styles["Title"], alignment=TA_CENTER,
+        textColor=colors.HexColor(ROYAL), fontSize=18, leading=22,
+        spaceAfter=5*mm
+    )
+    subtitulo = ParagraphStyle(
+        "SubtituloSILCAB", parent=styles["Normal"], alignment=TA_CENTER,
+        textColor=colors.HexColor("#526477"), fontSize=9, leading=12,
+        spaceAfter=6*mm
+    )
+    etiqueta = ParagraphStyle(
+        "EtiquetaServicio", parent=styles["Heading2"],
+        textColor=colors.HexColor(ROYAL), fontSize=11, leading=14,
+        spaceBefore=2*mm, spaceAfter=2*mm
+    )
+    celda = ParagraphStyle(
+        "CeldaServicio", parent=styles["BodyText"],
+        fontSize=8, leading=10, textColor=colors.HexColor(NAVY)
+    )
+    elementos = [
+        Paragraph("SILCAB", titulo),
+        Paragraph("REPORTE GENERAL DE SERVICIOS", subtitulo),
+        Paragraph(
+            f"Fecha de generación: {date.today().strftime('%d/%m/%Y')} "
+            f" · Total de servicios registrados: {len(registros)}",
+            subtitulo
+        )
+    ]
+    if not registros:
+        elementos.append(Paragraph("No hay servicios registrados en esta sesión.", styles["Normal"]))
+    else:
+        for indice, registro in enumerate(registros):
+            elementos.append(Paragraph(
+                f"Servicio {indice + 1} · {escape(str(registro.get('Código', 'Sin código')))}",
+                etiqueta
+            ))
+            campos = [
+                ("Cliente", "Cliente"),
+                ("Correo", "Correo"),
+                ("Contacto", "Contacto"),
+                ("Empresa", "Empresa"),
+                ("Categoría", "Categoría"),
+                ("Equipo / auxiliar", "Equipo"),
+                ("Número de serie", "Número de serie"),
+                ("Servicio solicitado", "Servicio"),
+                ("Técnico asignado", "Técnico asignado"),
+                ("Estatus", "Estatus"),
+                ("Precio", "Precio"),
+                ("Periodo de entrega", "Periodo de entrega"),
+                ("Recibido por", "Recibido por"),
+                ("Empresa que realiza el servicio", "Empresa que realiza el servicio"),
+                ("Reporte de revisión de ingreso", "Reporte de ingreso"),
+            ]
+            filas = []
+            for etiqueta_campo, clave in campos:
+                valor = registro.get(clave, "")
+                if clave == "Precio":
+                    try:
+                        valor = f"$ {float(valor):,.2f} MXN"
+                    except (TypeError, ValueError):
+                        valor = str(valor or "—")
+                valor = escape(str(valor if valor not in (None, "") else "—")).replace("\n", "<br/>")
+                filas.append([
+                    Paragraph(f"<b>{escape(etiqueta_campo)}</b>", celda),
+                    Paragraph(valor, celda)
+                ])
+            tabla = Table(filas, colWidths=[62*mm, 188*mm], repeatRows=0, hAlign="LEFT")
+            tabla.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#EAF4FC")),
+                ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor(NAVY)),
+                ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#C9D7E3")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ]))
+            elementos.extend([tabla, Spacer(1, 5*mm)])
+    doc.build(elementos)
+    buffer.seek(0)
+    return buffer.getvalue()
+
+
 if perfil == "Recepción":
     header("RECEPCIÓN", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
     kpis([("Aprobados", "08", "+2"), ("Por asignar", "03", "Por asignación"), ("Activos", "24", "En seguimiento")])
@@ -324,6 +423,18 @@ elif perfil == "Dirección general":
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
     kpis([("Accesos", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
+    st.markdown("### Reporte de servicios")
+    registros_reporte = st.session_state.servicios_registrados
+    pdf_reporte = generar_reporte_pdf(registros_reporte)
+    st.download_button(
+        "Descargar reporte de servicios en PDF",
+        data=pdf_reporte,
+        file_name=f"SILCAB_reporte_servicios_{date.today().isoformat()}.pdf",
+        mime="application/pdf",
+        type="primary",
+        use_container_width=True,
+    )
+    st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
