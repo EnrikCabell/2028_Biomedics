@@ -167,7 +167,7 @@ st.session_state.siguiente_pago = max(folios or [0]) + 1
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB con letras S y C, doble contorno y detalle ornamental simétrico"><path d="M50 4 L86.1 21.4 L95.1 59.4 L70.1 89.2 L29.9 89.2 L4.9 59.4 L13.9 21.4 Z" fill="#123B78" stroke="#64B5E8" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 12 L79.2 26.1 L86.5 56.8 L66.2 81 L33.8 81 L13.5 56.8 L20.8 26.1 Z" fill="none" stroke="#E5B83F" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 17 L75.5 29.3 L81.8 56.1 L64.1 77.2 L35.9 77.2 L18.2 56.1 L24.5 29.3 Z" fill="none" stroke="#8CCBF0" stroke-width=".8" stroke-linejoin="round" opacity=".9"/><path d="M50 21 L54 25 L50 29 L46 25 Z" fill="#E5B83F"/><path d="M35 25 H43 M57 25 H65" stroke="#E5B83F" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="74" r="1.8" fill="#E5B83F"/><path d="M40 74 H45 M55 74 H60" stroke="#8CCBF0" stroke-width="1.2" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#FFFFFF" stroke="#092B50" stroke-width=".65" paint-order="stroke fill">S<tspan fill="#E5B83F" stroke="#092B50">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
-    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Administrador"])
+    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Entrega", "Administrador"])
     st.markdown("---")
     st.caption("REGISTROS COMPARTIDOS · BASE DE DATOS")
     st.markdown("**Código de muestra**")
@@ -581,7 +581,7 @@ elif perfil == "Cobranza":
         validado, en_revision, rechazado, saldo, estatus = resumen_pagos(registro)
         registro["Estatus de pago"] = estatus
         guardar_registro(registro)
-    tab_pagos, tab_entrega = st.tabs(["Pagos", "Entrega"])
+    tab_pagos = st.tabs(["Pagos"])[0]
     with tab_pagos:
         datos_cobranza = pd.DataFrame(registros_cobranza)
         kpis([("Servicios consultables", len(datos_cobranza), "Registros disponibles")])
@@ -631,53 +631,57 @@ elif perfil == "Cobranza":
         if resumen:
             st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
         st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Los pagos capturados al entregar el equipo se registran como validados.")
-    with tab_entrega:
-        st.markdown("### Equipos terminados para entrega")
-        listos_entrega = [r for r in registros_cobranza if r.get("Estatus") == "Terminado" and r.get("Estatus de entrega") != "Entregado"]
-        if listos_entrega:
-            df_entrega = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Número de serie": r.get("Número de serie"), "Servicio": r.get("Servicio"), "Estatus": r.get("Estatus"), "Precio": float(r.get("Precio", 0) or 0), "Pagos balance": resumen_pagos(r)[3]} for r in listos_entrega])
-            st.dataframe(df_entrega, use_container_width=True, hide_index=True)
-            cod_entrega = st.selectbox("Código de servicio para entregar", [r.get("Código") for r in listos_entrega], key="codigo_entrega")
-            registro_entrega = next(r for r in listos_entrega if r.get("Código") == cod_entrega)
-            validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(registro_entrega)
-            st.write(f"**Equipo:** {registro_entrega.get('Equipo') or '—'} · **Número de serie:** {registro_entrega.get('Número de serie') or '—'}")
-            st.write(f"**Precio:** $ {float(registro_entrega.get('Precio', 0) or 0):,.2f} · **Pagos validados:** $ {validado:,.2f} · **Pagos balance:** $ {saldo:,.2f}")
-            with st.form(f"form_entrega_{cod_entrega}", border=True):
-                persona_entrega = st.text_input("Persona que entrega el equipo *", value=registro_entrega.get("Entregado por", ""))
-                fecha_entrega = st.date_input("Fecha de entrega", value=date.today(), key=f"fecha_entrega_{cod_entrega}")
-                st.markdown("#### Pago recibido al entregar")
-                importe_entrega = st.number_input("Importe recibido", min_value=0.0, max_value=float(saldo), step=100.0, format="%.2f", help="Registra cero si no se recibió un pago en esta entrega.")
-                metodo_entrega = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"], key=f"metodo_entrega_{cod_entrega}")
-                referencia_entrega = st.text_input("Referencia de operación", key=f"referencia_entrega_{cod_entrega}")
-                comprobante_entrega = st.text_input("Comprobante o referencia", key=f"comprobante_entrega_{cod_entrega}")
-                confirmar_entrega = st.form_submit_button("Registrar entrega y actualizar pago", type="primary", use_container_width=True)
-                if confirmar_entrega:
-                    if not persona_entrega.strip():
-                        st.error("Indica el nombre de la persona que entrega el equipo.")
-                    elif importe_entrega > saldo:
-                        st.error("El importe supera los pagos balance por cubrir.")
-                    else:
-                        registro_entrega["Estatus de entrega"] = "Entregado"
-                        registro_entrega["Entregado por"] = persona_entrega.strip()
-                        registro_entrega["Fecha de entrega"] = fecha_entrega.isoformat()
-                        if importe_entrega > 0:
-                            pago_entrega = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe_entrega), "Método": metodo_entrega, "Fecha": fecha_entrega.isoformat(), "Referencia": referencia_entrega.strip(), "Recibido por": persona_entrega.strip(), "Comprobante": comprobante_entrega.strip(), "Registrado desde": "Entrega", "Validación": "Validado", "Observaciones de Cobranza": "Pago recibido al entregar el equipo."}
-                            registro_entrega.setdefault("Pagos", []).append(pago_entrega)
-                            st.session_state.siguiente_pago += 1
-                        _, _, _, saldo_actualizado, estatus_actualizado = resumen_pagos(registro_entrega)
-                        registro_entrega["Estatus de pago"] = estatus_actualizado
-                        guardar_registro(registro_entrega)
-                        st.success(f"Entrega del servicio {cod_entrega} registrada. Estatus de pago: {estatus_actualizado}.")
-                        st.rerun()
-        else:
-            st.info("No hay equipos con estatus Terminado disponibles para entrega.")
-        entregas_realizadas = [r for r in registros_cobranza if r.get("Estatus de entrega") == "Entregado"]
-        st.markdown("### Entregas realizadas")
-        if entregas_realizadas:
-            tabla_entregas = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Entregado por": r.get("Entregado por", "—"), "Fecha de entrega": r.get("Fecha de entrega", "—"), "Estatus de pago": resumen_pagos(r)[4], "Pagos balance": resumen_pagos(r)[3]} for r in entregas_realizadas])
-            st.dataframe(tabla_entregas, use_container_width=True, hide_index=True)
-        else:
-            st.info("Todavía no hay entregas registradas.")
+
+elif perfil == "Entrega":
+    registros_entrega = st.session_state.servicios_registrados
+    header("ENTREGA", "Entrega de equipos", "Registro independiente de entrega de equipos terminados y pagos recibidos en ventanilla.")
+st.markdown("### Equipos terminados para entrega")
+    listos_entrega = [r for r in registros_entrega if r.get("Estatus") == "Terminado" and r.get("Estatus de entrega") != "Entregado"]
+    if listos_entrega:
+        df_entrega = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Número de serie": r.get("Número de serie"), "Servicio": r.get("Servicio"), "Estatus": r.get("Estatus"), "Precio": float(r.get("Precio", 0) or 0), "Pagos balance": resumen_pagos(r)[3]} for r in listos_entrega])
+        st.dataframe(df_entrega, use_container_width=True, hide_index=True)
+        cod_entrega = st.selectbox("Código de servicio para entregar", [r.get("Código") for r in listos_entrega], key="codigo_entrega")
+        registro_entrega = next(r for r in listos_entrega if r.get("Código") == cod_entrega)
+        validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(registro_entrega)
+        st.write(f"**Equipo:** {registro_entrega.get('Equipo') or '—'} · **Número de serie:** {registro_entrega.get('Número de serie') or '—'}")
+        st.write(f"**Precio:** $ {float(registro_entrega.get('Precio', 0) or 0):,.2f} · **Pagos validados:** $ {validado:,.2f} · **Pagos balance:** $ {saldo:,.2f}")
+        with st.form(f"form_entrega_{cod_entrega}", border=True):
+            persona_entrega = st.text_input("Persona que entrega el equipo *", value=registro_entrega.get("Entregado por", ""))
+            fecha_entrega = st.date_input("Fecha de entrega", value=date.today(), key=f"fecha_entrega_{cod_entrega}")
+            st.markdown("#### Pago recibido al entregar")
+            importe_entrega = st.number_input("Importe recibido", min_value=0.0, max_value=float(saldo), step=100.0, format="%.2f", help="Registra cero si no se recibió un pago en esta entrega.")
+            metodo_entrega = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"], key=f"metodo_entrega_{cod_entrega}")
+            referencia_entrega = st.text_input("Referencia de operación", key=f"referencia_entrega_{cod_entrega}")
+            comprobante_entrega = st.text_input("Comprobante o referencia", key=f"comprobante_entrega_{cod_entrega}")
+            confirmar_entrega = st.form_submit_button("Registrar entrega y actualizar pago", type="primary", use_container_width=True)
+            if confirmar_entrega:
+                if not persona_entrega.strip():
+                    st.error("Indica el nombre de la persona que entrega el equipo.")
+                elif importe_entrega > saldo:
+                    st.error("El importe supera los pagos balance por cubrir.")
+                else:
+                    registro_entrega["Estatus de entrega"] = "Entregado"
+                    registro_entrega["Entregado por"] = persona_entrega.strip()
+                    registro_entrega["Fecha de entrega"] = fecha_entrega.isoformat()
+                    if importe_entrega > 0:
+                        pago_entrega = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe_entrega), "Método": metodo_entrega, "Fecha": fecha_entrega.isoformat(), "Referencia": referencia_entrega.strip(), "Recibido por": persona_entrega.strip(), "Comprobante": comprobante_entrega.strip(), "Registrado desde": "Entrega", "Validación": "Validado", "Observaciones de Cobranza": "Pago recibido al entregar el equipo."}
+                        registro_entrega.setdefault("Pagos", []).append(pago_entrega)
+                        st.session_state.siguiente_pago += 1
+                    _, _, _, saldo_actualizado, estatus_actualizado = resumen_pagos(registro_entrega)
+                    registro_entrega["Estatus de pago"] = estatus_actualizado
+                    guardar_registro(registro_entrega)
+                    st.success(f"Entrega del servicio {cod_entrega} registrada. Estatus de pago: {estatus_actualizado}.")
+                    st.rerun()
+    else:
+        st.info("No hay equipos con estatus Terminado disponibles para entrega.")
+    entregas_realizadas = [r for r in registros_entrega if r.get("Estatus de entrega") == "Entregado"]
+    st.markdown("### Entregas realizadas")
+    if entregas_realizadas:
+        tabla_entregas = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Entregado por": r.get("Entregado por", "—"), "Fecha de entrega": r.get("Fecha de entrega", "—"), "Estatus de pago": resumen_pagos(r)[4], "Pagos balance": resumen_pagos(r)[3]} for r in entregas_realizadas])
+        st.dataframe(tabla_entregas, use_container_width=True, hide_index=True)
+    else:
+        st.info("Todavía no hay entregas registradas.")
+
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
@@ -694,7 +698,7 @@ else:
         use_container_width=True,
     )
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
-    st.caption("El registro de entrega y los pagos asociados se gestionan desde la pestaña Entrega de Cobranza para conservar la trazabilidad de quien entrega cada equipo.")
+    st.caption("La entrega de equipos se gestiona desde el perfil independiente Entrega. Cobranza conserva la revisión y validación de pagos.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
@@ -706,7 +710,7 @@ else:
         st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
-        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta, validación y rechazo de pagos"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
+        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta, validación y rechazo de pagos"], ["Entrega", "Consulta de equipos terminados, registro de entrega y cobro al entregar"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
         usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])
         st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
         st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
