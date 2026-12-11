@@ -638,13 +638,54 @@ elif perfil == "Entrega":
     st.markdown("### Equipos terminados para entrega")
     listos_entrega = [r for r in registros_entrega if r.get("Estatus") == "Terminado" and r.get("Estatus de entrega") != "Entregado"]
     if listos_entrega:
-        df_entrega = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Número de serie": r.get("Número de serie"), "Servicio": r.get("Servicio"), "Estatus": r.get("Estatus"), "Precio": float(r.get("Precio", 0) or 0), "Pagos balance": resumen_pagos(r)[3]} for r in listos_entrega])
-        st.dataframe(df_entrega, use_container_width=True, hide_index=True)
+        filas_entrega = []
+        for r in listos_entrega:
+            validado, en_revision, rechazado, saldo, estatus_pago = resumen_pagos(r)
+            filas_entrega.append({
+                "Código de servicio": r.get("Código"),
+                "Cliente": r.get("Cliente"),
+                "Equipo": r.get("Equipo"),
+                "Número de serie": r.get("Número de serie"),
+                "Servicio": r.get("Servicio"),
+                "Estatus del servicio": r.get("Estatus"),
+                "Precio del servicio": float(r.get("Precio", 0) or 0),
+                "Pagos validados": validado,
+                "Pagos en revisión": en_revision,
+                "Pagos rechazados": rechazado,
+                "Saldo por cubrir": saldo,
+                "ESTATUS DEL PAGO": estatus_pago,
+            })
+        df_entrega = pd.DataFrame(filas_entrega)
+        st.dataframe(
+            df_entrega,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "Precio del servicio": st.column_config.NumberColumn(format="$ %.2f"),
+                "Pagos validados": st.column_config.NumberColumn(format="$ %.2f"),
+                "Pagos en revisión": st.column_config.NumberColumn(format="$ %.2f"),
+                "Pagos rechazados": st.column_config.NumberColumn(format="$ %.2f"),
+                "Saldo por cubrir": st.column_config.NumberColumn(format="$ %.2f"),
+                "ESTATUS DEL PAGO": st.column_config.TextColumn(help="Se calcula únicamente con pagos validados por Cobranza o recibidos al entregar."),
+            },
+        )
         cod_entrega = st.selectbox("Código de servicio para entregar", [r.get("Código") for r in listos_entrega], key="codigo_entrega")
         registro_entrega = next(r for r in listos_entrega if r.get("Código") == cod_entrega)
         validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(registro_entrega)
         st.write(f"**Equipo:** {registro_entrega.get('Equipo') or '—'} · **Número de serie:** {registro_entrega.get('Número de serie') or '—'}")
-        st.write(f"**Precio:** $ {float(registro_entrega.get('Precio', 0) or 0):,.2f} · **Pagos validados:** $ {validado:,.2f} · **Pagos balance:** $ {saldo:,.2f}")
+        st.markdown("### ESTATUS DEL PAGO")
+        c_pago1, c_pago2, c_pago3 = st.columns(3)
+        c_pago1.metric("Precio del servicio", f"$ {float(registro_entrega.get('Precio', 0) or 0):,.2f}")
+        c_pago2.metric("Pagos validados", f"$ {validado:,.2f}")
+        c_pago3.metric("Saldo por cubrir", f"$ {saldo:,.2f}")
+        if estatus_pago == "Liquidado":
+            st.success("PAGO LIQUIDADO · No existe saldo por cubrir.")
+        elif estatus_pago == "Pago parcial":
+            st.warning(f"PAGO PARCIAL · Falta cubrir $ {saldo:,.2f}.")
+        else:
+            st.error(f"NO PAGADO · Saldo por cubrir: $ {saldo:,.2f}.")
+        if revision > 0 or rechazado > 0:
+            st.caption(f"Importes adicionales: en revisión $ {revision:,.2f} · rechazados $ {rechazado:,.2f}. Estos importes no reducen el saldo hasta ser validados.")
         with st.form(f"form_entrega_{cod_entrega}", border=True):
             persona_entrega = st.text_input("Persona que entrega el equipo *", value=registro_entrega.get("Entregado por", ""))
             fecha_entrega = st.date_input("Fecha de entrega", value=date.today(), key=f"fecha_entrega_{cod_entrega}")
@@ -677,7 +718,16 @@ elif perfil == "Entrega":
     entregas_realizadas = [r for r in registros_entrega if r.get("Estatus de entrega") == "Entregado"]
     st.markdown("### Entregas realizadas")
     if entregas_realizadas:
-        tabla_entregas = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Entregado por": r.get("Entregado por", "—"), "Fecha de entrega": r.get("Fecha de entrega", "—"), "Estatus de pago": resumen_pagos(r)[4], "Pagos balance": resumen_pagos(r)[3]} for r in entregas_realizadas])
+        tabla_entregas = pd.DataFrame([{
+            "Código de servicio": r.get("Código"),
+            "Cliente": r.get("Cliente"),
+            "Equipo": r.get("Equipo"),
+            "Entregado por": r.get("Entregado por", "—"),
+            "Fecha de entrega": r.get("Fecha de entrega", "—"),
+            "ESTATUS DEL PAGO": resumen_pagos(r)[4],
+            "Pagos validados": resumen_pagos(r)[0],
+            "Saldo por cubrir": resumen_pagos(r)[3],
+        } for r in entregas_realizadas])
         st.dataframe(tabla_entregas, use_container_width=True, hide_index=True)
     else:
         st.info("Todavía no hay entregas registradas.")
