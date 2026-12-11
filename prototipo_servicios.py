@@ -1,5 +1,8 @@
 import streamlit as st
 import pandas as pd
+import sqlite3
+import json
+import os
 from datetime import date
 from io import BytesIO
 from html import escape
@@ -120,19 +123,53 @@ if "demo_comments" not in st.session_state:
     st.session_state.demo_comments = {"Gerencia": "", "Dirección general": ""}
 if "conteo_asignaciones" not in st.session_state:
     st.session_state.conteo_asignaciones = {}
-if "servicios_registrados" not in st.session_state:
-    st.session_state.servicios_registrados = []
-if "siguiente_codigo" not in st.session_state:
-    st.session_state.siguiente_codigo = 1
-if "siguiente_pago" not in st.session_state:
-    st.session_state.siguiente_pago = 1
+DB_PATH = os.environ.get("SILCAB_DB_PATH", "silcab.db")
+
+def conectar_db():
+    conn = sqlite3.connect(DB_PATH, timeout=20)
+    conn.execute("""CREATE TABLE IF NOT EXISTS servicios (
+        codigo TEXT PRIMARY KEY,
+        datos TEXT NOT NULL,
+        actualizado TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
+    return conn
+
+def cargar_registros():
+    with conectar_db() as conn:
+        filas = conn.execute("SELECT datos FROM servicios ORDER BY codigo DESC").fetchall()
+    return [json.loads(fila[0]) for fila in filas]
+
+def guardar_registro(registro):
+    with conectar_db() as conn:
+        conn.execute(
+            "INSERT INTO servicios(codigo, datos, actualizado) VALUES (?, ?, CURRENT_TIMESTAMP) "
+            "ON CONFLICT(codigo) DO UPDATE SET datos=excluded.datos, actualizado=CURRENT_TIMESTAMP",
+            (registro["Código"], json.dumps(registro, ensure_ascii=False))
+        )
+
+def guardar_todos(registros):
+    with conectar_db() as conn:
+        conn.executemany(
+            "INSERT INTO servicios(codigo, datos, actualizado) VALUES (?, ?, CURRENT_TIMESTAMP) "
+            "ON CONFLICT(codigo) DO UPDATE SET datos=excluded.datos, actualizado=CURRENT_TIMESTAMP",
+            [(r["Código"], json.dumps(r, ensure_ascii=False)) for r in registros]
+        )
+
+# Cada vista lee la misma base de datos al iniciar una ejecución de Streamlit.
+st.session_state.servicios_registrados = cargar_registros()
+st.session_state.siguiente_codigo = max(
+    [int(str(r.get("Código", "SRV-2028-000")).split("-")[-1]) for r in st.session_state.servicios_registrados] or [0]
+) + 1
+folios = [int(str(p.get("Folio de pago", "PAG-0000")).split("-")[-1])
+          for r in st.session_state.servicios_registrados for p in r.get("Pagos", [])]
+st.session_state.siguiente_pago = max(folios or [0]) + 1
 
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB con letras S y C, doble contorno y detalle ornamental simétrico"><path d="M50 4 L86.1 21.4 L95.1 59.4 L70.1 89.2 L29.9 89.2 L4.9 59.4 L13.9 21.4 Z" fill="#123B78" stroke="#64B5E8" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 12 L79.2 26.1 L86.5 56.8 L66.2 81 L33.8 81 L13.5 56.8 L20.8 26.1 Z" fill="none" stroke="#E5B83F" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 17 L75.5 29.3 L81.8 56.1 L64.1 77.2 L35.9 77.2 L18.2 56.1 L24.5 29.3 Z" fill="none" stroke="#8CCBF0" stroke-width=".8" stroke-linejoin="round" opacity=".9"/><path d="M50 21 L54 25 L50 29 L46 25 Z" fill="#E5B83F"/><path d="M35 25 H43 M57 25 H65" stroke="#E5B83F" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="74" r="1.8" fill="#E5B83F"/><path d="M40 74 H45 M55 74 H60" stroke="#8CCBF0" stroke-width="1.2" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#FFFFFF" stroke="#092B50" stroke-width=".65" paint-order="stroke fill">S<tspan fill="#E5B83F" stroke="#092B50">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Administrador"])
     st.markdown("---")
-    st.caption("PROTOTIPO VISUAL · DATOS FICTICIOS")
+    st.caption("REGISTROS COMPARTIDOS · BASE DE DATOS")
     st.markdown("**Código de muestra**")
     st.code("SRV-2028-001")
     st.markdown("---")
@@ -339,7 +376,8 @@ if perfil == "Recepción":
                     "Recibido por": recibido,
                     "Empresa que realiza el servicio": empresa_servicio,
                 }
-                st.session_state.servicios_registrados.insert(0, registro)
+                guardar_registro(registro)
+                st.session_state.servicios_registrados = cargar_registros()
                 st.session_state.ultimo_registro = registro
 
     if "ultimo_registro" in st.session_state:
@@ -393,45 +431,49 @@ if perfil == "Recepción":
                     pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Validación": "En espera de revisión", "Observaciones de Cobranza": ""}
                     st.session_state.siguiente_pago += 1
                     registro_pago.setdefault("Pagos", []).append(pago)
+                    guardar_registro(registro_pago)
                     st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
     else:
         st.info("No hay servicios de auxiliares auditivos registrados para capturar pagos.")
 
 elif perfil == "Laboratorio":
-    header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
-    kpis([("Asignados a mi acceso", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes en espera")])
-    st.markdown("### Servicio asignado · SRV-2028-001")
-    a, b = st.columns([1.2, 1])
-    with a:
-        with st.container(border=True):
-            st.markdown("**Datos del servicio**")
-            st.write("**Cliente:** Cliente de ejemplo")
-            st.write("**Equipo / auxiliar:** Auxiliar auditivo")
-            st.write("**Número de serie:** AUX-00125")
-            st.write("**Servicio solicitado:** Reparación sencilla")
-            st.write("**Revisión de ingreso:** Se recibe equipo para diagnóstico. Datos ilustrativos.")
-            st.write("**Periodo de entrega:** 5 días hábiles")
-            st.write("**Recibido por:** Recepción")
-            st.write("**Empresa que realiza el servicio:** BIOMEDICS")
-            st.write("**Asignación automática:** Técnico A")
-    with b:
-        with st.container(border=True):
-            st.markdown("**Actualizar estatus**")
-            st.session_state.demo_status = st.selectbox("Estatus actual", ["Recibido", "En diagnóstico", "En reparación", "En espera de refacciones", "En mantenimiento", "En calibración", "En pruebas", "Terminado"], index=["Recibido", "En diagnóstico", "En reparación", "En espera de refacciones", "En mantenimiento", "En calibración", "En pruebas", "Terminado"].index(st.session_state.demo_status))
-            st.info(f"Estatus seleccionado: **{st.session_state.demo_status}**")
-            st.caption("La versión conectada registrará usuario, fecha y hora de cada cambio.")
-    st.markdown("### Reportes del servicio")
-    r1, r2 = st.columns(2)
-    with r1:
-        st.text_area("Reporte inicial", placeholder="Diagnóstico, pruebas realizadas y hallazgos...", height=125)
-        st.text_area("Reporte de progresión", placeholder="Avances, actividades y asuntos en espera...", height=125)
-    with r2:
-        st.text_area("Reporte de cierre", placeholder="Trabajo realizado, resultados y recomendaciones...", height=125)
-        st.text_area("Especificaciones del servicio", placeholder="Parámetros y detalles técnicos...", height=125)
-    st.text_area("Comentarios generales", placeholder="Observaciones adicionales...")
-    st.button("Vista previa de actualización", type="primary", use_container_width=True)
-    st.caption("Los reportes son demostrativos: todavía no guardan información en una base de datos.")
-
+    header("LABORATORIO", "Bandeja de laboratorio", "Servicios asignados al personal técnico. La información procede de los registros de Recepción.")
+    registros_lab = st.session_state.servicios_registrados
+    if registros_lab:
+        tecnicos = sorted({r.get("Técnico asignado", "") for r in registros_lab if r.get("Técnico asignado")})
+        tecnico_actual = st.selectbox("Técnico", tecnicos)
+        asignados = [r for r in registros_lab if r.get("Técnico asignado") == tecnico_actual]
+        kpis([("Asignados", len(asignados), "Registros reales"), ("En proceso", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in asignados), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in asignados), "Cerrados")])
+        opciones_reg = {f'{r.get("Código")} · {r.get("Cliente")} · {r.get("Servicio")}': r for r in asignados}
+        if opciones_reg:
+            seleccion = st.selectbox("Servicio asignado", list(opciones_reg), key="lab_servicio")
+            registro_lab = opciones_reg[seleccion]
+            with st.container(border=True):
+                st.markdown("**Datos del servicio**")
+                for campo in ["Código", "Cliente", "Categoría", "Equipo", "Número de serie", "Servicio", "Reporte de ingreso", "Periodo de entrega", "Recibido por", "Empresa que realiza el servicio", "Técnico asignado"]:
+                    st.write(f'**{campo}:** {registro_lab.get(campo) or "—"}')
+            estatuses = ["Recibido", "En diagnóstico", "En reparación", "En espera de refacciones", "En mantenimiento", "En calibración", "En pruebas", "Terminado"]
+            estatus_actual = registro_lab.get("Estatus", "Recibido")
+            if estatus_actual not in estatuses:
+                estatuses.insert(0, estatus_actual)
+            nuevo_estatus = st.selectbox("Estatus del servicio", estatuses, index=estatuses.index(estatus_actual), key=f'estatus_{registro_lab["Código"]}')
+            with st.form(f'form_reportes_{registro_lab["Código"]}', border=True):
+                reporte_inicial = st.text_area("Reporte inicial", value=registro_lab.get("Reporte inicial", ""), height=100)
+                reporte_progresion = st.text_area("Reporte de progresión", value=registro_lab.get("Reporte de progresión", ""), height=100)
+                reporte_cierre = st.text_area("Reporte de cierre", value=registro_lab.get("Reporte de cierre", ""), height=100)
+                especificaciones = st.text_area("Especificaciones del servicio", value=registro_lab.get("Especificaciones", ""), height=100)
+                comentarios = st.text_area("Comentarios generales", value=registro_lab.get("Comentarios laboratorio", ""))
+                guardar_lab = st.form_submit_button("Guardar actualización del servicio", type="primary", use_container_width=True)
+                if guardar_lab:
+                    registro_lab.update({"Estatus": nuevo_estatus, "Reporte inicial": reporte_inicial, "Reporte de progresión": reporte_progresion, "Reporte de cierre": reporte_cierre, "Especificaciones": especificaciones, "Comentarios laboratorio": comentarios})
+                    guardar_registro(registro_lab)
+                    st.success("La actualización quedó guardada y estará disponible en las demás vistas.")
+                    st.rerun()
+        else:
+            st.info("Este técnico todavía no tiene servicios asignados.")
+    else:
+        kpis([("Asignados", 0, "Sin registros")])
+        st.info("No hay servicios registrados para asignación.")
     st.markdown("### Registrar pago recibido por técnico")
     pagos_tecnico = [r for r in st.session_state.servicios_registrados if r.get("Categoría") == "Equipo audiológico"]
     if pagos_tecnico:
@@ -454,44 +496,50 @@ elif perfil == "Laboratorio":
                     st.error("Indica quién recibió el pago.")
                 else:
                     pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Validación": "En espera de revisión", "Observaciones de Cobranza": ""}
-                    st.session_state.siguiente_pago += 1
                     registro_tecnico.setdefault("Pagos", []).append(pago)
+                    guardar_registro(registro_tecnico)
                     st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
     else:
         st.info("No hay servicios de equipo audiológico registrados para capturar pagos.")
 
 elif perfil == "Gerencia":
-    header("GERENCIA", "Supervisión de gerencia", "Consulta de asignaciones y reportes. La casilla acredita conocimiento; no autoriza ni detiene la ejecución.")
-    kpis([("Servicios registrados", "128", "Total de muestra"), ("En ejecución", "22", "Activos"), ("Por revisar", "06", "Sin constancia")])
-    st.markdown("### Asignaciones y servicios")
-    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
-    with st.container(border=True):
-        st.markdown("### Detalle · SRV-2028-001")
-        st.write("Cliente: Cliente de ejemplo · Auxiliar auditivo · Reparación sencilla")
-        st.write("Técnico asignado: Técnico A · Entrega estimada: 5 días hábiles")
-        st.write("Reporte inicial: Disponible · Progresión: En actualización · Cierre: En espera")
-        st.checkbox("He revisado este registro y estoy enterado.", key="demo_ack_gerencia")
-        st.session_state.demo_comments["Gerencia"] = st.text_area("Comentarios generales", value=st.session_state.demo_comments["Gerencia"], placeholder="Anota observaciones que consideres pertinentes...")
-        st.button("Vista previa de constancia", type="primary", use_container_width=True)
-    st.info("La asignación se notifica automáticamente a gerencia por correo. La confirmación es evidencia de revisión, no un requisito para que el técnico comience.")
+    header("GERENCIA", "Asignaciones y supervisión", "Consulta todos los servicios registrados y su técnico responsable.")
+    registros_gerencia = st.session_state.servicios_registrados
+    kpis([("Servicios registrados", len(registros_gerencia), "Base compartida"), ("En ejecución", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_gerencia), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in registros_gerencia), "Cerrados")])
+    if registros_gerencia:
+        tabla_gerencia = pd.DataFrame(registros_gerencia)
+        columnas = [c for c in ["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus", "Periodo de entrega"] if c in tabla_gerencia.columns]
+        st.dataframe(tabla_gerencia[columnas], use_container_width=True, hide_index=True)
+        codigo_gerencia = st.selectbox("Consultar asignación", [r["Código"] for r in registros_gerencia], key="gerencia_codigo")
+        detalle = next(r for r in registros_gerencia if r["Código"] == codigo_gerencia)
+        with st.container(border=True):
+            for campo in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre", "Periodo de entrega"]:
+                st.write(f'**{campo}:** {detalle.get(campo) or "—"}')
+            st.checkbox("He revisado este registro y estoy enterado.", key=f'ack_gerencia_{codigo_gerencia}')
+            comentario = st.text_area("Comentarios de Gerencia", value=detalle.get("Comentarios Gerencia", ""), key=f'comentario_gerencia_{codigo_gerencia}')
+            if st.button("Guardar comentarios de Gerencia", type="primary", key=f'guardar_gerencia_{codigo_gerencia}'):
+                detalle["Comentarios Gerencia"] = comentario
+                guardar_registro(detalle)
+                st.success("Comentario guardado.")
+    else:
+        st.info("No hay servicios registrados para consulta.")
 
 elif perfil == "Dirección general":
-    header("DIRECCIÓN GENERAL", "Consulta de dirección general", "Vista de supervisión y consulta de todos los servicios. No permite modificar registros ni asignaciones.")
-    kpis([("Servicios totales", "128", "Histórico de muestra"), ("Terminados", "94", "73%"), ("En ejecución", "22", "17%"), ("Por asignar", "12", "9%")])
-    st.markdown("### Tablero general")
-    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
-    with st.expander("Detalle del servicio SRV-2028-001", expanded=True):
-        st.write("**Cliente:** Cliente de ejemplo")
-        st.write("**Equipo:** Auxiliar auditivo · **Serial:** AUX-00125")
-        st.write("**Servicio:** Reparación sencilla · **Técnico:** Técnico A")
-        st.write("**Estatus:** " + st.session_state.demo_status)
-        st.write("**Reporte inicial:** Disponible · **Progresión:** En actualización · **Cierre:** En espera")
-    with st.container(border=True):
-        st.markdown("### Constancia de conocimiento")
-        st.checkbox("He revisado este servicio y estoy enterado.", key="demo_ack_direccion")
-        st.session_state.demo_comments["Dirección general"] = st.text_area("Comentarios generales", value=st.session_state.demo_comments["Dirección general"], placeholder="Comentarios de dirección general...")
-        st.button("Vista previa de constancia", type="primary", use_container_width=True)
-    st.caption("Dirección general puede consultar y dejar constancia de conocimiento y comentarios. No altera el trabajo del laboratorio.")
+    header("DIRECCIÓN GENERAL", "Consulta general de servicios", "Tablero actualizado a partir de los registros compartidos.")
+    registros_direccion = st.session_state.servicios_registrados
+    kpis([("Servicios totales", len(registros_direccion), "Base compartida"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in registros_direccion), "Cerrados"), ("En ejecución", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_direccion), "Activos")])
+    if registros_direccion:
+        df_direccion = pd.DataFrame(registros_direccion)
+        columnas = [c for c in ["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus", "Precio", "Estatus de entrega", "Estatus de pago"] if c in df_direccion.columns]
+        st.dataframe(df_direccion[columnas], use_container_width=True, hide_index=True)
+        codigo_dir = st.selectbox("Consultar servicio", [r["Código"] for r in registros_direccion], key="direccion_codigo")
+        detalle_dir = next(r for r in registros_direccion if r["Código"] == codigo_dir)
+        with st.expander(f'Detalle del servicio {codigo_dir}', expanded=True):
+            for campo in ["Cliente", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre"]:
+                st.write(f'**{campo}:** {detalle_dir.get(campo) or "—"}')
+    else:
+        st.info("No hay servicios registrados para consulta.")
+    st.caption("Vista de consulta; los cambios operativos se realizan desde el área responsable.")
 
 elif perfil == "Cobranza":
     header("COBRANZA", "Revisión y conciliación de pagos", "Consulta los servicios y valida o rechaza los pagos registrados por Recepción y los técnicos.")
@@ -515,13 +563,13 @@ elif perfil == "Cobranza":
         with st.container(border=True):
             for campo in columnas_cobranza:
                 st.write(f"**{campo}:** {detalle_cobranza.get(campo, '—')}")
-    st.markdown("### Movimientos de pago")
+    st.markdown("### Transacciones de pago")
     movimientos = [(reg, pago) for reg in st.session_state.servicios_registrados for pago in reg.get("Pagos", [])]
     if movimientos:
         filas = [{"Folio": p.get("Folio de pago"), "Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe": p.get("Importe"), "Método": p.get("Método"), "Fecha": p.get("Fecha"), "Recibido por": p.get("Recibido por"), "Área": p.get("Registrado desde"), "Validación": p.get("Validación")} for reg, p in movimientos]
         st.dataframe(pd.DataFrame(filas), use_container_width=True, hide_index=True)
     else:
-        st.info("Todavía no hay movimientos de pago registrados.")
+        st.info("Todavía no hay transacciones de pago registradas.")
     pagos_en_espera = [(reg, p) for reg, p in movimientos if p.get("Validación") == "En espera de revisión"]
     if pagos_en_espera:
         folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pagos_en_espera])
@@ -536,17 +584,18 @@ elif perfil == "Cobranza":
             if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
                 pago_revision["Validación"] = decision
                 pago_revision["Observaciones de Cobranza"] = observacion.strip()
+                guardar_registro(registro_revision)
                 st.success(f"Revisión guardada para {folio}.")
     else:
         st.info("No hay pagos en espera de revisión.")
-    st.markdown("### Saldos por servicio")
+    st.markdown("### Pagos balance por servicio")
     resumen = []
     for reg in st.session_state.servicios_registrados:
         validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
         resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Saldo por cubrir": saldo, "Estatus": estatus})
     if resumen:
         st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
-    st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Solo los movimientos validados se consideran pagos efectivos.")
+    st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Solo las transacciones validadas se consideran pagos efectivos.")
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
