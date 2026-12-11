@@ -26,11 +26,11 @@ st.markdown(f"""
 .brand-mark svg {{ width:48px;height:48px;display:block; }}
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
 .brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
-.hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:23px 26px;border-radius:18px;color:#fff;margin-bottom:20px; }}
-.hero h1 {{ color:white;font-size:38px;font-weight:900;letter-spacing:4px;margin:3px 0 8px 0;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
+.hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16); }}
+.hero h1 {{ color:white;font-size:40px;font-weight:900;letter-spacing:6px;margin:5px 0 7px;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
 .hero > div {{ color:#FFFFFF !important; }}
 .hero h1 {{ color:#FFFFFF !important; }}
-.hero p {{ color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:16px;font-weight:600;line-height:1.55;margin:8px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.35);opacity:1 !important; }}
+.hero p {{ color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:15px;font-weight:600;line-height:1.55;margin:9px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.35);opacity:1 !important; }}
 
 .section-kicker {{ color:{MID};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 5px; }}
 .panel {{ background:white;border:1px solid #E2E8F0;border-radius:14px;padding:15px 17px;margin-bottom:12px; }}
@@ -92,6 +92,13 @@ h1,h2,h3 {{ color:{NAVY}; }}
   border-radius:8px !important;
 }}
 footer {{visibility:hidden;}}
+.hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
+.hero-ornament span {{ display:block;width:48px;height:1.5px;background:linear-gradient(90deg,transparent,{SKY}); }}
+.hero-ornament span:last-child {{ transform:scaleX(-1); }}
+.hero-ornament i {{ display:block;width:8px;height:8px;background:{GOLD};transform:rotate(45deg);border:1px solid #F7E3A1; }}
+.hero::before,.hero::after {{ content:"";position:absolute;width:78px;height:78px;border:1px solid rgba(140,203,240,.22);transform:rotate(45deg); }}
+.hero::before {{ left:-43px;top:-43px; }}
+.hero::after {{ right:-43px;bottom:-43px; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -124,8 +131,9 @@ with st.sidebar:
 
 st.markdown(f"""
 <div class="hero">
-  <div style="font-size:11px;letter-spacing:2px;color:#BBDDF4;font-weight:700">PLATAFORMA DE GESTIÓN</div>
+  <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
   <h1>SILCAB</h1>
+  <div class="hero-ornament"><span></span><i></i><span></span></div>
   <p>Control y seguimiento de servicios · Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
 </div>
 """, unsafe_allow_html=True)
@@ -248,7 +256,7 @@ if perfil == "Recepción":
 
 elif perfil == "Laboratorio":
     header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
-    kpis([("Asignados a mi usuario", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
+    kpis([("Asignados a mi acceso", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
     st.markdown("### Servicio asignado · SRV-2028-001")
     a, b = st.columns([1.2, 1])
     with a:
