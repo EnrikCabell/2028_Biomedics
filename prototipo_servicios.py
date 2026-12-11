@@ -35,13 +35,17 @@ st.markdown(f"""
 div[data-testid="stMetric"] {{ background:white;border:1px solid #E2E8F0;padding:13px 15px;border-radius:13px; }}
 .stButton button[kind="primary"] {{ background:{ROYAL};border-color:{ROYAL}; }}
 h1,h2,h3 {{ color:{NAVY}; }}
-/* Contraste accesible en formularios, tablas y mensajes */
+/* Contraste: texto oscuro sobre superficies claras */
 .stButton button {{ color:{NAVY} !important; font-weight:700; }}
 .stButton button[kind="primary"] {{ color:#FFFFFF !important; background:{ROYAL} !important; border-color:{ROYAL} !important; }}
 [data-testid="stAlert"] {{ background:#EAF4FC !important; color:{NAVY} !important; border:1px solid #B9D9EF !important; }}
 [data-testid="stAlert"] p, [data-testid="stAlert"] div {{ color:{NAVY} !important; }}
 [data-testid="stDataFrame"], [data-testid="stDataEditor"] {{ color:{NAVY} !important; }}
-[data-testid="stWidgetLabel"] p, label, .stMarkdown p {{ color:#243B53; }}
+[data-testid="stWidgetLabel"] p, label, .stMarkdown p {{ color:#243B53 !important; }}
+[data-baseweb="input"] input, [data-baseweb="textarea"] textarea,
+[data-baseweb="select"] *, [data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input {{ color:{NAVY} !important; }}
+[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea {{ background:#FFFFFF !important; color:{NAVY} !important; }}
 footer {{visibility:hidden;}}
 </style>
 """, unsafe_allow_html=True)
@@ -100,7 +104,7 @@ servicios_demo = pd.DataFrame([
 ], columns=["Folio", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
 
 if perfil == "Recepción":
-    header("MÓDULO 01", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
+    header("RECEPCIÓN", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
     kpis([("Registrados hoy", "08", "+2"), ("Pendientes de asignación", "03", "Por revisar"), ("En seguimiento", "24", "Activos")])
     st.markdown("### Registrar un nuevo servicio")
     with st.form("form_recepcion", border=True):
@@ -132,7 +136,7 @@ if perfil == "Recepción":
     st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
 
 elif perfil == "Laboratorio":
-    header("MÓDULO 02", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
+    header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
     kpis([("Asignados a mi usuario", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
     st.markdown("### Servicio asignado · SRV-2028-001")
     a, b = st.columns([1.2, 1])
@@ -167,7 +171,7 @@ elif perfil == "Laboratorio":
     st.caption("Los campos son demostrativos: todavía no guardan información en una base de datos.")
 
 elif perfil == "Gerencia":
-    header("MÓDULO 03", "Supervisión de gerencia", "Consulta de asignaciones y reportes. La casilla acredita conocimiento; no autoriza ni detiene la ejecución.")
+    header("GERENCIA", "Supervisión de gerencia", "Consulta de asignaciones y reportes. La casilla acredita conocimiento; no autoriza ni detiene la ejecución.")
     kpis([("Servicios registrados", "128", "Total de muestra"), ("En ejecución", "22", "Activos"), ("Por revisar", "06", "Sin constancia")])
     st.markdown("### Asignaciones y servicios")
     st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
@@ -182,7 +186,7 @@ elif perfil == "Gerencia":
     st.info("La asignación se notifica automáticamente a gerencia por correo. La confirmación es evidencia de revisión, no un requisito para que el técnico comience.")
 
 elif perfil == "Dirección general":
-    header("MÓDULO 04", "Consulta de dirección general", "Vista de supervisión y consulta de todos los servicios. No permite modificar registros ni asignaciones.")
+    header("DIRECCIÓN GENERAL", "Consulta de dirección general", "Vista de supervisión y consulta de todos los servicios. No permite modificar registros ni asignaciones.")
     kpis([("Servicios totales", "128", "Histórico de muestra"), ("Terminados", "94", "73%"), ("En ejecución", "22", "17%"), ("Pendientes", "12", "9%")])
     st.markdown("### Tablero general")
     st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
@@ -200,7 +204,7 @@ elif perfil == "Dirección general":
     st.caption("Dirección general puede consultar y dejar constancia de conocimiento y comentarios. No altera el trabajo del laboratorio.")
 
 else:
-    header("MÓDULO 05", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
+    header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
     kpis([("Usuarios", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Usuarios", "Catálogo", "Notificaciones"])
     with tab1:
