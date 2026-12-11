@@ -237,6 +237,8 @@ def generar_reporte_pdf(registros):
                 ("Técnico asignado", "Técnico asignado"),
                 ("Estatus", "Estatus"),
                 ("Precio", "Precio"),
+                ("Estatus de entrega", "Estatus de entrega"),
+                ("Estatus de pago", "Estatus de pago"),
                 ("Periodo de entrega", "Periodo de entrega"),
                 ("Recibido por", "Recibido por"),
                 ("Empresa que realiza el servicio", "Empresa que realiza el servicio"),
@@ -318,6 +320,8 @@ if perfil == "Recepción":
                     "Empresa": empresa_cliente,
                     "Reporte de ingreso": revision,
                     "Precio": precio,
+                    "Estatus de entrega": "No entregado",
+                    "Estatus de pago": "No pagado",
                     "Periodo de entrega": entrega,
                     "Recibido por": recibido,
                     "Empresa que realiza el servicio": empresa_servicio,
@@ -427,7 +431,7 @@ elif perfil == "Cobranza":
     total_cobranza = len(datos_cobranza)
     kpis([("Servicios consultables", total_cobranza, "Registros disponibles")])
     st.markdown("### Relación de servicios")
-    columnas_cobranza = [col for col in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Precio", "Periodo de entrega"] if col in datos_cobranza.columns]
+    columnas_cobranza = [col for col in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Precio", "Estatus de entrega", "Estatus de pago", "Periodo de entrega"] if col in datos_cobranza.columns]
     st.dataframe(datos_cobranza[columnas_cobranza], use_container_width=True, hide_index=True)
     if not datos_cobranza.empty and "Código" in datos_cobranza.columns:
         st.markdown("### Detalle de consulta")
@@ -454,6 +458,33 @@ else:
         use_container_width=True,
     )
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
+    st.markdown("### Control de entrega y cobranza")
+    if st.session_state.servicios_registrados:
+        columnas_control = ["Código", "Cliente", "Precio", "Estatus de entrega", "Estatus de pago"]
+        control_df = pd.DataFrame(st.session_state.servicios_registrados)[columnas_control].copy()
+        control_editado = st.data_editor(
+            control_df,
+            use_container_width=True,
+            hide_index=True,
+            disabled=["Código", "Cliente", "Precio"],
+            column_config={
+                "Estatus de entrega": st.column_config.SelectboxColumn(
+                    "Estatus de entrega", options=["Entregado", "No entregado"], required=True
+                ),
+                "Estatus de pago": st.column_config.SelectboxColumn(
+                    "Estatus de pago", options=["Liquidado", "Pago parcial", "No pagado"], required=True
+                ),
+            },
+            key="control_entrega_cobranza",
+        )
+        cambios_control = control_editado.set_index("Código")
+        for registro in st.session_state.servicios_registrados:
+            codigo_registro = registro["Código"]
+            if codigo_registro in cambios_control.index:
+                registro["Estatus de entrega"] = cambios_control.loc[codigo_registro, "Estatus de entrega"]
+                registro["Estatus de pago"] = cambios_control.loc[codigo_registro, "Estatus de pago"]
+    else:
+        st.info("Los controles de entrega y pago aparecerán cuando se registren servicios.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
