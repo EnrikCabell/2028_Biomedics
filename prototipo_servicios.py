@@ -42,10 +42,37 @@ h1,h2,h3 {{ color:{NAVY}; }}
 [data-testid="stAlert"] p, [data-testid="stAlert"] div {{ color:{NAVY} !important; }}
 [data-testid="stDataFrame"], [data-testid="stDataEditor"] {{ color:{NAVY} !important; }}
 [data-testid="stWidgetLabel"] p, label, .stMarkdown p {{ color:#243B53 !important; }}
-[data-baseweb="input"] input, [data-baseweb="textarea"] textarea,
-[data-baseweb="select"] *, [data-testid="stNumberInput"] input,
-[data-testid="stDateInput"] input {{ color:{NAVY} !important; }}
-[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea {{ background:#FFFFFF !important; color:{NAVY} !important; }}
+/* Campos claros: fondo blanco y texto azul oscuro, también en la barra lateral */
+.stApp input, .stApp textarea,
+.stApp [data-baseweb="input"] input,
+.stApp [data-baseweb="textarea"] textarea,
+.stApp [data-baseweb="select"] input,
+.stApp [data-baseweb="select"] div,
+.stApp [data-baseweb="select"] span,
+.stApp [data-testid="stNumberInput"] input,
+.stApp [data-testid="stDateInput"] input {{
+  background-color:#FFFFFF !important;
+  color:{NAVY} !important;
+  -webkit-text-fill-color:{NAVY} !important;
+}}
+.stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="input"] > div,
+.stApp [data-baseweb="textarea"] > div {{
+  background-color:#FFFFFF !important;
+}}
+.stApp input::placeholder, .stApp textarea::placeholder {{
+  color:#64748B !important;
+  -webkit-text-fill-color:#64748B !important;
+  opacity:1 !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea {{
+  color:{NAVY} !important;
+  -webkit-text-fill-color:{NAVY} !important;
+  background-color:#FFFFFF !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill:{NAVY} !important; }}
 footer {{visibility:hidden;}}
 </style>
 """, unsafe_allow_html=True)
@@ -65,7 +92,7 @@ with st.sidebar:
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
     st.markdown("---")
     st.caption("PROTOTIPO VISUAL · DATOS FICTICIOS")
-    st.markdown("**Folio de muestra**")
+    st.markdown("**Código de muestra**")
     st.code("SRV-2028-001")
     st.markdown("---")
     st.caption("Paleta corporativa")
@@ -101,7 +128,7 @@ servicios_demo = pd.DataFrame([
     ["SRV-2028-001", "Cliente de ejemplo", "Auxiliar auditivo", "Reparación sencilla", "Técnico A", "En diagnóstico"],
     ["SRV-2028-002", "Clínica demostración", "Equipo audiológico", "Calibraciones", "Ing. Echeverría", "En calibración"],
     ["SRV-2028-003", "Cliente de ejemplo 2", "Auxiliar auditivo", "Cambio de tubo", "Alberto", "En ejecución"],
-], columns=["Folio", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
+], columns=["Código", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
 
 if perfil == "Recepción":
     header("RECEPCIÓN", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
@@ -129,7 +156,7 @@ if perfil == "Recepción":
         st.info(f"**Asignación automática estimada:** {propuesta}")
         submitted = st.form_submit_button("Vista previa del registro", type="primary", use_container_width=True)
         if submitted:
-            st.success("Vista previa generada. En la versión conectada se creará el folio y se notificará a los responsables.")
+            st.success("Vista previa generada. En la versión conectada se generará el código y se notificará a los responsables.")
             st.write({"Cliente": cliente, "Categoría": categoria, "Servicio": servicio, "Asignación": propuesta, "Número de serie": serial})
 
     header("CONSULTA", "Servicios recientes")
