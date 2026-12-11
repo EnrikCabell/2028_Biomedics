@@ -497,6 +497,11 @@ elif perfil == "Cobranza":
     header("COBRANZA", "Revisión y conciliación de pagos", "Consulta los servicios y valida o rechaza los pagos registrados por Recepción y los técnicos.")
     registros_cobranza = st.session_state.servicios_registrados
     datos_cobranza = pd.DataFrame(registros_cobranza) if registros_cobranza else servicios_demo.copy()
+    for registro in registros_cobranza:
+        validado, en_revision, rechazado, saldo, estatus = resumen_pagos(registro)
+        registro["Estatus de pago"] = estatus
+    if registros_cobranza:
+        datos_cobranza = pd.DataFrame(registros_cobranza)
     total_cobranza = len(datos_cobranza)
     kpis([("Servicios consultables", total_cobranza, "Registros disponibles")])
     st.markdown("### Relación de servicios")
