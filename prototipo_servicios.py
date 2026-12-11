@@ -690,30 +690,7 @@ else:
         use_container_width=True,
     )
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
-    st.markdown("### Control de entrega y cobranza")
-    if st.session_state.servicios_registrados:
-        columnas_control = ["Código", "Cliente", "Precio", "Estatus de entrega"]
-        control_df = pd.DataFrame(st.session_state.servicios_registrados)[columnas_control].copy()
-        control_editado = st.data_editor(
-            control_df,
-            use_container_width=True,
-            hide_index=True,
-            disabled=["Código", "Cliente", "Precio"],
-            column_config={
-                "Estatus de entrega": st.column_config.SelectboxColumn(
-                    "Estatus de entrega", options=["Entregado", "No entregado"], required=True
-                ),
-             },
-            key="control_entrega_cobranza",
-        )
-        cambios_control = control_editado.set_index("Código")
-        for registro in st.session_state.servicios_registrados:
-            codigo_registro = registro["Código"]
-            if codigo_registro in cambios_control.index:
-                registro["Estatus de entrega"] = cambios_control.loc[codigo_registro, "Estatus de entrega"]
-                guardar_registro(registro)
-    else:
-        st.info("Los controles de entrega y pago aparecerán cuando se registren servicios.")
+    st.caption("El registro de entrega y los pagos asociados se gestionan desde la pestaña Entrega de Cobranza para conservar la trazabilidad de quien entrega cada equipo.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
