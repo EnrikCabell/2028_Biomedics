@@ -673,19 +673,20 @@ elif perfil == "Entrega":
         registro_entrega = next(r for r in listos_entrega if r.get("Código") == cod_entrega)
         validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(registro_entrega)
         st.write(f"**Equipo:** {registro_entrega.get('Equipo') or '—'} · **Número de serie:** {registro_entrega.get('Número de serie') or '—'}")
-        st.markdown("### ESTATUS DEL PAGO")
+        st.markdown("### VERIFICACIÓN DEL PAGO ANTES DE ENTREGAR")
         c_pago1, c_pago2, c_pago3 = st.columns(3)
         c_pago1.metric("Precio del servicio", f"$ {float(registro_entrega.get('Precio', 0) or 0):,.2f}")
         c_pago2.metric("Pagos validados", f"$ {validado:,.2f}")
         c_pago3.metric("Saldo por cubrir", f"$ {saldo:,.2f}")
         if estatus_pago == "Liquidado":
-            st.success("PAGO LIQUIDADO · No existe saldo por cubrir.")
+            st.success("ESTATUS: PAGO LIQUIDADO. Puede continuar con la entrega.")
         elif estatus_pago == "Pago parcial":
-            st.warning(f"PAGO PARCIAL · Falta cubrir $ {saldo:,.2f}.")
+            st.warning(f"ESTATUS: PAGO PARCIAL. Antes de entregar, revise el saldo pendiente de $ {saldo:,.2f}.")
         else:
-            st.error(f"NO PAGADO · Saldo por cubrir: $ {saldo:,.2f}.")
+            st.error(f"ESTATUS: NO PAGADO. Antes de entregar, revise que el saldo por cubrir es de $ {saldo:,.2f}.")
         if revision > 0 or rechazado > 0:
-            st.caption(f"Importes adicionales: en revisión $ {revision:,.2f} · rechazados $ {rechazado:,.2f}. Estos importes no reducen el saldo hasta ser validados.")
+            st.caption(f"Además: pagos en revisión $ {revision:,.2f} · pagos rechazados $ {rechazado:,.2f}. Ninguno reduce el saldo hasta ser validado.")
+        st.info(f"El servicio seleccionado es {cod_entrega}. El estatus del pago que debe revisar antes de entregar el equipo es: {estatus_pago.upper()}.")
         with st.form(f"form_entrega_{cod_entrega}", border=True):
             persona_entrega = st.text_input("Persona que entrega el equipo *", value=registro_entrega.get("Entregado por", ""))
             fecha_entrega = st.date_input("Fecha de entrega", value=date.today(), key=f"fecha_entrega_{cod_entrega}")
