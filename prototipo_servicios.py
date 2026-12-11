@@ -1,0 +1,225 @@
+import streamlit as st
+import pandas as pd
+from datetime import date
+
+st.set_page_config(page_title="Gestión de servicios | BIOMEDICS", page_icon="🛠️", layout="wide")
+
+NAVY = "#092B50"
+ROYAL = "#123B78"
+BLUE = "#2056A3"
+MID = "#347FC1"
+SKY = "#64B5E8"
+PALE = "#EAF4FC"
+ICE = "#D9EFFB"
+GOLD = "#E5B83F"
+BROWN = "#795548"
+GRAY = "#A7ADB5"
+
+st.markdown(f"""
+<style>
+:root {{ color-scheme: light; }}
+.stApp {{ background: #F4F7FA; }}
+[data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
+[data-testid="stSidebar"] * {{ color: white !important; }}
+.brand {{ padding: 8px 0 22px; }}
+.brand-mark {{ display:inline-flex; width:42px;height:42px;border-radius:12px;background:#fff;color:{ROYAL};align-items:center;justify-content:center;font-size:23px;font-weight:800;margin-right:10px;vertical-align:middle; }}
+.brand-name {{ display:inline-block;vertical-align:middle;font-weight:800;letter-spacing:.4px;font-size:17px;line-height:1.15; }}
+.brand-sub {{ font-size:10px;letter-spacing:2px;color:{ICE};margin-left:54px;margin-top:-2px; }}
+.hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:23px 26px;border-radius:18px;color:#fff;margin-bottom:20px; }}
+.hero h1 {{ color:white;font-size:27px;margin:0 0 5px 0; }}
+.hero p {{ color:#D9EFFB;margin:0;font-size:13px; }}
+.section-kicker {{ color:{MID};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 5px; }}
+.panel {{ background:white;border:1px solid #E2E8F0;border-radius:14px;padding:15px 17px;margin-bottom:12px; }}
+.small-muted {{ color:#64748B;font-size:12px; }}
+.status-pill {{ display:inline-block;padding:4px 9px;border-radius:20px;background:#FFF4D6;color:#795548;font-size:11px;font-weight:700; }}
+div[data-testid="stMetric"] {{ background:white;border:1px solid #E2E8F0;padding:13px 15px;border-radius:13px; }}
+.stButton button[kind="primary"] {{ background:{ROYAL};border-color:{ROYAL}; }}
+h1,h2,h3 {{ color:{NAVY}; }}
+footer {{visibility:hidden;}}
+</style>
+""", unsafe_allow_html=True)
+
+if "demo_status" not in st.session_state:
+    st.session_state.demo_status = "En diagnóstico"
+if "demo_ack_gerencia" not in st.session_state:
+    st.session_state.demo_ack_gerencia = False
+if "demo_ack_direccion" not in st.session_state:
+    st.session_state.demo_ack_direccion = False
+if "demo_comments" not in st.session_state:
+    st.session_state.demo_comments = {"Gerencia": "", "Dirección general": ""}
+
+with st.sidebar:
+    st.markdown('<div class="brand"><span class="brand-mark">B</span><span class="brand-name">GESTIÓN<br>DE SERVICIOS</span><div class="brand-sub">BY BIOMEDICS</div></div>', unsafe_allow_html=True)
+    st.markdown("### Panel de acceso")
+    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
+    st.markdown("---")
+    st.caption("PROTOTIPO VISUAL · DATOS FICTICIOS")
+    st.markdown("**Folio de muestra**")
+    st.code("SRV-2028-001")
+    st.markdown("---")
+    st.caption("Paleta corporativa")
+    st.markdown("🟦 Azul rey · Azul claro\n\n⬜ Grises · 🟨 Amarillo · 🟫 Café")
+
+st.markdown(f"""
+<div class="hero">
+  <div style="font-size:11px;letter-spacing:2px;color:#BBDDF4;font-weight:700">PLATAFORMA INTERNA · BIOMEDICS</div>
+  <h1>Control y seguimiento de servicios</h1>
+  <p>Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
+</div>
+""", unsafe_allow_html=True)
+
+def header(kicker, title, desc=""):
+    st.markdown(f'<div class="section-kicker">{kicker}</div><h2 style="margin-top:0">{title}</h2><p class="small-muted">{desc}</p>', unsafe_allow_html=True)
+
+def kpis(items):
+    cols = st.columns(len(items))
+    for col, (label, value, delta) in zip(cols, items):
+        col.metric(label, value, delta)
+
+servicios_aux = ["Reparación sencilla", "Reparación especializada", "Mantenimiento preventivo", "Mantenimiento correctivo", "Ajustes", "Cambio de tubo"]
+servicios_equipo = ["Reparación sencilla", "Reparación especializada", "Mantenimiento preventivo", "Mantenimiento correctivo", "Calibraciones", "Actualizaciones"]
+
+def asignacion(categoria, servicio):
+    if categoria == "Equipo audiológico":
+        return "Ing. Echeverría (60%) / Raúl (40%)"
+    if servicio == "Cambio de tubo":
+        return "Alberto (50%) / Yon (50%)"
+    return "Técnico A (60%) / Raúl (40%)"
+
+servicios_demo = pd.DataFrame([
+    ["SRV-2028-001", "Cliente de ejemplo", "Auxiliar auditivo", "Reparación sencilla", "Técnico A", "En diagnóstico"],
+    ["SRV-2028-002", "Clínica demostración", "Equipo audiológico", "Calibraciones", "Ing. Echeverría", "En calibración"],
+    ["SRV-2028-003", "Cliente de ejemplo 2", "Auxiliar auditivo", "Cambio de tubo", "Alberto", "En ejecución"],
+], columns=["Folio", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
+
+if perfil == "Recepción":
+    header("MÓDULO 01", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
+    kpis([("Registrados hoy", "08", "+2"), ("Pendientes de asignación", "03", "Por revisar"), ("En seguimiento", "24", "Activos")])
+    st.markdown("### Registrar un nuevo servicio")
+    with st.form("form_recepcion", border=True):
+        c1, c2 = st.columns(2)
+        with c1:
+            cliente = st.text_input("Nombre del cliente *", placeholder="Nombre completo")
+            correo = st.text_input("Correo electrónico", placeholder="cliente@correo.com")
+            contacto = st.text_input("Contacto", placeholder="Teléfono")
+            empresa_cliente = st.text_input("Empresa del cliente", placeholder="Razón social")
+            categoria = st.selectbox("Categoría del equipo", ["Auxiliares auditivos", "Equipo audiológico"])
+            equipo = st.text_input("Equipo / auxiliar", placeholder="Marca y modelo")
+        with c2:
+            serial = st.text_input("Número de serie", placeholder="Número de serie")
+            opciones = servicios_aux if categoria == "Auxiliares auditivos" else servicios_equipo
+            servicio = st.selectbox("Servicio solicitado", opciones)
+            precio = st.number_input("Precio", min_value=0.0, step=100.0, format="%.2f")
+            entrega = st.text_input("Periodo de entrega", placeholder="Ej. 5 días hábiles")
+            recibido = st.text_input("Recibido por", placeholder="Nombre del empleado")
+            empresa_servicio = st.text_input("Empresa que realiza el servicio", placeholder="Empresa responsable")
+        revision = st.text_area("Reporte de revisión de ingreso", placeholder="Condiciones físicas, pruebas iniciales, accesorios recibidos y observaciones...", height=110)
+        propuesta = asignacion("Equipo audiológico" if categoria == "Equipo audiológico" else "Auxiliares auditivos", servicio)
+        st.info(f"**Asignación automática estimada:** {propuesta}")
+        submitted = st.form_submit_button("Vista previa del registro", type="primary", use_container_width=True)
+        if submitted:
+            st.success("Vista previa generada. En la versión conectada se creará el folio y se notificará a los responsables.")
+            st.write({"Cliente": cliente, "Categoría": categoria, "Servicio": servicio, "Asignación": propuesta, "Número de serie": serial})
+
+    header("CONSULTA", "Servicios recientes")
+    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
+
+elif perfil == "Laboratorio":
+    header("MÓDULO 02", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
+    kpis([("Asignados a mi usuario", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
+    st.markdown("### Servicio asignado · SRV-2028-001")
+    a, b = st.columns([1.2, 1])
+    with a:
+        with st.container(border=True):
+            st.markdown("**Datos del servicio**")
+            st.write("**Cliente:** Cliente de ejemplo")
+            st.write("**Equipo / auxiliar:** Auxiliar auditivo")
+            st.write("**Número de serie:** AUX-00125")
+            st.write("**Servicio solicitado:** Reparación sencilla")
+            st.write("**Revisión de ingreso:** Se recibe equipo para diagnóstico. Datos ilustrativos.")
+            st.write("**Periodo de entrega:** 5 días hábiles")
+            st.write("**Recibido por:** Recepción")
+            st.write("**Empresa que realiza el servicio:** BIOMEDICS")
+            st.write("**Asignación automática:** Técnico A")
+    with b:
+        with st.container(border=True):
+            st.markdown("**Actualizar estatus**")
+            st.session_state.demo_status = st.selectbox("Estatus actual", ["Recibido", "En diagnóstico", "En reparación", "En espera de refacciones", "En mantenimiento", "En calibración", "En pruebas", "Terminado"], index=["Recibido", "En diagnóstico", "En reparación", "En espera de refacciones", "En mantenimiento", "En calibración", "En pruebas", "Terminado"].index(st.session_state.demo_status))
+            st.info(f"Estatus seleccionado: **{st.session_state.demo_status}**")
+            st.caption("La versión conectada registrará usuario, fecha y hora de cada cambio.")
+    st.markdown("### Reportes del servicio")
+    r1, r2 = st.columns(2)
+    with r1:
+        st.text_area("Reporte inicial", placeholder="Diagnóstico, pruebas realizadas y hallazgos...", height=125)
+        st.text_area("Reporte de progresión", placeholder="Avances, actividades y pendientes...", height=125)
+    with r2:
+        st.text_area("Reporte de cierre", placeholder="Trabajo realizado, resultados y recomendaciones...", height=125)
+        st.text_area("Especificaciones del servicio", placeholder="Parámetros y detalles técnicos...", height=125)
+    st.text_area("Comentarios generales", placeholder="Observaciones adicionales...")
+    st.button("Vista previa de actualización", type="primary", use_container_width=True)
+    st.caption("Los campos son demostrativos: todavía no guardan información en una base de datos.")
+
+elif perfil == "Gerencia":
+    header("MÓDULO 03", "Supervisión de gerencia", "Consulta de asignaciones y reportes. La casilla acredita conocimiento; no autoriza ni detiene la ejecución.")
+    kpis([("Servicios registrados", "128", "Total de muestra"), ("En ejecución", "22", "Activos"), ("Por revisar", "06", "Sin constancia")])
+    st.markdown("### Asignaciones y servicios")
+    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
+    with st.container(border=True):
+        st.markdown("### Detalle · SRV-2028-001")
+        st.write("Cliente: Cliente de ejemplo · Auxiliar auditivo · Reparación sencilla")
+        st.write("Técnico asignado: Técnico A · Entrega estimada: 5 días hábiles")
+        st.write("Reporte inicial: Disponible · Progresión: En actualización · Cierre: Pendiente")
+        st.checkbox("He revisado este registro y estoy enterado.", key="demo_ack_gerencia")
+        st.session_state.demo_comments["Gerencia"] = st.text_area("Comentarios generales", value=st.session_state.demo_comments["Gerencia"], placeholder="Anota observaciones que consideres pertinentes...")
+        st.button("Vista previa de constancia", type="primary", use_container_width=True)
+    st.info("La asignación se notifica automáticamente a gerencia por correo. La confirmación es evidencia de revisión, no un requisito para que el técnico comience.")
+
+elif perfil == "Dirección general":
+    header("MÓDULO 04", "Consulta de dirección general", "Vista de supervisión y consulta de todos los servicios. No permite modificar registros ni asignaciones.")
+    kpis([("Servicios totales", "128", "Histórico de muestra"), ("Terminados", "94", "73%"), ("En ejecución", "22", "17%"), ("Pendientes", "12", "9%")])
+    st.markdown("### Tablero general")
+    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
+    with st.expander("Detalle del servicio SRV-2028-001", expanded=True):
+        st.write("**Cliente:** Cliente de ejemplo")
+        st.write("**Equipo:** Auxiliar auditivo · **Serial:** AUX-00125")
+        st.write("**Servicio:** Reparación sencilla · **Técnico:** Técnico A")
+        st.write("**Estatus:** " + st.session_state.demo_status)
+        st.write("**Reporte inicial:** Disponible · **Progresión:** En actualización · **Cierre:** Pendiente")
+    with st.container(border=True):
+        st.markdown("### Constancia de conocimiento")
+        st.checkbox("He revisado este servicio y estoy enterado.", key="demo_ack_direccion")
+        st.session_state.demo_comments["Dirección general"] = st.text_area("Comentarios generales", value=st.session_state.demo_comments["Dirección general"], placeholder="Comentarios de dirección general...")
+        st.button("Vista previa de constancia", type="primary", use_container_width=True)
+    st.caption("Dirección general puede consultar y dejar constancia de conocimiento y comentarios. No altera el trabajo del laboratorio.")
+
+else:
+    header("MÓDULO 05", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
+    kpis([("Usuarios", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
+    tab1, tab2, tab3, tab4 = st.tabs(["Asignaciones", "Usuarios", "Catálogo", "Notificaciones"])
+    with tab1:
+        st.markdown("#### Reglas de asignación automática")
+        asignaciones = pd.DataFrame([
+            ["Equipo audiológico", "Ing. Echeverría", 60], ["Equipo audiológico", "Raúl", 40],
+            ["Auxiliares (excepto cambio de tubo)", "Técnico A", 60], ["Auxiliares (excepto cambio de tubo)", "Raúl", 40],
+            ["Cambio de tubo", "Alberto", 50], ["Cambio de tubo", "Yon", 50],
+        ], columns=["Categoría / excepción", "Técnico", "Porcentaje"])
+        st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
+        st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
+    with tab2:
+        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
+        st.dataframe(usuarios, use_container_width=True, hide_index=True)
+        st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
+    with tab3:
+        st.markdown("**Auxiliares auditivos**")
+        st.write(", ".join(servicios_aux))
+        st.markdown("**Equipo audiológico**")
+        st.write(", ".join(servicios_equipo))
+    with tab4:
+        st.text_input("Correo de recepción", placeholder="recepcion@empresa.com")
+        st.text_input("Correo de gerencia", placeholder="gerencia@empresa.com")
+        st.text_input("Correo de dirección general", placeholder="direccion@empresa.com")
+        st.text_input("Correo de notificación de asignaciones", placeholder="laboratorio@empresa.com")
+        st.caption("Las direcciones reales se configurarán cuando se conecte el servicio de correo.")
+
+st.markdown("---")
+st.markdown('<p style="text-align:center;color:#64748B;font-size:11px">BIOMEDICS · PROTOTIPO DE GESTIÓN DE SERVICIOS · DATOS FICTICIOS · NO CONECTADO A PRODUCCIÓN</p>', unsafe_allow_html=True)
