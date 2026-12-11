@@ -128,7 +128,7 @@ if "siguiente_codigo" not in st.session_state:
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB con letras S y C, doble contorno y detalle ornamental simétrico"><path d="M50 4 L86.1 21.4 L95.1 59.4 L70.1 89.2 L29.9 89.2 L4.9 59.4 L13.9 21.4 Z" fill="#123B78" stroke="#64B5E8" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 12 L79.2 26.1 L86.5 56.8 L66.2 81 L33.8 81 L13.5 56.8 L20.8 26.1 Z" fill="none" stroke="#E5B83F" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 17 L75.5 29.3 L81.8 56.1 L64.1 77.2 L35.9 77.2 L18.2 56.1 L24.5 29.3 Z" fill="none" stroke="#8CCBF0" stroke-width=".8" stroke-linejoin="round" opacity=".9"/><path d="M50 21 L54 25 L50 29 L46 25 Z" fill="#E5B83F"/><path d="M35 25 H43 M57 25 H65" stroke="#E5B83F" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="74" r="1.8" fill="#E5B83F"/><path d="M40 74 H45 M55 74 H60" stroke="#8CCBF0" stroke-width="1.2" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#FFFFFF" stroke="#092B50" stroke-width=".65" paint-order="stroke fill">S<tspan fill="#E5B83F" stroke="#092B50">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
-    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
+    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Administrador"])
     st.markdown("---")
     st.caption("PROTOTIPO VISUAL · DATOS FICTICIOS")
     st.markdown("**Código de muestra**")
@@ -420,6 +420,25 @@ elif perfil == "Dirección general":
         st.button("Vista previa de constancia", type="primary", use_container_width=True)
     st.caption("Dirección general puede consultar y dejar constancia de conocimiento y comentarios. No altera el trabajo del laboratorio.")
 
+elif perfil == "Cobranza":
+    header("COBRANZA", "Consulta de servicios", "Consulta de los servicios registrados y sus datos. Este perfil no puede registrar, editar, asignar ni modificar servicios.")
+    registros_cobranza = st.session_state.servicios_registrados
+    datos_cobranza = pd.DataFrame(registros_cobranza) if registros_cobranza else servicios_demo.copy()
+    total_cobranza = len(datos_cobranza)
+    kpis([("Servicios consultables", total_cobranza, "Registros disponibles")])
+    st.markdown("### Relación de servicios")
+    columnas_cobranza = [col for col in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Precio", "Periodo de entrega"] if col in datos_cobranza.columns]
+    st.dataframe(datos_cobranza[columnas_cobranza], use_container_width=True, hide_index=True)
+    if not datos_cobranza.empty and "Código" in datos_cobranza.columns:
+        st.markdown("### Detalle de consulta")
+        codigos_cobranza = datos_cobranza["Código"].astype(str).tolist()
+        codigo_consulta = st.selectbox("Seleccionar servicio", codigos_cobranza)
+        detalle_cobranza = datos_cobranza.loc[datos_cobranza["Código"].astype(str) == codigo_consulta].iloc[0]
+        with st.container(border=True):
+            for campo in columnas_cobranza:
+                st.write(f"**{campo}:** {detalle_cobranza.get(campo, '—')}")
+    st.caption("Perfil de solo lectura. No dispone de controles para registrar, reasignar, actualizar estatus o modificar información.")
+
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
     kpis([("Accesos", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
@@ -446,7 +465,7 @@ else:
         st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
-        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
+        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta de servicios (solo lectura)"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
         usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])
         st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
         st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
