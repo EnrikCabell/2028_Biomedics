@@ -325,7 +325,11 @@ def generar_reporte_pdf(registros):
 
 if perfil == "Recepción":
     header("RECEPCIÓN", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
-    kpis([("Aprobados", "08", "+2"), ("Por asignar", "03", "Por asignación"), ("Activos", "24", "En seguimiento")])
+    registros_recepcion = st.session_state.servicios_registrados
+    total_registrados = len(registros_recepcion)
+    sin_tecnico = sum(not str(r.get("Técnico asignado", "")).strip() for r in registros_recepcion)
+    en_ejecucion = sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_recepcion)
+    kpis([("Servicios registrados", total_registrados, "Base compartida"), ("Sin técnico asignado", sin_tecnico, "Requieren asignación"), ("En ejecución", en_ejecucion, "Servicios activos")])
     st.markdown("### Registrar un nuevo servicio")
     with st.form("form_recepcion", border=True):
         c1, c2 = st.columns(2)
