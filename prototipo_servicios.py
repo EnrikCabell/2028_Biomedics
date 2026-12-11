@@ -214,7 +214,8 @@ else:
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
         usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
-        usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])\n        st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
+        usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])
+        st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
         st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
     with tab3:
         st.markdown("**Auxiliares auditivos**")
