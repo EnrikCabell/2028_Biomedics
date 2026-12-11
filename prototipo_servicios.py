@@ -635,7 +635,7 @@ elif perfil == "Cobranza":
 elif perfil == "Entrega":
     registros_entrega = st.session_state.servicios_registrados
     header("ENTREGA", "Entrega de equipos", "Registro independiente de entrega de equipos terminados y pagos recibidos en ventanilla.")
-st.markdown("### Equipos terminados para entrega")
+    st.markdown("### Equipos terminados para entrega")
     listos_entrega = [r for r in registros_entrega if r.get("Estatus") == "Terminado" and r.get("Estatus de entrega") != "Entregado"]
     if listos_entrega:
         df_entrega = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Número de serie": r.get("Número de serie"), "Servicio": r.get("Servicio"), "Estatus": r.get("Estatus"), "Precio": float(r.get("Precio", 0) or 0), "Pagos balance": resumen_pagos(r)[3]} for r in listos_entrega])
