@@ -681,7 +681,7 @@ elif perfil == "Entrega":
         if estatus_pago == "Liquidado":
             st.success("ESTATUS: PAGO LIQUIDADO. Puede continuar con la entrega.")
         elif estatus_pago == "Pago parcial":
-            st.warning(f"ESTATUS: PAGO PARCIAL. Antes de entregar, revise el saldo En espera de $ {saldo:,.2f}.")
+            st.warning(f"ESTATUS: PAGO PARCIAL. Antes de entregar, revise el saldo por cubrir de $ {saldo:,.2f}.")
         else:
             st.error(f"ESTATUS: NO PAGADO. Antes de entregar, revise que el saldo por cubrir es de $ {saldo:,.2f}.")
         if revision > 0 or rechazado > 0:
