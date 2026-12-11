@@ -237,7 +237,6 @@ if perfil == "Recepción":
               <div style="color:#243B53;"><b>Cliente:</b> {ultimo["Cliente"]}</div>
               <div style="color:#243B53;"><b>Servicio:</b> {ultimo["Servicio"]}</div>
               <div style="color:#243B53;"><b>Técnico asignado:</b> <span style="font-size:18px;font-weight:800;color:{ROYAL};">{ultimo["Técnico asignado"]}</span></div>
-              <div style="color:#64748B;font-size:12px;margin-top:5px;">Regla aplicada: {ultimo["Regla aplicada"]} de participación.</div>
             </div>
             """,
             unsafe_allow_html=True,
