@@ -146,7 +146,7 @@ servicios_demo = pd.DataFrame([
 
 if perfil == "Recepción":
     header("RECEPCIÓN", "Recepción de servicios", "Registro del cliente, equipo y servicio solicitado. El sistema propone al técnico conforme a las reglas configuradas.")
-    kpis([("Registrados hoy", "08", "+2"), ("Pendientes de asignación", "03", "Por revisar"), ("En seguimiento", "24", "Activos")])
+    kpis([("Aprobados", "08", "+2"), ("Por asignar", "03", "Por asignación"), ("Activos", "24", "En seguimiento")])
     st.markdown("### Registrar un nuevo servicio")
     with st.form("form_recepcion", border=True):
         c1, c2 = st.columns(2)
@@ -228,7 +228,7 @@ elif perfil == "Gerencia":
 
 elif perfil == "Dirección general":
     header("DIRECCIÓN GENERAL", "Consulta de dirección general", "Vista de supervisión y consulta de todos los servicios. No permite modificar registros ni asignaciones.")
-    kpis([("Servicios totales", "128", "Histórico de muestra"), ("Terminados", "94", "73%"), ("En ejecución", "22", "17%"), ("Pendientes", "12", "9%")])
+    kpis([("Servicios totales", "128", "Histórico de muestra"), ("Terminados", "94", "73%"), ("En ejecución", "22", "17%"), ("Por asignar", "12", "9%")])
     st.markdown("### Tablero general")
     st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
     with st.expander("Detalle del servicio SRV-2028-001", expanded=True):
