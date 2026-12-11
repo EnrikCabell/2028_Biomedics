@@ -124,6 +124,8 @@ if "servicios_registrados" not in st.session_state:
     st.session_state.servicios_registrados = []
 if "siguiente_codigo" not in st.session_state:
     st.session_state.siguiente_codigo = 1
+if "siguiente_pago" not in st.session_state:
+    st.session_state.siguiente_pago = 1
 
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB con letras S y C, doble contorno y detalle ornamental simétrico"><path d="M50 4 L86.1 21.4 L95.1 59.4 L70.1 89.2 L29.9 89.2 L4.9 59.4 L13.9 21.4 Z" fill="#123B78" stroke="#64B5E8" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 12 L79.2 26.1 L86.5 56.8 L66.2 81 L33.8 81 L13.5 56.8 L20.8 26.1 Z" fill="none" stroke="#E5B83F" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 17 L75.5 29.3 L81.8 56.1 L64.1 77.2 L35.9 77.2 L18.2 56.1 L24.5 29.3 Z" fill="none" stroke="#8CCBF0" stroke-width=".8" stroke-linejoin="round" opacity=".9"/><path d="M50 21 L54 25 L50 29 L46 25 Z" fill="#E5B83F"/><path d="M35 25 H43 M57 25 H65" stroke="#E5B83F" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="74" r="1.8" fill="#E5B83F"/><path d="M40 74 H45 M55 74 H60" stroke="#8CCBF0" stroke-width="1.2" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#FFFFFF" stroke="#092B50" stroke-width=".65" paint-order="stroke fill">S<tspan fill="#E5B83F" stroke="#092B50">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
@@ -180,6 +182,16 @@ servicios_demo = pd.DataFrame([
     ["SRV-2028-002", "Clínica demostración", "Equipo audiológico", "Calibraciones", "Ing. Echeverría", "En calibración"],
     ["SRV-2028-003", "Cliente de ejemplo 2", "Auxiliar auditivo", "Cambio de tubo", "Alberto", "En ejecución"],
 ], columns=["Código", "Cliente", "Categoría", "Servicio", "Técnico", "Estatus"])
+
+def resumen_pagos(registro):
+    movimientos = registro.get("Pagos", [])
+    validados = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Validado")
+    pendientes = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Pendiente de revisión")
+    rechazados = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Rechazado")
+    precio = float(registro.get("Precio", 0) or 0)
+    saldo = max(precio - validados, 0)
+    estatus = "No pagado" if validados <= 0 else ("Pago parcial" if saldo > 0 else "Liquidado")
+    return validados, pendientes, rechazados, saldo, estatus
 
 def generar_reporte_pdf(registros):
     buffer = BytesIO()
@@ -322,6 +334,7 @@ if perfil == "Recepción":
                     "Precio": precio,
                     "Estatus de entrega": "No entregado",
                     "Estatus de pago": "No pagado",
+                    "Pagos": [],
                     "Periodo de entrega": entrega,
                     "Recibido por": recibido,
                     "Empresa que realiza el servicio": empresa_servicio,
@@ -356,6 +369,34 @@ if perfil == "Recepción":
     else:
         st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
 
+    st.markdown("### Registrar pago recibido en recepción")
+    pagos_recepcion = [r for r in st.session_state.servicios_registrados if r.get("Categoría") == "Auxiliares auditivos"]
+    if pagos_recepcion:
+        codigo_pago = st.selectbox("Servicio de auxiliar auditivo", [r["Código"] for r in pagos_recepcion], key="recepcion_codigo_pago")
+        registro_pago = next(r for r in pagos_recepcion if r["Código"] == codigo_pago)
+        validado, revision, rechazado, saldo, estatus = resumen_pagos(registro_pago)
+        st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Saldo: $ {saldo:,.2f}")
+        with st.form("form_pago_recepcion", border=True):
+            importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
+            metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
+            fecha = st.date_input("Fecha de recepción", value=date.today())
+            referencia = st.text_input("Referencia de operación")
+            receptor = st.text_input("Nombre de quien recibe")
+            comprobante = st.text_input("Nombre o referencia del comprobante")
+            guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
+            if guardar:
+                if importe > saldo:
+                    st.error("El importe supera el saldo pendiente validado.")
+                elif not receptor.strip():
+                    st.error("Indica quién recibió el pago.")
+                else:
+                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Validación": "Pendiente de revisión", "Observaciones de Cobranza": ""}
+                    st.session_state.siguiente_pago += 1
+                    registro_pago.setdefault("Pagos", []).append(pago)
+                    st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+    else:
+        st.info("No hay servicios de auxiliares auditivos registrados para capturar pagos.")
+
 elif perfil == "Laboratorio":
     header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
     kpis([("Asignados a mi acceso", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
@@ -389,7 +430,35 @@ elif perfil == "Laboratorio":
         st.text_area("Especificaciones del servicio", placeholder="Parámetros y detalles técnicos...", height=125)
     st.text_area("Comentarios generales", placeholder="Observaciones adicionales...")
     st.button("Vista previa de actualización", type="primary", use_container_width=True)
-    st.caption("Los campos son demostrativos: todavía no guardan información en una base de datos.")
+    st.caption("Los reportes son demostrativos: todavía no guardan información en una base de datos.")
+
+    st.markdown("### Registrar pago recibido por técnico")
+    pagos_tecnico = [r for r in st.session_state.servicios_registrados if r.get("Categoría") == "Equipo audiológico"]
+    if pagos_tecnico:
+        codigo_tecnico = st.selectbox("Servicio de equipo audiológico", [r["Código"] for r in pagos_tecnico], key="laboratorio_codigo_pago")
+        registro_tecnico = next(r for r in pagos_tecnico if r["Código"] == codigo_tecnico)
+        validado, revision, rechazado, saldo, estatus = resumen_pagos(registro_tecnico)
+        st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Saldo: $ {saldo:,.2f}")
+        with st.form("form_pago_tecnico", border=True):
+            importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
+            metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
+            fecha = st.date_input("Fecha de recepción", value=date.today())
+            referencia = st.text_input("Referencia de operación")
+            receptor = st.text_input("Nombre del técnico que recibe")
+            comprobante = st.text_input("Nombre o referencia del comprobante")
+            guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
+            if guardar:
+                if importe > saldo:
+                    st.error("El importe supera el saldo pendiente validado.")
+                elif not receptor.strip():
+                    st.error("Indica quién recibió el pago.")
+                else:
+                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Validación": "Pendiente de revisión", "Observaciones de Cobranza": ""}
+                    st.session_state.siguiente_pago += 1
+                    registro_tecnico.setdefault("Pagos", []).append(pago)
+                    st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+    else:
+        st.info("No hay servicios de equipo audiológico registrados para capturar pagos.")
 
 elif perfil == "Gerencia":
     header("GERENCIA", "Supervisión de gerencia", "Consulta de asignaciones y reportes. La casilla acredita conocimiento; no autoriza ni detiene la ejecución.")
@@ -425,7 +494,7 @@ elif perfil == "Dirección general":
     st.caption("Dirección general puede consultar y dejar constancia de conocimiento y comentarios. No altera el trabajo del laboratorio.")
 
 elif perfil == "Cobranza":
-    header("COBRANZA", "Consulta de servicios", "Consulta de los servicios registrados y sus datos. Este perfil no puede registrar, editar, asignar ni modificar servicios.")
+    header("COBRANZA", "Revisión y conciliación de pagos", "Consulta los servicios y valida o rechaza los pagos registrados por Recepción y los técnicos.")
     registros_cobranza = st.session_state.servicios_registrados
     datos_cobranza = pd.DataFrame(registros_cobranza) if registros_cobranza else servicios_demo.copy()
     total_cobranza = len(datos_cobranza)
@@ -441,7 +510,38 @@ elif perfil == "Cobranza":
         with st.container(border=True):
             for campo in columnas_cobranza:
                 st.write(f"**{campo}:** {detalle_cobranza.get(campo, '—')}")
-    st.caption("Perfil de solo lectura. No dispone de controles para registrar, reasignar, actualizar estatus o modificar información.")
+    st.markdown("### Movimientos de pago")
+    movimientos = [(reg, pago) for reg in st.session_state.servicios_registrados for pago in reg.get("Pagos", [])]
+    if movimientos:
+        filas = [{"Folio": p.get("Folio de pago"), "Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe": p.get("Importe"), "Método": p.get("Método"), "Fecha": p.get("Fecha"), "Recibido por": p.get("Recibido por"), "Área": p.get("Registrado desde"), "Validación": p.get("Validación")} for reg, p in movimientos]
+        st.dataframe(pd.DataFrame(filas), use_container_width=True, hide_index=True)
+    else:
+        st.info("Todavía no hay movimientos de pago registrados.")
+    pendientes = [(reg, p) for reg, p in movimientos if p.get("Validación") == "Pendiente de revisión"]
+    if pendientes:
+        folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pendientes])
+        registro_revision, pago_revision = next((reg, p) for reg, p in pendientes if p.get("Folio de pago") == folio)
+        with st.container(border=True):
+            st.write(f"**Servicio:** {registro_revision.get('Código')} · {registro_revision.get('Cliente')}")
+            st.write(f"**Importe:** $ {float(pago_revision.get('Importe', 0)):,.2f} · **Recibido por:** {pago_revision.get('Recibido por')}")
+            st.write(f"**Método:** {pago_revision.get('Método')} · **Referencia:** {pago_revision.get('Referencia') or '—'}")
+            st.write(f"**Comprobante:** {pago_revision.get('Comprobante') or 'No indicado'}")
+            decision = st.selectbox("Resultado de revisión", ["Pendiente de revisión", "Validado", "Rechazado"], key=f"decision_{folio}")
+            observacion = st.text_area("Observaciones de Cobranza", key=f"observacion_{folio}")
+            if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
+                pago_revision["Validación"] = decision
+                pago_revision["Observaciones de Cobranza"] = observacion.strip()
+                st.success(f"Revisión guardada para {folio}.")
+    else:
+        st.info("No hay pagos pendientes de revisión.")
+    st.markdown("### Saldos por servicio")
+    resumen = []
+    for reg in st.session_state.servicios_registrados:
+        validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
+        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Saldo pendiente": saldo, "Estatus": estatus})
+    if resumen:
+        st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
+    st.caption("Los pagos pendientes de revisión y rechazados no reducen el saldo. Solo los movimientos validados se consideran pagos efectivos.")
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
@@ -460,7 +560,7 @@ else:
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
     st.markdown("### Control de entrega y cobranza")
     if st.session_state.servicios_registrados:
-        columnas_control = ["Código", "Cliente", "Precio", "Estatus de entrega", "Estatus de pago"]
+        columnas_control = ["Código", "Cliente", "Precio", "Estatus de entrega"]
         control_df = pd.DataFrame(st.session_state.servicios_registrados)[columnas_control].copy()
         control_editado = st.data_editor(
             control_df,
@@ -471,10 +571,7 @@ else:
                 "Estatus de entrega": st.column_config.SelectboxColumn(
                     "Estatus de entrega", options=["Entregado", "No entregado"], required=True
                 ),
-                "Estatus de pago": st.column_config.SelectboxColumn(
-                    "Estatus de pago", options=["Liquidado", "Pago parcial", "No pagado"], required=True
-                ),
-            },
+             },
             key="control_entrega_cobranza",
         )
         cambios_control = control_editado.set_index("Código")
@@ -482,7 +579,6 @@ else:
             codigo_registro = registro["Código"]
             if codigo_registro in cambios_control.index:
                 registro["Estatus de entrega"] = cambios_control.loc[codigo_registro, "Estatus de entrega"]
-                registro["Estatus de pago"] = cambios_control.loc[codigo_registro, "Estatus de pago"]
     else:
         st.info("Los controles de entrega y pago aparecerán cuando se registren servicios.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
@@ -496,7 +592,7 @@ else:
         st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
-        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta de servicios (solo lectura)"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
+        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta, validación y rechazo de pagos"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
         usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])
         st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
         st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
