@@ -612,8 +612,10 @@ elif perfil == "Cobranza":
                 if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
                     pago_revision["Validación"] = decision
                     pago_revision["Observaciones de Cobranza"] = observacion.strip()
+                    _, _, _, saldo_recalculado, estatus_recalculado = resumen_pagos(registro_revision)
+                    registro_revision["Estatus de pago"] = estatus_recalculado
                     guardar_registro(registro_revision)
-                    st.success(f"Revisión guardada para {folio}.")
+                    st.success(f"Revisión guardada para {folio}. Estatus de pago actualizado: {estatus_recalculado}.")
                     st.rerun()
         else:
             st.info("No hay pagos en espera de revisión.")
@@ -665,6 +667,13 @@ elif perfil == "Cobranza":
                         st.rerun()
         else:
             st.info("No hay equipos con estatus Terminado disponibles para entrega.")
+        entregas_realizadas = [r for r in registros_cobranza if r.get("Estatus de entrega") == "Entregado"]
+        st.markdown("### Entregas realizadas")
+        if entregas_realizadas:
+            tabla_entregas = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Entregado por": r.get("Entregado por", "—"), "Fecha de entrega": r.get("Fecha de entrega", "—"), "Estatus de pago": resumen_pagos(r)[4], "Pagos balance": resumen_pagos(r)[3]} for r in entregas_realizadas])
+            st.dataframe(tabla_entregas, use_container_width=True, hide_index=True)
+        else:
+            st.info("Todavía no hay entregas registradas.")
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
