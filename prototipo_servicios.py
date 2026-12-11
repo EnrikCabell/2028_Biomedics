@@ -27,7 +27,7 @@ st.markdown(f"""
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
 .brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16); }}
-.hero h1 {{ color:white;font-size:40px;font-weight:900;letter-spacing:6px;margin:5px 0 7px;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
+.hero h1 {{ display:block !important;width:100% !important;text-align:center !important;color:white !important;font-size:40px;font-weight:900;letter-spacing:6px;margin:5px auto 7px !important;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
 .hero > div {{ color:#FFFFFF !important; }}
 .hero h1 {{ color:#FFFFFF !important; }}
 .hero p {{ color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-size:15px;font-weight:600;line-height:1.55;margin:9px 0 0;text-shadow:0 1px 3px rgba(0,0,0,.35);opacity:1 !important; }}
