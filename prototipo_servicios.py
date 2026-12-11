@@ -99,6 +99,12 @@ if "demo_ack_direccion" not in st.session_state:
     st.session_state.demo_ack_direccion = False
 if "demo_comments" not in st.session_state:
     st.session_state.demo_comments = {"Gerencia": "", "Dirección general": ""}
+if "conteo_asignaciones" not in st.session_state:
+    st.session_state.conteo_asignaciones = {}
+if "servicios_registrados" not in st.session_state:
+    st.session_state.servicios_registrados = []
+if "siguiente_codigo" not in st.session_state:
+    st.session_state.siguiente_codigo = 1
 
 with st.sidebar:
     st.markdown('<div class="brand"><span class="brand-mark">B</span><span class="brand-name">GESTIÓN<br>DE SERVICIOS</span><div class="brand-sub">BY BIOMEDICS</div></div>', unsafe_allow_html=True)
@@ -131,12 +137,23 @@ def kpis(items):
 servicios_aux = ["Reparación sencilla", "Reparación especializada", "Mantenimiento preventivo", "Mantenimiento correctivo", "Ajustes", "Cambio de tubo"]
 servicios_equipo = ["Reparación sencilla", "Reparación especializada", "Mantenimiento preventivo", "Mantenimiento correctivo", "Calibraciones", "Actualizaciones"]
 
-def asignacion(categoria, servicio):
+def asignar_tecnico(categoria, servicio):
+    """Asigna una persona concreta y distribuye las asignaciones según los porcentajes."""
     if categoria == "Equipo audiológico":
-        return "Ing. Echeverría (60%) / Raúl (40%)"
-    if servicio == "Cambio de tubo":
-        return "Alberto (50%) / Yon (50%)"
-    return "Técnico A (60%) / Raúl (40%)"
+        candidatos = [("Ing. Echeverría", 60), ("Raúl", 40)]
+    elif servicio == "Cambio de tubo":
+        candidatos = [("Alberto", 50), ("Yon", 50)]
+    else:
+        candidatos = [("Técnico A", 60), ("Raúl", 40)]
+
+    conteos = st.session_state.conteo_asignaciones
+    # Se elige al técnico con menor carga relativa respecto de su porcentaje.
+    tecnico, porcentaje = min(
+        candidatos,
+        key=lambda item: conteos.get(item[0], 0) / item[1]
+    )
+    conteos[tecnico] = conteos.get(tecnico, 0) + 1
+    return tecnico, porcentaje
 
 servicios_demo = pd.DataFrame([
     ["SRV-2028-001", "Cliente de ejemplo", "Auxiliar auditivo", "Reparación sencilla", "Técnico A", "En diagnóstico"],
@@ -166,15 +183,64 @@ if perfil == "Recepción":
             recibido = st.text_input("Recibido por", placeholder="Nombre del empleado")
             empresa_servicio = st.text_input("Empresa que realiza el servicio", placeholder="Empresa responsable")
         revision = st.text_area("Reporte de revisión de ingreso", placeholder="Condiciones físicas, pruebas iniciales, accesorios recibidos y observaciones...", height=110)
-        propuesta = asignacion("Equipo audiológico" if categoria == "Equipo audiológico" else "Auxiliares auditivos", servicio)
-        st.info(f"**Asignación automática estimada:** {propuesta}")
-        submitted = st.form_submit_button("Vista previa del registro", type="primary", use_container_width=True)
+        st.caption("Al registrar el servicio, el sistema seleccionará un técnico conforme a las reglas y a la distribución acumulada.")
+        submitted = st.form_submit_button("Registrar servicio y asignar técnico", type="primary", use_container_width=True)
         if submitted:
-            st.success("Vista previa generada. En la versión conectada se generará el código y se notificará a los responsables.")
-            st.write({"Cliente": cliente, "Categoría": categoria, "Servicio": servicio, "Asignación": propuesta, "Número de serie": serial})
+            if not cliente.strip():
+                st.error("Captura el nombre del cliente para registrar el servicio.")
+            else:
+                tecnico, porcentaje = asignar_tecnico(categoria, servicio)
+                codigo = f"SRV-2028-{st.session_state.siguiente_codigo:03d}"
+                st.session_state.siguiente_codigo += 1
+                registro = {
+                    "Código": codigo,
+                    "Cliente": cliente.strip(),
+                    "Categoría": categoria,
+                    "Equipo": equipo,
+                    "Número de serie": serial,
+                    "Servicio": servicio,
+                    "Técnico asignado": tecnico,
+                    "Regla aplicada": f"{porcentaje}%",
+                    "Estatus": "Por asignar",
+                    "Correo": correo,
+                    "Contacto": contacto,
+                    "Empresa": empresa_cliente,
+                    "Reporte de ingreso": revision,
+                    "Precio": precio,
+                    "Periodo de entrega": entrega,
+                    "Recibido por": recibido,
+                    "Empresa que realiza el servicio": empresa_servicio,
+                }
+                st.session_state.servicios_registrados.insert(0, registro)
+                st.session_state.ultimo_registro = registro
+
+    if "ultimo_registro" in st.session_state:
+        ultimo = st.session_state.ultimo_registro
+        st.markdown(
+            f"""
+            <div style="background:#FFFFFF;border:1px solid #B9D9EF;border-left:6px solid {BLUE};
+                        border-radius:12px;padding:18px 20px;margin:14px 0;">
+              <div style="font-size:11px;letter-spacing:1px;font-weight:800;color:{MID};">SERVICIO REGISTRADO</div>
+              <div style="font-size:22px;font-weight:800;color:{NAVY};margin:5px 0 12px;">{ultimo["Código"]}</div>
+              <div style="color:#243B53;"><b>Cliente:</b> {ultimo["Cliente"]}</div>
+              <div style="color:#243B53;"><b>Servicio:</b> {ultimo["Servicio"]}</div>
+              <div style="color:#243B53;"><b>Técnico asignado:</b> <span style="font-size:18px;font-weight:800;color:{ROYAL};">{ultimo["Técnico asignado"]}</span></div>
+              <div style="color:#64748B;font-size:12px;margin-top:5px;">Regla aplicada: {ultimo["Regla aplicada"]} de participación.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     header("CONSULTA", "Servicios recientes")
-    st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
+    if st.session_state.servicios_registrados:
+        tabla_registros = pd.DataFrame(st.session_state.servicios_registrados)
+        st.dataframe(
+            tabla_registros[["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus"]],
+            use_container_width=True,
+            hide_index=True,
+        )
+    else:
+        st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
 
 elif perfil == "Laboratorio":
     header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
