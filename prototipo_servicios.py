@@ -267,7 +267,7 @@ def generar_reporte_pdf(registros):
         )
     ]
     if not registros:
-        elementos.append(Paragraph("No hay servicios registrados en esta sesión.", styles["Normal"]))
+        elementos.append(Paragraph("No hay servicios registrados.", styles["Normal"]))
     else:
         for indice, registro in enumerate(registros):
             elementos.append(Paragraph(
@@ -405,7 +405,7 @@ if perfil == "Recepción":
             hide_index=True,
         )
     else:
-        st.dataframe(servicios_demo, use_container_width=True, hide_index=True)
+        st.info("Todavía no hay servicios registrados.")
 
     st.markdown("### Registrar pago recibido en recepción")
     pagos_recepcion = [r for r in st.session_state.servicios_registrados if r.get("Categoría") == "Auxiliares auditivos"]
@@ -413,7 +413,7 @@ if perfil == "Recepción":
         codigo_pago = st.selectbox("Servicio de auxiliar auditivo", [r["Código"] for r in pagos_recepcion], key="recepcion_codigo_pago")
         registro_pago = next(r for r in pagos_recepcion if r["Código"] == codigo_pago)
         validado, revision, rechazado, saldo, estatus = resumen_pagos(registro_pago)
-        st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Saldo: $ {saldo:,.2f}")
+        st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Pagos balance: $ {saldo:,.2f}")
         with st.form("form_pago_recepcion", border=True):
             importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
             metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
@@ -480,7 +480,7 @@ elif perfil == "Laboratorio":
         codigo_tecnico = st.selectbox("Servicio de equipo audiológico", [r["Código"] for r in pagos_tecnico], key="laboratorio_codigo_pago")
         registro_tecnico = next(r for r in pagos_tecnico if r["Código"] == codigo_tecnico)
         validado, revision, rechazado, saldo, estatus = resumen_pagos(registro_tecnico)
-        st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Saldo: $ {saldo:,.2f}")
+        st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos validados: $ {validado:,.2f} · Pagos balance: $ {saldo:,.2f}")
         with st.form("form_pago_tecnico", border=True):
             importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
             metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
@@ -544,7 +544,7 @@ elif perfil == "Dirección general":
 elif perfil == "Cobranza":
     header("COBRANZA", "Revisión y conciliación de pagos", "Consulta los servicios y valida o rechaza los pagos registrados por Recepción y los técnicos.")
     registros_cobranza = st.session_state.servicios_registrados
-    datos_cobranza = pd.DataFrame(registros_cobranza) if registros_cobranza else servicios_demo.copy()
+    datos_cobranza = pd.DataFrame(registros_cobranza)
     for registro in registros_cobranza:
         validado, en_revision, rechazado, saldo, estatus = resumen_pagos(registro)
         registro["Estatus de pago"] = estatus
@@ -592,7 +592,7 @@ elif perfil == "Cobranza":
     resumen = []
     for reg in st.session_state.servicios_registrados:
         validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
-        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Saldo por cubrir": saldo, "Estatus": estatus})
+        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Pagos balance por cubrir": saldo, "Estatus": estatus})
     if resumen:
         st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
     st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Solo las transacciones validadas se consideran pagos efectivos.")
@@ -633,6 +633,7 @@ else:
             codigo_registro = registro["Código"]
             if codigo_registro in cambios_control.index:
                 registro["Estatus de entrega"] = cambios_control.loc[codigo_registro, "Estatus de entrega"]
+                guardar_registro(registro)
     else:
         st.info("Los controles de entrega y pago aparecerán cuando se registren servicios.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
