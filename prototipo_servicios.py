@@ -35,6 +35,13 @@ st.markdown(f"""
 div[data-testid="stMetric"] {{ background:white;border:1px solid #E2E8F0;padding:13px 15px;border-radius:13px; }}
 .stButton button[kind="primary"] {{ background:{ROYAL};border-color:{ROYAL}; }}
 h1,h2,h3 {{ color:{NAVY}; }}
+/* Contraste accesible en formularios, tablas y mensajes */
+.stButton button {{ color:{NAVY} !important; font-weight:700; }}
+.stButton button[kind="primary"] {{ color:#FFFFFF !important; background:{ROYAL} !important; border-color:{ROYAL} !important; }}
+[data-testid="stAlert"] {{ background:#EAF4FC !important; color:{NAVY} !important; border:1px solid #B9D9EF !important; }}
+[data-testid="stAlert"] p, [data-testid="stAlert"] div {{ color:{NAVY} !important; }}
+[data-testid="stDataFrame"], [data-testid="stDataEditor"] {{ color:{NAVY} !important; }}
+[data-testid="stWidgetLabel"] p, label, .stMarkdown p {{ color:#243B53; }}
 footer {{visibility:hidden;}}
 </style>
 """, unsafe_allow_html=True)
@@ -195,9 +202,9 @@ elif perfil == "Dirección general":
 else:
     header("MÓDULO 05", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
     kpis([("Usuarios", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
-    tab1, tab2, tab3, tab4 = st.tabs(["Asignaciones", "Usuarios", "Catálogo", "Notificaciones"])
+    tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Usuarios", "Catálogo", "Notificaciones"])
     with tab1:
-        st.markdown("#### Reglas de asignación automática")
+        st.markdown("#### Reglas para asignación automática")
         asignaciones = pd.DataFrame([
             ["Equipo audiológico", "Ing. Echeverría", 60], ["Equipo audiológico", "Raúl", 40],
             ["Auxiliares (excepto cambio de tubo)", "Técnico A", 60], ["Auxiliares (excepto cambio de tubo)", "Raúl", 40],
@@ -207,7 +214,7 @@ else:
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
         usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
-        st.dataframe(usuarios, use_container_width=True, hide_index=True)
+        usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])\n        st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
         st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
     with tab3:
         st.markdown("**Auxiliares auditivos**")
