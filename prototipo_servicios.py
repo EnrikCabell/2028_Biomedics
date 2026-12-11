@@ -426,7 +426,7 @@ if perfil == "Recepción":
         codigo_pago = st.selectbox("Servicio de auxiliar auditivo", [r["Código"] for r in pagos_recepcion], key="recepcion_codigo_pago")
         registro_pago = next(r for r in pagos_recepcion if r["Código"] == codigo_pago)
         confirmado, revision, rechazado, balance, estatus = resumen_pagos(registro_pago)
-        st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Pagos balance: $ {balance:,.2f}")
+        st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Balance: $ {balance:,.2f}")
         with st.form("form_pago_recepcion", border=True):
             importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
             metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
@@ -497,7 +497,7 @@ elif perfil == "Laboratorio":
         codigo_tecnico = st.selectbox("Servicio de equipo audiológico", [r["Código"] for r in pagos_tecnico], key="laboratorio_codigo_pago")
         registro_tecnico = next(r for r in pagos_tecnico if r["Código"] == codigo_tecnico)
         confirmado, revision, rechazado, balance, estatus = resumen_pagos(registro_tecnico)
-        st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Pagos balance: $ {balance:,.2f}")
+        st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Balance: $ {balance:,.2f}")
         with st.form("form_pago_tecnico", border=True):
             importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
             metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
@@ -546,17 +546,17 @@ elif perfil == "Dirección general":
     registros_direccion = st.session_state.servicios_registrados
     kpis([("Servicios totales", len(registros_direccion), "Base compartida"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in registros_direccion), "Cerrados"), ("En ejecución", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_direccion), "Activos")])
     total_precios = sum(float(r.get("Precio", 0) or 0) for r in registros_direccion)
-    total_confirmado = total_revision = total_rechazado = total_Balance = 0.0
+    total_confirmado = total_revision = total_rechazado = total_balance = 0.0
     filas_resumen_pago = []
     for reg in registros_direccion:
         confirmado, revision, rechazado, balance, estatus_pago = resumen_pagos(reg)
         total_confirmado += confirmado
         total_revision += revision
         total_rechazado += rechazado
-        total_Balance += balance
-        filas_resumen_pago.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe del servicio": float(reg.get("Precio", 0) or 0), "Pagos confirmados": confirmado, "Pagos en revisión": revision, "Pagos rechazados": rechazado, "Pagos balance": balance, "Estatus de pago": estatus_pago})
+        total_balance += balance
+        filas_resumen_pago.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe del servicio": float(reg.get("Precio", 0) or 0), "Pagos confirmados": confirmado, "Pagos en revisión": revision, "Pagos rechazados": rechazado, "Balance": balance, "Estatus de pago": estatus_pago})
     st.markdown("### Acumulados financieros")
-    kpis([("Importe total de servicios", f"$ {total_precios:,.2f}", "MXN"), ("Pagos recibidos y confirmados", f"$ {total_confirmado:,.2f}", "MXN"), ("Pagos en revisión", f"$ {total_revision:,.2f}", "MXN"), ("Pagos balance por cubrir", f"$ {total_Balance:,.2f}", "MXN")])
+    kpis([("Importe total de servicios", f"$ {total_precios:,.2f}", "MXN"), ("Pagos recibidos y confirmados", f"$ {total_confirmado:,.2f}", "MXN"), ("Pagos en revisión", f"$ {total_revision:,.2f}", "MXN"), ("Balance por cubrir", f"$ {total_balance:,.2f}", "MXN")])
     st.markdown("#### Resumen acumulado por servicio")
     if filas_resumen_pago:
         st.dataframe(pd.DataFrame(filas_resumen_pago), use_container_width=True, hide_index=True)
@@ -566,7 +566,7 @@ elif perfil == "Dirección general":
         {"Concepto": "Pagos confirmados", "Acumulado": total_confirmado},
         {"Concepto": "Pagos en revisión", "Acumulado": total_revision},
         {"Concepto": "Pagos rechazados", "Acumulado": total_rechazado},
-        {"Concepto": "Pagos balance por cubrir", "Acumulado": total_Balance},
+        {"Concepto": "Balance por cubrir", "Acumulado": total_balance},
     ])
     st.dataframe(resumen_general, use_container_width=True, hide_index=True)
     if registros_direccion:
@@ -625,18 +625,18 @@ elif perfil == "Cobranza":
                 if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
                     pago_revision["Confirmación"] = decision
                     pago_revision["Observaciones de Cobranza"] = observacion.strip()
-                    _, _, _, Balance_recalculado, estatus_recalculado = resumen_pagos(registro_revision)
+                    _, _, _, balance_recalculado, estatus_recalculado = resumen_pagos(registro_revision)
                     registro_revision["Estatus de pago"] = estatus_recalculado
                     guardar_registro(registro_revision)
                     st.success(f"Revisión guardada para {folio}. Estatus de pago actualizado: {estatus_recalculado}.")
                     st.rerun()
         else:
             st.info("No hay pagos en espera de revisión.")
-        st.markdown("### Pagos balance por servicio")
+        st.markdown("### Balance por servicio")
         resumen = []
         for reg in registros_cobranza:
             confirmado, revision, rechazado, balance, estatus = resumen_pagos(reg)
-            resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos confirmados": confirmado, "En revisión": revision, "Rechazados": rechazado, "Pagos balance por cubrir": balance, "Estatus": estatus})
+            resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos confirmados": confirmado, "En revisión": revision, "Rechazados": rechazado, "Balance por cubrir": balance, "Estatus": estatus})
         if resumen:
             st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
         st.caption("Los pagos en espera de revisión y rechazados no reducen el balance. Los pagos capturados al entregar el equipo se registran como confirmados.")
@@ -661,7 +661,7 @@ elif perfil == "Entrega":
                 "Pagos confirmados": confirmado,
                 "Pagos en revisión": en_revision,
                 "Pagos rechazados": rechazado,
-                "balance por cubrir": balance,
+                "Balance por cubrir": balance,
                 "ESTATUS DEL PAGO": estatus_pago,
             })
         df_entrega = pd.DataFrame(filas_entrega)
@@ -674,7 +674,7 @@ elif perfil == "Entrega":
                 "Pagos confirmados": st.column_config.NumberColumn(format="$ %.2f"),
                 "Pagos en revisión": st.column_config.NumberColumn(format="$ %.2f"),
                 "Pagos rechazados": st.column_config.NumberColumn(format="$ %.2f"),
-                "balance por cubrir": st.column_config.NumberColumn(format="$ %.2f"),
+                "Balance por cubrir": st.column_config.NumberColumn(format="$ %.2f"),
                 "ESTATUS DEL PAGO": st.column_config.TextColumn(help="Se calcula únicamente con pagos confirmados por Cobranza o recibidos al entregar."),
             },
         )
@@ -686,7 +686,7 @@ elif perfil == "Entrega":
         c_pago1, c_pago2, c_pago3 = st.columns(3)
         c_pago1.metric("Precio del servicio", f"$ {float(registro_entrega.get('Precio', 0) or 0):,.2f}")
         c_pago2.metric("Pagos confirmados", f"$ {confirmado:,.2f}")
-        c_pago3.metric("balance por cubrir", f"$ {balance:,.2f}")
+        c_pago3.metric("Balance por cubrir", f"$ {balance:,.2f}")
         if estatus_pago == "Liquidado":
             st.success("ESTATUS: PAGO LIQUIDADO. Puede continuar con la entrega.")
         elif estatus_pago == "Pago parcial":
@@ -718,7 +718,7 @@ elif perfil == "Entrega":
                         pago_entrega = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe_entrega), "Método": metodo_entrega, "Fecha": fecha_entrega.isoformat(), "Referencia": referencia_entrega.strip(), "Recibido por": persona_entrega.strip(), "Comprobante": comprobante_entrega.strip(), "Registrado desde": "Entrega", "Confirmación": "Confirmado", "Observaciones de Cobranza": "Pago recibido al entregar el equipo."}
                         registro_entrega.setdefault("Pagos", []).append(pago_entrega)
                         st.session_state.siguiente_pago += 1
-                    _, _, _, Balance_actualizado, estatus_actualizado = resumen_pagos(registro_entrega)
+                    _, _, _, balance_actualizado, estatus_actualizado = resumen_pagos(registro_entrega)
                     registro_entrega["Estatus de pago"] = estatus_actualizado
                     guardar_registro(registro_entrega)
                     st.success(f"Entrega del servicio {cod_entrega} registrada. Estatus de pago: {estatus_actualizado}.")
@@ -736,7 +736,7 @@ elif perfil == "Entrega":
             "Fecha de entrega": r.get("Fecha de entrega", "—"),
             "ESTATUS DEL PAGO": resumen_pagos(r)[4],
             "Pagos confirmados": resumen_pagos(r)[0],
-            "balance por cubrir": resumen_pagos(r)[3],
+            "Balance por cubrir": resumen_pagos(r)[3],
         } for r in entregas_realizadas])
         st.dataframe(tabla_entregas, use_container_width=True, hide_index=True)
     else:
