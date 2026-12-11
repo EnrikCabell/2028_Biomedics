@@ -162,7 +162,7 @@ if perfil == "Recepción":
             opciones = servicios_aux if categoria == "Auxiliares auditivos" else servicios_equipo
             servicio = st.selectbox("Servicio solicitado", opciones)
             precio = st.number_input("Precio", min_value=0.0, step=100.0, format="%.2f")
-            entrega = st.text_input("Periodo de entrega", placeholder="Ej. 5 días hábiles")
+            entrega = st.text_input("Periodo de entrega", placeholder="Anota el plazo")
             recibido = st.text_input("Recibido por", placeholder="Nombre del empleado")
             empresa_servicio = st.text_input("Empresa que realiza el servicio", placeholder="Empresa responsable")
         revision = st.text_area("Reporte de revisión de ingreso", placeholder="Condiciones físicas, pruebas iniciales, accesorios recibidos y observaciones...", height=110)
