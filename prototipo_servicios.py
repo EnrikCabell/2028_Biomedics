@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from datetime import date
 
-st.set_page_config(page_title="Gestión de servicios | BIOMEDICS", page_icon="🛠️", layout="wide")
+st.set_page_config(page_title="SILCAB", page_icon="S", layout="wide")
 
 NAVY = "#092B50"
 ROYAL = "#123B78"
@@ -22,9 +22,9 @@ st.markdown(f"""
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
 .brand {{ padding: 8px 0 22px; }}
-.brand-mark {{ display:inline-flex; width:42px;height:42px;border-radius:12px;background:#fff;color:{ROYAL};align-items:center;justify-content:center;font-size:23px;font-weight:800;margin-right:10px;vertical-align:middle; }}
-.brand-name {{ display:inline-block;vertical-align:middle;font-weight:800;letter-spacing:.4px;font-size:17px;line-height:1.15; }}
-.brand-sub {{ font-size:10px;letter-spacing:2px;color:{ICE};margin-left:54px;margin-top:-2px; }}
+.brand-mark {{ display:inline-flex; width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#FFFFFF,#D9EFFB);color:{ROYAL};align-items:center;justify-content:center;font-size:25px;font-weight:900;margin-right:10px;vertical-align:middle;border:2px solid #64B5E8;box-shadow:0 0 0 3px rgba(255,255,255,.12); }}
+.brand-name {{ display:inline-block;vertical-align:middle;font-weight:900;letter-spacing:2px;font-size:22px;line-height:1.15; }}
+.brand-sub {{ font-size:9px;letter-spacing:1.5px;color:{ICE};margin-left:58px;margin-top:2px; }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:23px 26px;border-radius:18px;color:#fff;margin-bottom:20px; }}
 .hero h1 {{ color:white;font-size:27px;margin:0 0 5px 0; }}
 .hero p {{ color:#D9EFFB;margin:0;font-size:13px; }}
@@ -107,7 +107,7 @@ if "siguiente_codigo" not in st.session_state:
     st.session_state.siguiente_codigo = 1
 
 with st.sidebar:
-    st.markdown('<div class="brand"><span class="brand-mark">B</span><span class="brand-name">GESTIÓN<br>DE SERVICIOS</span><div class="brand-sub">BY BIOMEDICS</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand"><span class="brand-mark">S</span><span class="brand-name">SILCAB</span><div class="brand-sub">GESTIÓN DE SERVICIOS</div></div>', unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
     st.markdown("---")
@@ -120,9 +120,9 @@ with st.sidebar:
 
 st.markdown(f"""
 <div class="hero">
-  <div style="font-size:11px;letter-spacing:2px;color:#BBDDF4;font-weight:700">PLATAFORMA INTERNA · BIOMEDICS</div>
-  <h1>Control y seguimiento de servicios</h1>
-  <p>Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
+  <div style="font-size:11px;letter-spacing:2px;color:#BBDDF4;font-weight:700">PLATAFORMA DE GESTIÓN</div>
+  <h1>SILCAB</h1>
+  <p>Control y seguimiento de servicios · Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -341,4 +341,4 @@ else:
         st.caption("Las direcciones reales se configurarán cuando se conecte el servicio de correo.")
 
 st.markdown("---")
-st.markdown('<p style="text-align:center;color:#64748B;font-size:11px">BIOMEDICS · PROTOTIPO DE GESTIÓN DE SERVICIOS · DATOS FICTICIOS · NO CONECTADO A PRODUCCIÓN</p>', unsafe_allow_html=True)
+st.markdown('<div style="text-align:center;padding:10px 0 4px;color:#64748B;font-size:11px;letter-spacing:.5px;"><b style="color:#123B78;">CREATED AND MANAGED BY</b><br>JUAN ENRIQUE CABELLO VARGAS MSc. &amp; PhD.</div>', unsafe_allow_html=True)
