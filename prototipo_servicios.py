@@ -21,12 +21,12 @@ st.markdown(f"""
 .stApp {{ background: #F4F7FA; }}
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
-.brand {{ padding: 8px 0 22px; }}
-.brand-mark {{ display:inline-flex; width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#FFFFFF,#D9EFFB);color:{ROYAL};align-items:center;justify-content:center;font-size:25px;font-weight:900;margin-right:10px;vertical-align:middle;border:2px solid #64B5E8;box-shadow:0 0 0 3px rgba(255,255,255,.12); }}
-.brand-name {{ display:inline-block;vertical-align:middle;font-weight:900;letter-spacing:2px;font-size:22px;line-height:1.15; }}
-.brand-sub {{ font-size:9px;letter-spacing:1.5px;color:{ICE};margin-left:58px;margin-top:2px; }}
+.brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
+.brand-mark {{ width:62px;height:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:linear-gradient(145deg,#FFFFFF,#D9EFFB);border:1px solid #8CCBF0;box-shadow:0 7px 18px rgba(0,0,0,.22); }}\n.brand-mark svg {{ width:52px;height:52px;display:block; }}
+.brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
+.brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.15px;color:#D9EFFB !important;margin:7px 0 0;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.25); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:23px 26px;border-radius:18px;color:#fff;margin-bottom:20px; }}
-.hero h1 {{ color:white;font-size:27px;margin:0 0 5px 0; }}
+.hero h1 {{ color:white;font-size:38px;font-weight:900;letter-spacing:4px;margin:3px 0 8px 0;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
 .hero p {{ color:#D9EFFB;margin:0;font-size:13px; }}
 .section-kicker {{ color:{MID};font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 5px; }}
 .panel {{ background:white;border:1px solid #E2E8F0;border-radius:14px;padding:15px 17px;margin-bottom:12px; }}
@@ -107,7 +107,7 @@ if "siguiente_codigo" not in st.session_state:
     st.session_state.siguiente_codigo = 1
 
 with st.sidebar:
-    st.markdown('<div class="brand"><span class="brand-mark">S</span><span class="brand-name">SILCAB</span><div class="brand-sub">GESTIÓN DE SERVICIOS</div></div>', unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB"><defs><linearGradient id="silcabGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64B5E8"/><stop offset="1" stop-color="#123B78"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="none" stroke="#A9C5D9" stroke-width="3"/><path d="M18 50 Q28 28 38 50 T58 50 T78 50" fill="none" stroke="url(#silcabGrad)" stroke-width="7" stroke-linecap="round"/><path d="M50 18 C68 18 78 29 78 40 C78 52 67 57 51 61 C35 65 27 70 27 82 C27 91 37 96 50 96" fill="none" stroke="#123B78" stroke-width="8" stroke-linecap="round"/><circle cx="78" cy="23" r="6" fill="#E5B83F"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Administrador"])
     st.markdown("---")
@@ -341,4 +341,4 @@ else:
         st.caption("Las direcciones reales se configurarán cuando se conecte el servicio de correo.")
 
 st.markdown("---")
-st.markdown('<div style="text-align:center;padding:10px 0 4px;color:#64748B;font-size:11px;letter-spacing:.5px;"><b style="color:#123B78;">CREATED AND MANAGED BY</b><br>JUAN ENRIQUE CABELLO VARGAS MSc. &amp; PhD.</div>', unsafe_allow_html=True)
+st.markdown('<div style="text-align:center;padding:10px 0 4px;color:#64748B;font-size:11px;letter-spacing:.5px;"><i style="font-weight:600;color:#123B78;">Created and managed by</i><br><i>Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
