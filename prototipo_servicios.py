@@ -444,6 +444,9 @@ elif perfil == "Laboratorio":
         tecnico_actual = st.selectbox("Técnico", tecnicos)
         asignados = [r for r in registros_lab if r.get("Técnico asignado") == tecnico_actual]
         kpis([("Asignados", len(asignados), "Registros reales"), ("En proceso", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in asignados), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in asignados), "Cerrados")])
+        st.markdown("### Incidencias registradas")
+        incidencias_lab = pd.DataFrame([{"Código": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Incidencia registrada": r.get("Incidencia registrada", "") or "—", "Estatus": r.get("Estatus")} for r in asignados])
+        st.dataframe(incidencias_lab, use_container_width=True, hide_index=True)
         opciones_reg = {f'{r.get("Código")} · {r.get("Cliente")} · {r.get("Servicio")}': r for r in asignados}
         if opciones_reg:
             seleccion = st.selectbox("Servicio asignado", list(opciones_reg), key="lab_servicio")
@@ -463,9 +466,10 @@ elif perfil == "Laboratorio":
                 reporte_cierre = st.text_area("Reporte de cierre", value=registro_lab.get("Reporte de cierre", ""), height=100)
                 especificaciones = st.text_area("Especificaciones del servicio", value=registro_lab.get("Especificaciones", ""), height=100)
                 comentarios = st.text_area("Comentarios generales", value=registro_lab.get("Comentarios laboratorio", ""))
+                incidencia = st.text_area("Incidencia registrada", value=registro_lab.get("Incidencia registrada", ""), height=100, help="Describe fallas, retrasos, falta de refacciones, riesgos o cualquier situación que requiera seguimiento de Gerencia.")
                 guardar_lab = st.form_submit_button("Guardar actualización del servicio", type="primary", use_container_width=True)
                 if guardar_lab:
-                    registro_lab.update({"Estatus": nuevo_estatus, "Reporte inicial": reporte_inicial, "Reporte de progresión": reporte_progresion, "Reporte de cierre": reporte_cierre, "Especificaciones": especificaciones, "Comentarios laboratorio": comentarios})
+                    registro_lab.update({"Estatus": nuevo_estatus, "Reporte inicial": reporte_inicial, "Reporte de progresión": reporte_progresion, "Reporte de cierre": reporte_cierre, "Especificaciones": especificaciones, "Comentarios laboratorio": comentarios, "Incidencia registrada": incidencia.strip()})
                     guardar_registro(registro_lab)
                     st.success("La actualización quedó guardada y estará disponible en las demás vistas.")
                     st.rerun()
@@ -508,12 +512,12 @@ elif perfil == "Gerencia":
     kpis([("Servicios registrados", len(registros_gerencia), "Base compartida"), ("En ejecución", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_gerencia), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in registros_gerencia), "Cerrados")])
     if registros_gerencia:
         tabla_gerencia = pd.DataFrame(registros_gerencia)
-        columnas = [c for c in ["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus", "Periodo de entrega"] if c in tabla_gerencia.columns]
+        columnas = [c for c in ["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus", "Incidencia registrada", "Periodo de entrega"] if c in tabla_gerencia.columns]
         st.dataframe(tabla_gerencia[columnas], use_container_width=True, hide_index=True)
         codigo_gerencia = st.selectbox("Consultar asignación", [r["Código"] for r in registros_gerencia], key="gerencia_codigo")
         detalle = next(r for r in registros_gerencia if r["Código"] == codigo_gerencia)
         with st.container(border=True):
-            for campo in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre", "Periodo de entrega"]:
+            for campo in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Incidencia registrada", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre", "Periodo de entrega"]:
                 st.write(f'**{campo}:** {detalle.get(campo) or "—"}')
             st.checkbox("He revisado este registro y estoy enterado.", key=f'ack_gerencia_{codigo_gerencia}')
             comentario = st.text_area("Comentarios de Gerencia", value=detalle.get("Comentarios Gerencia", ""), key=f'comentario_gerencia_{codigo_gerencia}')
@@ -525,77 +529,142 @@ elif perfil == "Gerencia":
         st.info("No hay servicios registrados para consulta.")
 
 elif perfil == "Dirección general":
-    header("DIRECCIÓN GENERAL", "Consulta general de servicios", "Tablero actualizado a partir de los registros compartidos.")
+    header("DIRECCIÓN GENERAL", "Consulta general de servicios", "Indicadores operativos y acumulados financieros calculados desde los registros compartidos.")
     registros_direccion = st.session_state.servicios_registrados
     kpis([("Servicios totales", len(registros_direccion), "Base compartida"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in registros_direccion), "Cerrados"), ("En ejecución", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_direccion), "Activos")])
+    total_precios = sum(float(r.get("Precio", 0) or 0) for r in registros_direccion)
+    total_validado = total_revision = total_rechazado = total_saldo = 0.0
+    filas_resumen_pago = []
+    for reg in registros_direccion:
+        validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(reg)
+        total_validado += validado
+        total_revision += revision
+        total_rechazado += rechazado
+        total_saldo += saldo
+        filas_resumen_pago.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe del servicio": float(reg.get("Precio", 0) or 0), "Pagos validados": validado, "Pagos en revisión": revision, "Pagos rechazados": rechazado, "Pagos balance": saldo, "Estatus de pago": estatus_pago})
+    st.markdown("### Acumulados financieros")
+    kpis([("Importe total de servicios", f"$ {total_precios:,.2f}", "MXN"), ("Pagos recibidos y validados", f"$ {total_validado:,.2f}", "MXN"), ("Pagos en revisión", f"$ {total_revision:,.2f}", "MXN"), ("Pagos balance por cubrir", f"$ {total_saldo:,.2f}", "MXN")])
+    st.markdown("#### Resumen acumulado por servicio")
+    if filas_resumen_pago:
+        st.dataframe(pd.DataFrame(filas_resumen_pago), use_container_width=True, hide_index=True)
+    st.markdown("#### Concentrado general de pagos")
+    resumen_general = pd.DataFrame([
+        {"Concepto": "Importe total de servicios", "Acumulado": total_precios},
+        {"Concepto": "Pagos validados", "Acumulado": total_validado},
+        {"Concepto": "Pagos en revisión", "Acumulado": total_revision},
+        {"Concepto": "Pagos rechazados", "Acumulado": total_rechazado},
+        {"Concepto": "Pagos balance por cubrir", "Acumulado": total_saldo},
+    ])
+    st.dataframe(resumen_general, use_container_width=True, hide_index=True)
     if registros_direccion:
         df_direccion = pd.DataFrame(registros_direccion)
         columnas = [c for c in ["Código", "Cliente", "Categoría", "Servicio", "Técnico asignado", "Estatus", "Precio", "Estatus de entrega", "Estatus de pago"] if c in df_direccion.columns]
+        st.markdown("### Relación general de servicios")
         st.dataframe(df_direccion[columnas], use_container_width=True, hide_index=True)
         codigo_dir = st.selectbox("Consultar servicio", [r["Código"] for r in registros_direccion], key="direccion_codigo")
         detalle_dir = next(r for r in registros_direccion if r["Código"] == codigo_dir)
         with st.expander(f'Detalle del servicio {codigo_dir}', expanded=True):
-            for campo in ["Cliente", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre"]:
+            for campo in ["Cliente", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Incidencia registrada", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre"]:
                 st.write(f'**{campo}:** {detalle_dir.get(campo) or "—"}')
     else:
         st.info("No hay servicios registrados para consulta.")
     st.caption("Vista de consulta; los cambios operativos se realizan desde el área responsable.")
 
 elif perfil == "Cobranza":
-    header("COBRANZA", "Revisión y conciliación de pagos", "Consulta los servicios y valida o rechaza los pagos registrados por Recepción y los técnicos.")
+    header("COBRANZA", "Revisión, conciliación y entrega", "Consulta pagos, valida transacciones y registra la entrega de equipos terminados.")
     registros_cobranza = st.session_state.servicios_registrados
-    datos_cobranza = pd.DataFrame(registros_cobranza)
     for registro in registros_cobranza:
         validado, en_revision, rechazado, saldo, estatus = resumen_pagos(registro)
         registro["Estatus de pago"] = estatus
-    if registros_cobranza:
+        guardar_registro(registro)
+    tab_pagos, tab_entrega = st.tabs(["Pagos", "Entrega"])
+    with tab_pagos:
         datos_cobranza = pd.DataFrame(registros_cobranza)
-    total_cobranza = len(datos_cobranza)
-    kpis([("Servicios consultables", total_cobranza, "Registros disponibles")])
-    st.markdown("### Relación de servicios")
-    columnas_cobranza = [col for col in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Precio", "Estatus de entrega", "Estatus de pago", "Periodo de entrega"] if col in datos_cobranza.columns]
-    st.dataframe(datos_cobranza[columnas_cobranza], use_container_width=True, hide_index=True)
-    if not datos_cobranza.empty and "Código" in datos_cobranza.columns:
-        st.markdown("### Detalle de consulta")
-        codigos_cobranza = datos_cobranza["Código"].astype(str).tolist()
-        codigo_consulta = st.selectbox("Seleccionar servicio", codigos_cobranza)
-        detalle_cobranza = datos_cobranza.loc[datos_cobranza["Código"].astype(str) == codigo_consulta].iloc[0]
-        with st.container(border=True):
-            for campo in columnas_cobranza:
-                st.write(f"**{campo}:** {detalle_cobranza.get(campo, '—')}")
-    st.markdown("### Transacciones de pago")
-    movimientos = [(reg, pago) for reg in st.session_state.servicios_registrados for pago in reg.get("Pagos", [])]
-    if movimientos:
-        filas = [{"Folio": p.get("Folio de pago"), "Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe": p.get("Importe"), "Método": p.get("Método"), "Fecha": p.get("Fecha"), "Recibido por": p.get("Recibido por"), "Área": p.get("Registrado desde"), "Validación": p.get("Validación")} for reg, p in movimientos]
-        st.dataframe(pd.DataFrame(filas), use_container_width=True, hide_index=True)
-    else:
-        st.info("Todavía no hay transacciones de pago registradas.")
-    pagos_en_espera = [(reg, p) for reg, p in movimientos if p.get("Validación") == "En espera de revisión"]
-    if pagos_en_espera:
-        folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pagos_en_espera])
-        registro_revision, pago_revision = next((reg, p) for reg, p in pagos_en_espera if p.get("Folio de pago") == folio)
-        with st.container(border=True):
-            st.write(f"**Servicio:** {registro_revision.get('Código')} · {registro_revision.get('Cliente')}")
-            st.write(f"**Importe:** $ {float(pago_revision.get('Importe', 0)):,.2f} · **Recibido por:** {pago_revision.get('Recibido por')}")
-            st.write(f"**Método:** {pago_revision.get('Método')} · **Referencia:** {pago_revision.get('Referencia') or '—'}")
-            st.write(f"**Comprobante:** {pago_revision.get('Comprobante') or 'No indicado'}")
-            decision = st.selectbox("Resultado de revisión", ["En espera de revisión", "Validado", "Rechazado"], key=f"decision_{folio}")
-            observacion = st.text_area("Observaciones de Cobranza", key=f"observacion_{folio}")
-            if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
-                pago_revision["Validación"] = decision
-                pago_revision["Observaciones de Cobranza"] = observacion.strip()
-                guardar_registro(registro_revision)
-                st.success(f"Revisión guardada para {folio}.")
-    else:
-        st.info("No hay pagos en espera de revisión.")
-    st.markdown("### Pagos balance por servicio")
-    resumen = []
-    for reg in st.session_state.servicios_registrados:
-        validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
-        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Pagos balance por cubrir": saldo, "Estatus": estatus})
-    if resumen:
-        st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
-    st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Solo las transacciones validadas se consideran pagos efectivos.")
+        kpis([("Servicios consultables", len(datos_cobranza), "Registros disponibles")])
+        st.markdown("### Relación de servicios")
+        columnas_cobranza = [col for col in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Precio", "Estatus de entrega", "Estatus de pago", "Periodo de entrega"] if col in datos_cobranza.columns]
+        if not datos_cobranza.empty:
+            st.dataframe(datos_cobranza[columnas_cobranza], use_container_width=True, hide_index=True)
+            st.markdown("### Detalle de consulta")
+            codigo_consulta = st.selectbox("Seleccionar servicio", datos_cobranza["Código"].astype(str).tolist())
+            detalle_cobranza = next(r for r in registros_cobranza if str(r.get("Código")) == codigo_consulta)
+            with st.container(border=True):
+                for campo in columnas_cobranza:
+                    st.write(f"**{campo}:** {detalle_cobranza.get(campo, '—')}")
+        st.markdown("### Transacciones de pago")
+        movimientos = [(reg, pago) for reg in registros_cobranza for pago in reg.get("Pagos", [])]
+        if movimientos:
+            filas = [{"Folio": p.get("Folio de pago"), "Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Importe": p.get("Importe"), "Método": p.get("Método"), "Fecha": p.get("Fecha"), "Recibido por": p.get("Recibido por"), "Área": p.get("Registrado desde"), "Validación": p.get("Validación")} for reg, p in movimientos]
+            st.dataframe(pd.DataFrame(filas), use_container_width=True, hide_index=True)
+        else:
+            st.info("Todavía no hay transacciones de pago registradas.")
+        pagos_en_espera = [(reg, p) for reg, p in movimientos if p.get("Validación") == "En espera de revisión"]
+        if pagos_en_espera:
+            folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pagos_en_espera])
+            registro_revision, pago_revision = next((reg, p) for reg, p in pagos_en_espera if p.get("Folio de pago") == folio)
+            with st.container(border=True):
+                st.write(f"**Servicio:** {registro_revision.get('Código')} · {registro_revision.get('Cliente')}")
+                st.write(f"**Importe:** $ {float(pago_revision.get('Importe', 0)):,.2f} · **Recibido por:** {pago_revision.get('Recibido por')}")
+                st.write(f"**Método:** {pago_revision.get('Método')} · **Referencia:** {pago_revision.get('Referencia') or '—'}")
+                st.write(f"**Comprobante:** {pago_revision.get('Comprobante') or 'No indicado'}")
+                decision = st.selectbox("Resultado de revisión", ["En espera de revisión", "Validado", "Rechazado"], key=f"decision_{folio}")
+                observacion = st.text_area("Observaciones de Cobranza", key=f"observacion_{folio}")
+                if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
+                    pago_revision["Validación"] = decision
+                    pago_revision["Observaciones de Cobranza"] = observacion.strip()
+                    guardar_registro(registro_revision)
+                    st.success(f"Revisión guardada para {folio}.")
+                    st.rerun()
+        else:
+            st.info("No hay pagos en espera de revisión.")
+        st.markdown("### Pagos balance por servicio")
+        resumen = []
+        for reg in registros_cobranza:
+            validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
+            resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Pagos balance por cubrir": saldo, "Estatus": estatus})
+        if resumen:
+            st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
+        st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Los pagos capturados al entregar el equipo se registran como validados.")
+    with tab_entrega:
+        st.markdown("### Equipos terminados para entrega")
+        listos_entrega = [r for r in registros_cobranza if r.get("Estatus") == "Terminado" and r.get("Estatus de entrega") != "Entregado"]
+        if listos_entrega:
+            df_entrega = pd.DataFrame([{"Código de servicio": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Número de serie": r.get("Número de serie"), "Servicio": r.get("Servicio"), "Estatus": r.get("Estatus"), "Precio": float(r.get("Precio", 0) or 0), "Pagos balance": resumen_pagos(r)[3]} for r in listos_entrega])
+            st.dataframe(df_entrega, use_container_width=True, hide_index=True)
+            cod_entrega = st.selectbox("Código de servicio para entregar", [r.get("Código") for r in listos_entrega], key="codigo_entrega")
+            registro_entrega = next(r for r in listos_entrega if r.get("Código") == cod_entrega)
+            validado, revision, rechazado, saldo, estatus_pago = resumen_pagos(registro_entrega)
+            st.write(f"**Equipo:** {registro_entrega.get('Equipo') or '—'} · **Número de serie:** {registro_entrega.get('Número de serie') or '—'}")
+            st.write(f"**Precio:** $ {float(registro_entrega.get('Precio', 0) or 0):,.2f} · **Pagos validados:** $ {validado:,.2f} · **Pagos balance:** $ {saldo:,.2f}")
+            with st.form(f"form_entrega_{cod_entrega}", border=True):
+                persona_entrega = st.text_input("Persona que entrega el equipo *", value=registro_entrega.get("Entregado por", ""))
+                fecha_entrega = st.date_input("Fecha de entrega", value=date.today(), key=f"fecha_entrega_{cod_entrega}")
+                st.markdown("#### Pago recibido al entregar")
+                importe_entrega = st.number_input("Importe recibido", min_value=0.0, max_value=float(saldo), step=100.0, format="%.2f", help="Registra cero si no se recibió un pago en esta entrega.")
+                metodo_entrega = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"], key=f"metodo_entrega_{cod_entrega}")
+                referencia_entrega = st.text_input("Referencia de operación", key=f"referencia_entrega_{cod_entrega}")
+                comprobante_entrega = st.text_input("Comprobante o referencia", key=f"comprobante_entrega_{cod_entrega}")
+                confirmar_entrega = st.form_submit_button("Registrar entrega y actualizar pago", type="primary", use_container_width=True)
+                if confirmar_entrega:
+                    if not persona_entrega.strip():
+                        st.error("Indica el nombre de la persona que entrega el equipo.")
+                    elif importe_entrega > saldo:
+                        st.error("El importe supera los pagos balance por cubrir.")
+                    else:
+                        registro_entrega["Estatus de entrega"] = "Entregado"
+                        registro_entrega["Entregado por"] = persona_entrega.strip()
+                        registro_entrega["Fecha de entrega"] = fecha_entrega.isoformat()
+                        if importe_entrega > 0:
+                            pago_entrega = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe_entrega), "Método": metodo_entrega, "Fecha": fecha_entrega.isoformat(), "Referencia": referencia_entrega.strip(), "Recibido por": persona_entrega.strip(), "Comprobante": comprobante_entrega.strip(), "Registrado desde": "Entrega", "Validación": "Validado", "Observaciones de Cobranza": "Pago recibido al entregar el equipo."}
+                            registro_entrega.setdefault("Pagos", []).append(pago_entrega)
+                            st.session_state.siguiente_pago += 1
+                        _, _, _, saldo_actualizado, estatus_actualizado = resumen_pagos(registro_entrega)
+                        registro_entrega["Estatus de pago"] = estatus_actualizado
+                        guardar_registro(registro_entrega)
+                        st.success(f"Entrega del servicio {cod_entrega} registrada. Estatus de pago: {estatus_actualizado}.")
+                        st.rerun()
+        else:
+            st.info("No hay equipos con estatus Terminado disponibles para entrega.")
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
