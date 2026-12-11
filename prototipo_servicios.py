@@ -186,12 +186,12 @@ servicios_demo = pd.DataFrame([
 def resumen_pagos(registro):
     movimientos = registro.get("Pagos", [])
     validados = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Validado")
-    pendientes = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Pendiente de revisión")
+    pagos_en_espera = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "En espera de revisión")
     rechazados = sum(float(p.get("Importe", 0)) for p in movimientos if p.get("Validación") == "Rechazado")
     precio = float(registro.get("Precio", 0) or 0)
     saldo = max(precio - validados, 0)
     estatus = "No pagado" if validados <= 0 else ("Pago parcial" if saldo > 0 else "Liquidado")
-    return validados, pendientes, rechazados, saldo, estatus
+    return validados, pagos_en_espera, rechazados, saldo, estatus
 
 def generar_reporte_pdf(registros):
     buffer = BytesIO()
@@ -386,11 +386,11 @@ if perfil == "Recepción":
             guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
             if guardar:
                 if importe > saldo:
-                    st.error("El importe supera el saldo pendiente validado.")
+                    st.error("El importe supera el saldo por cubrir calculado sobre pagos validados.")
                 elif not receptor.strip():
                     st.error("Indica quién recibió el pago.")
                 else:
-                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Validación": "Pendiente de revisión", "Observaciones de Cobranza": ""}
+                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Validación": "En espera de revisión", "Observaciones de Cobranza": ""}
                     st.session_state.siguiente_pago += 1
                     registro_pago.setdefault("Pagos", []).append(pago)
                     st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
@@ -399,7 +399,7 @@ if perfil == "Recepción":
 
 elif perfil == "Laboratorio":
     header("LABORATORIO", "Bandeja de laboratorio", "El técnico consulta sus servicios asignados, actualiza el estatus y carga los reportes de trabajo.")
-    kpis([("Asignados a mi acceso", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes pendientes")])
+    kpis([("Asignados a mi acceso", "08", "2 nuevos"), ("En proceso", "03", "Activos"), ("Por cerrar", "02", "Reportes en espera")])
     st.markdown("### Servicio asignado · SRV-2028-001")
     a, b = st.columns([1.2, 1])
     with a:
@@ -424,7 +424,7 @@ elif perfil == "Laboratorio":
     r1, r2 = st.columns(2)
     with r1:
         st.text_area("Reporte inicial", placeholder="Diagnóstico, pruebas realizadas y hallazgos...", height=125)
-        st.text_area("Reporte de progresión", placeholder="Avances, actividades y pendientes...", height=125)
+        st.text_area("Reporte de progresión", placeholder="Avances, actividades y asuntos en espera...", height=125)
     with r2:
         st.text_area("Reporte de cierre", placeholder="Trabajo realizado, resultados y recomendaciones...", height=125)
         st.text_area("Especificaciones del servicio", placeholder="Parámetros y detalles técnicos...", height=125)
@@ -449,11 +449,11 @@ elif perfil == "Laboratorio":
             guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
             if guardar:
                 if importe > saldo:
-                    st.error("El importe supera el saldo pendiente validado.")
+                    st.error("El importe supera el saldo por cubrir calculado sobre pagos validados.")
                 elif not receptor.strip():
                     st.error("Indica quién recibió el pago.")
                 else:
-                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Validación": "Pendiente de revisión", "Observaciones de Cobranza": ""}
+                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Validación": "En espera de revisión", "Observaciones de Cobranza": ""}
                     st.session_state.siguiente_pago += 1
                     registro_tecnico.setdefault("Pagos", []).append(pago)
                     st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
@@ -469,7 +469,7 @@ elif perfil == "Gerencia":
         st.markdown("### Detalle · SRV-2028-001")
         st.write("Cliente: Cliente de ejemplo · Auxiliar auditivo · Reparación sencilla")
         st.write("Técnico asignado: Técnico A · Entrega estimada: 5 días hábiles")
-        st.write("Reporte inicial: Disponible · Progresión: En actualización · Cierre: Pendiente")
+        st.write("Reporte inicial: Disponible · Progresión: En actualización · Cierre: En espera")
         st.checkbox("He revisado este registro y estoy enterado.", key="demo_ack_gerencia")
         st.session_state.demo_comments["Gerencia"] = st.text_area("Comentarios generales", value=st.session_state.demo_comments["Gerencia"], placeholder="Anota observaciones que consideres pertinentes...")
         st.button("Vista previa de constancia", type="primary", use_container_width=True)
@@ -485,7 +485,7 @@ elif perfil == "Dirección general":
         st.write("**Equipo:** Auxiliar auditivo · **Serial:** AUX-00125")
         st.write("**Servicio:** Reparación sencilla · **Técnico:** Técnico A")
         st.write("**Estatus:** " + st.session_state.demo_status)
-        st.write("**Reporte inicial:** Disponible · **Progresión:** En actualización · **Cierre:** Pendiente")
+        st.write("**Reporte inicial:** Disponible · **Progresión:** En actualización · **Cierre:** En espera")
     with st.container(border=True):
         st.markdown("### Constancia de conocimiento")
         st.checkbox("He revisado este servicio y estoy enterado.", key="demo_ack_direccion")
@@ -522,31 +522,31 @@ elif perfil == "Cobranza":
         st.dataframe(pd.DataFrame(filas), use_container_width=True, hide_index=True)
     else:
         st.info("Todavía no hay movimientos de pago registrados.")
-    pendientes = [(reg, p) for reg, p in movimientos if p.get("Validación") == "Pendiente de revisión"]
-    if pendientes:
-        folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pendientes])
-        registro_revision, pago_revision = next((reg, p) for reg, p in pendientes if p.get("Folio de pago") == folio)
+    pagos_en_espera = [(reg, p) for reg, p in movimientos if p.get("Validación") == "En espera de revisión"]
+    if pagos_en_espera:
+        folio = st.selectbox("Seleccionar pago para revisión", [p.get("Folio de pago") for _, p in pagos_en_espera])
+        registro_revision, pago_revision = next((reg, p) for reg, p in pagos_en_espera if p.get("Folio de pago") == folio)
         with st.container(border=True):
             st.write(f"**Servicio:** {registro_revision.get('Código')} · {registro_revision.get('Cliente')}")
             st.write(f"**Importe:** $ {float(pago_revision.get('Importe', 0)):,.2f} · **Recibido por:** {pago_revision.get('Recibido por')}")
             st.write(f"**Método:** {pago_revision.get('Método')} · **Referencia:** {pago_revision.get('Referencia') or '—'}")
             st.write(f"**Comprobante:** {pago_revision.get('Comprobante') or 'No indicado'}")
-            decision = st.selectbox("Resultado de revisión", ["Pendiente de revisión", "Validado", "Rechazado"], key=f"decision_{folio}")
+            decision = st.selectbox("Resultado de revisión", ["En espera de revisión", "Validado", "Rechazado"], key=f"decision_{folio}")
             observacion = st.text_area("Observaciones de Cobranza", key=f"observacion_{folio}")
             if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
                 pago_revision["Validación"] = decision
                 pago_revision["Observaciones de Cobranza"] = observacion.strip()
                 st.success(f"Revisión guardada para {folio}.")
     else:
-        st.info("No hay pagos pendientes de revisión.")
+        st.info("No hay pagos en espera de revisión.")
     st.markdown("### Saldos por servicio")
     resumen = []
     for reg in st.session_state.servicios_registrados:
         validado, revision, rechazado, saldo, estatus = resumen_pagos(reg)
-        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Saldo pendiente": saldo, "Estatus": estatus})
+        resumen.append({"Código": reg.get("Código"), "Cliente": reg.get("Cliente"), "Precio": reg.get("Precio"), "Pagos validados": validado, "En revisión": revision, "Rechazados": rechazado, "Saldo por cubrir": saldo, "Estatus": estatus})
     if resumen:
         st.dataframe(pd.DataFrame(resumen), use_container_width=True, hide_index=True)
-    st.caption("Los pagos pendientes de revisión y rechazados no reducen el saldo. Solo los movimientos validados se consideran pagos efectivos.")
+    st.caption("Los pagos en espera de revisión y rechazados no reducen el saldo. Solo los movimientos validados se consideran pagos efectivos.")
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
