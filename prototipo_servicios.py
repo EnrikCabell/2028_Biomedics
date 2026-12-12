@@ -966,7 +966,7 @@ else:
         st.markdown("**Equipo audiológico**")
         st.write(", ".join(servicios_equipo))
     with tab4:
-        st.markdown("#### Avisos de asignaciones")
+        st.markdown("#### Avisos sobre asignaciones")
         avisos_asignacion = [
             r for r in st.session_state.servicios_registrados
             if str(r.get("Técnico asignado", "")).strip()
