@@ -77,6 +77,7 @@ h1,h2,h3 {{ color:{NAVY}; }}
 .stApp [data-baseweb="textarea"] > div {{
   background-color:#FFFFFF !important;
 }}
+.stApp [data-baseweb="input"] input {{ line-height:1.5 !important; min-height:44px !important; padding-top:10px !important; padding-bottom:10px !important; box-sizing:border-box !important; }}
 .stApp input::placeholder, .stApp textarea::placeholder {{
   color:#64748B !important;
   -webkit-text-fill-color:#64748B !important;
@@ -301,8 +302,8 @@ with st.sidebar:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
-                usuario_login = st.text_input("Usuario")
-                clave_login = st.text_input("Contraseña", type="password")
+                usuario_login = st.text_input("Customer")
+                clave_login = st.text_input("Key", type="password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
