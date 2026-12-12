@@ -3,6 +3,7 @@ import pandas as pd
 import sqlite3
 import json
 import os
+import hmac
 from datetime import date
 from io import BytesIO
 from html import escape
@@ -173,17 +174,60 @@ folios = [int(str(p.get("Folio de pago", "PAG-0000")).split("-")[-1])
           for r in st.session_state.servicios_registrados for p in r.get("Pagos", [])]
 st.session_state.siguiente_pago = max(folios or [0]) + 1
 
+PERFILES = ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Entrega", "Administrador"]
+
+def obtener_usuarios_configurados():
+    try:
+        return dict(st.secrets.get("usuarios", {}))
+    except Exception:
+        return {}
+
+usuarios_configurados = obtener_usuarios_configurados()
+autenticacion_activa = bool(usuarios_configurados)
+
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con escudo heptagonal ancho en la parte superior y punta inferior"><defs><linearGradient id="silcabBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#071F49"/><stop offset="55%" stop-color="#164A91"/><stop offset="100%" stop-color="#2878B9"/></linearGradient></defs><path d="M7 8 L93 8 L98 43 L84 76 L50 106 L16 76 L2 43 Z" fill="url(#silcabBase)" stroke="#F08ABC" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 16 L86 16 L90 42 L78 70 L50 95 L22 70 L10 42 Z" fill="none" stroke="#F08ABC" stroke-width="1.8" stroke-linejoin="round"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#F08ABC" stroke="#092B50" stroke-width=".65" paint-order="stroke fill">S<tspan fill="#8CCBF0" stroke="#092B50">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con heptágono tecnológico de siete lados"><defs><linearGradient id="silcabBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#061A38"/><stop offset="52%" stop-color="#123B78"/><stop offset="100%" stop-color="#176EAA"/></linearGradient><linearGradient id="silcabEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F08ABC"/><stop offset="100%" stop-color="#8CCBF0"/></linearGradient></defs><path d="M8 7 L92 7 L98 39 L84 75 L50 105 L16 75 L2 39 Z" fill="url(#silcabBase)" stroke="url(#silcabEdge)" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 15 L84 15 L89 40 L77 69 L50 94 L23 69 L11 40 Z" fill="none" stroke="#8CCBF0" stroke-width="1.35" stroke-linejoin="bevel" opacity=".95"/><path d="M23 22 L77 22 L82 41 L72 64 L50 84 L28 64 L18 41 Z" fill="none" stroke="#FFFFFF" stroke-width=".7" stroke-linejoin="bevel" opacity=".28"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#F08ABC" stroke="#061A38" stroke-width=".8" paint-order="stroke fill">S<tspan fill="#8CCBF0" stroke="#061A38">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
-    perfil = st.selectbox("Vista de usuario", ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Entrega", "Administrador"])
+    if autenticacion_activa:
+        if st.session_state.get("silcab_usuario") not in usuarios_configurados:
+            st.session_state.pop("silcab_usuario", None)
+            with st.form("silcab_login"):
+                usuario_login = st.text_input("Usuario")
+                clave_login = st.text_input("Contraseña", type="password")
+                ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
+            if ingresar:
+                cuenta = usuarios_configurados.get(usuario_login.strip(), {})
+                clave_correcta = str(cuenta.get("password", ""))
+                if clave_correcta and hmac.compare_digest(clave_login, clave_correcta) and cuenta.get("perfil") in PERFILES:
+                    if cuenta.get("perfil") == "Laboratorio" and not str(cuenta.get("tecnico", "")).strip():
+                        st.error("La cuenta de Laboratorio requiere el campo tecnico en la configuración.")
+                    else:
+                        st.session_state["silcab_usuario"] = usuario_login.strip()
+                        st.rerun()
+                else:
+                    st.error("Usuario o contraseña incorrectos.")
+            st.info("Acceso protegido por usuario y contraseña.")
+            st.stop()
+        usuario_actual = st.session_state["silcab_usuario"]
+        cuenta_actual = usuarios_configurados[usuario_actual]
+        perfil = cuenta_actual["perfil"]
+        tecnico_usuario = str(cuenta_actual.get("tecnico", "")).strip()
+        st.write(f"**Usuario:** {usuario_actual}")
+        st.caption(f"Perfil: {perfil}")
+        if st.button("Cerrar sesión", use_container_width=True):
+            st.session_state.pop("silcab_usuario", None)
+            st.rerun()
+    else:
+        perfil = st.selectbox("Vista de demostración", PERFILES)
+        tecnico_usuario = ""
+        st.warning("Modo demostración: no hay autenticación activa. Configura usuarios en Streamlit Secrets para proteger los accesos.")
     st.markdown("---")
     st.caption("REGISTROS COMPARTIDOS · BASE DE DATOS")
     st.markdown("**Código de muestra**")
     st.code("SRV-2028-001")
     st.markdown("---")
     st.caption("Paleta corporativa")
-    st.markdown("🟦 Azul rey · Azul claro\n\n⬜ Grises · 🟨 Amarillo · 🟫 Café")
+    st.markdown("Azul rey · Azul claro\n\nGrises · Amarillo · Café")
 
 st.markdown(f"""
 <div class="hero">
@@ -454,7 +498,11 @@ elif perfil == "Laboratorio":
     registros_lab = st.session_state.servicios_registrados
     if registros_lab:
         tecnicos = sorted({r.get("Técnico asignado", "") for r in registros_lab if r.get("Técnico asignado")})
-        tecnico_actual = st.selectbox("Técnico", tecnicos)
+        if autenticacion_activa:
+            tecnico_actual = tecnico_usuario
+            st.caption(f"Cuenta técnica: {tecnico_actual}")
+        else:
+            tecnico_actual = st.selectbox("Técnico (demostración)", tecnicos)
         asignados = [r for r in registros_lab if r.get("Técnico asignado") == tecnico_actual]
         kpis([("Asignados", len(asignados), "Registros reales"), ("En proceso", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in asignados), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in asignados), "Cerrados")])
         st.markdown("### Incidencias registradas")
@@ -770,10 +818,21 @@ else:
         st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
-        usuarios = pd.DataFrame([["Recepción", "Captura"], ["Laboratorio", "Ejecución y reportes"], ["Gerencia", "Consulta y constancia"], ["Dirección general", "Consulta y constancia"], ["Cobranza", "Consulta, confirmación y rechazo de pagos"], ["Entrega", "Consulta de equipos terminados, registro de entrega y cobro al entregar"], ["Administrador", "Acceso total"]], columns=["Perfil", "Permisos"])
-        usuarios_estilo = usuarios.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight","700")]},{"selector":"td","props":[("color","#092B50")]}])
-        st.dataframe(usuarios_estilo, use_container_width=True, hide_index=True)
-        st.info("El administrador podrá crear, editar, desactivar usuarios y cambiar permisos.")
+        permisos = pd.DataFrame([
+            ["Recepción", "Registrar servicios", "Consultar servicios recientes", "Registrar pagos de auxiliares", "—"],
+            ["Laboratorio", "—", "Consultar solo servicios asignados", "Actualizar estatus y reportes", "Registrar pagos de equipos"],
+            ["Gerencia", "—", "Consultar servicios e incidencias", "Constancia y comentarios", "—"],
+            ["Dirección general", "—", "Consultar indicadores y servicios", "Solo lectura", "—"],
+            ["Cobranza", "—", "Consultar precios y transacciones", "Confirmar o rechazar pagos", "—"],
+            ["Entrega", "—", "Consultar equipos terminados", "Registrar entrega y pagos recibidos", "—"],
+            ["Administrador", "Configurar accesos", "Consultar configuración", "Administrar reglas y catálogos", "Descargar reporte PDF"],
+        ], columns=["Perfil", "Captura", "Consulta", "Operación autorizada", "Funciones adicionales"])
+        permisos_estilo = permisos.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight":"700")]},{"selector":"td","props":[("color","#092B50")]}])
+        st.dataframe(permisos_estilo, use_container_width=True, hide_index=True)
+        if autenticacion_activa:
+            st.info("Los perfiles se asignan a cada cuenta desde Streamlit Secrets. Las cuentas de Laboratorio deben incluir su técnico asignado.")
+        else:
+            st.warning("La selección de perfiles es solo demostrativa hasta configurar usuarios y contraseñas en Streamlit Secrets.")
     with tab3:
         st.markdown("**Auxiliares auditivos**")
         st.write(", ".join(servicios_aux))
