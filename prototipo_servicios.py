@@ -643,7 +643,7 @@ elif perfil == "Dirección general":
     st.caption("Vista de consulta; los cambios operativos se realizan desde el área responsable.")
 
 elif perfil == "Cobranza":
-    header("COBRANZA", "Revisión, conciliación y entrega", "Consulta pagos, valida transacciones y registra la entrega de equipos terminados.")
+    header("COBRANZA", "Revisión y conciliación de pagos", "Consulta pagos y confirma o rechaza transacciones registradas.")
     registros_cobranza = st.session_state.servicios_registrados
     for registro in registros_cobranza:
         confirmado, en_revision, rechazado, balance, estatus = resumen_pagos(registro)
@@ -803,8 +803,8 @@ elif perfil == "Entrega":
 
 
 else:
-    header("ADMINISTRACIÓN GENERAL", "Administración general", "Configuración integral de usuarios, permisos, catálogos, reglas de asignación y notificaciones.")
-    kpis([("Accesos", "05", "Perfiles"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
+    header("ADMINISTRACIÓN GENERAL", "Administración general", "Consulta la matriz de permisos y configura reglas, catálogos y notificaciones. Las cuentas se administran desde Streamlit Secrets.")
+    kpis([("Accesos", "07", "Perfiles definidos"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
     st.markdown("### Reporte de servicios")
     registros_reporte = st.session_state.servicios_registrados
     pdf_reporte = generar_reporte_pdf(registros_reporte)
