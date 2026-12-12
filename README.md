@@ -41,7 +41,20 @@ Al crear o editar la aplicación SILCAB, selecciona la rama `prototipo-gestion-s
 
 ### Configuración de accesos
 
-En Streamlit → Settings → Secrets, configura una cuenta por persona o usuario:
+En Streamlit → Settings → Secrets, establece `APP_ENV = "production"` y configura una cuenta por persona o usuario. En producción, la aplicación se detiene si no encuentra cuentas configuradas. Genera cada hash con este código local:
+
+```python
+import getpass
+import secrets
+import hashlib
+
+sal = secrets.token_hex(16)
+clave = getpass.getpass("Contraseña: ")
+hash_clave = hashlib.pbkdf2_hmac("sha256", clave.encode("utf-8"), sal.encode("utf-8"), 310000).hex()
+print(f"{sal}${hash_clave}")
+```
+
+Copia el resultado completo en el campo `password_hash` de la cuenta.
 
 ```toml
 [usuarios.recepcion]
