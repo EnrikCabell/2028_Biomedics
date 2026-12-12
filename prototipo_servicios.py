@@ -35,8 +35,8 @@ st.markdown(f"""
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
 .brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
-.brand-mark {{ width:62px;height:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#FFFFFF;border:1px solid #8CCBF0;box-shadow:0 5px 15px rgba(0,0,0,.20); }}
-.brand-mark svg {{ width:48px;height:48px;display:block; }}
+.brand-mark {{ width:68px;height:68px;min-width:68px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#061A38;border:1px solid #8CCBF0;box-shadow:0 5px 15px rgba(0,0,0,.24); }}
+.brand-mark svg {{ width:56px;height:60px;display:block; }}
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
 .brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16);display:flex;flex-direction:column;align-items:stretch; }}
@@ -285,7 +285,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB: monograma SC dentro de un heptágono tecnológico"><defs><linearGradient id="silcabBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#061A38"/><stop offset="55%" stop-color="#123B78"/><stop offset="100%" stop-color="#176EAA"/></linearGradient><linearGradient id="silcabEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F08ABC"/><stop offset="100%" stop-color="#8CCBF0"/></linearGradient></defs><path d="M8 7 L92 7 L98 39 L84 75 L50 105 L16 75 L2 39 Z" fill="url(#silcabBase)" stroke="url(#silcabEdge)" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 15 L84 15 L89 40 L77 69 L50 94 L23 69 L11 40 Z" fill="none" stroke="#8CCBF0" stroke-width="1.2" stroke-linejoin="round" opacity=".82"/><g fill="none" stroke="#8CCBF0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".72"><path d="M18 31 H29 L36 38"/><path d="M82 31 H71 L64 38"/><path d="M14 49 H25 L31 55"/><path d="M86 49 H75 L69 55"/><path d="M31 78 L39 70"/><path d="M69 78 L61 70"/></g><g fill="#F08ABC" stroke="#061A38" stroke-width=".6"><circle cx="18" cy="31" r="2"/><circle cx="82" cy="31" r="2"/></g><g fill="#8CCBF0" stroke="#061A38" stroke-width=".6"><circle cx="14" cy="49" r="2"/><circle cx="86" cy="49" r="2"/></g><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" letter-spacing="-2" fill="#F08ABC" stroke="#061A38" stroke-width=".8" paint-order="stroke fill">S<tspan fill="#8CCBF0" stroke="#061A38">C</tspan></text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con monograma SC en heptágono"><defs><linearGradient id="silcabShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123B78"/><stop offset="100%" stop-color="#061A38"/></linearGradient></defs><path d="M9 7 H91 L98 39 L83 76 L50 105 L17 76 L2 39 Z" fill="url(#silcabShield)" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><path d="M50 14 V94" stroke="#FFFFFF" stroke-width="1.4" opacity=".22"/><path d="M17 39 L50 14 L83 39" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".18"/><text x="39" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#F08ABC">S</text><text x="66" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#8CCBF0">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
@@ -921,7 +921,7 @@ else:
     )
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
     st.caption("La entrega de equipos se gestiona desde el perfil independiente Entrega. Cobranza conserva la revisión y confirmación de pagos.")
-    tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Notificaciones"])
+    tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Avisos"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
         asignaciones = pd.DataFrame([
@@ -966,11 +966,54 @@ else:
         st.markdown("**Equipo audiológico**")
         st.write(", ".join(servicios_equipo))
     with tab4:
-        st.text_input("Correo de recepción", placeholder="recepcion@empresa.com")
-        st.text_input("Correo de gerencia", placeholder="gerencia@empresa.com")
-        st.text_input("Correo de dirección general", placeholder="direccion@empresa.com")
-        st.text_input("Correo de notificación de asignaciones", placeholder="laboratorio@empresa.com")
-        st.caption("Las direcciones reales se configurarán cuando se conecte el servicio de correo.")
+        st.markdown("#### Avisos de asignaciones")
+        avisos_asignacion = [
+            r for r in st.session_state.servicios_registrados
+            if str(r.get("Técnico asignado", "")).strip()
+        ]
+        sin_asignacion = [
+            r for r in st.session_state.servicios_registrados
+            if not str(r.get("Técnico asignado", "")).strip()
+        ]
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Asignaciones registradas", len(avisos_asignacion))
+        a2.metric("Servicios sin asignar", len(sin_asignacion))
+        a3.metric("Asignaciones activas", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in avisos_asignacion))
+        if avisos_asignacion:
+            st.info("Aviso: las siguientes asignaciones ya tienen técnico responsable. El personal de Laboratorio puede consultar cada servicio desde su acceso.")
+            avisos_df = pd.DataFrame([{
+                "Código": r.get("Código"),
+                "Cliente": r.get("Cliente"),
+                "Categoría": r.get("Categoría"),
+                "Servicio": r.get("Servicio"),
+                "Técnico asignado": r.get("Técnico asignado"),
+                "Estatus": r.get("Estatus", "Por asignar"),
+                "Periodo de entrega": r.get("Periodo de entrega", ""),
+            } for r in avisos_asignacion])
+            st.dataframe(avisos_df, use_container_width=True, hide_index=True)
+            with st.expander("Consultar detalle de una asignación"):
+                codigo_aviso = st.selectbox(
+                    "Código de servicio",
+                    [str(r.get("Código")) for r in avisos_asignacion],
+                    key="codigo_aviso_asignacion",
+                )
+                aviso = next(r for r in avisos_asignacion if str(r.get("Código")) == codigo_aviso)
+                st.write(f"**Técnico responsable:** {aviso.get('Técnico asignado')}")
+                st.write(f"**Cliente:** {aviso.get('Cliente')}")
+                st.write(f"**Servicio:** {aviso.get('Servicio')}")
+                st.write(f"**Estatus:** {aviso.get('Estatus', 'Por asignar')}")
+                st.write(f"**Periodo de entrega:** {aviso.get('Periodo de entrega') or '—'}")
+        else:
+            st.info("Todavía no hay asignaciones registradas. Cuando Recepción registre un servicio, aquí aparecerá el aviso con el técnico asignado.")
+        if sin_asignacion:
+            st.warning(f"Hay {len(sin_asignacion)} servicio(s) sin técnico asignado.")
+            st.dataframe(pd.DataFrame([{
+                "Código": r.get("Código"),
+                "Cliente": r.get("Cliente"),
+                "Servicio": r.get("Servicio"),
+                "Estatus": r.get("Estatus", "Por asignar"),
+            } for r in sin_asignacion]), use_container_width=True, hide_index=True)
+        st.caption("Estos avisos se actualizan al consultar SILCAB. El envío de correos requiere conectar y configurar un servicio de correo.")
 
 st.markdown("---")
 st.markdown('<div style="text-align:center;padding:10px 0 4px;color:#64748B;font-size:11px;letter-spacing:.5px;"><i style="font-weight:600;color:#123B78;">Created and managed by</i><br><i>Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
