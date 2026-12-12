@@ -236,15 +236,6 @@ def guardar_matriz_permisos(matriz):
 MATRIZ_PERMISOS = cargar_matriz_permisos()
 def tiene_permiso(permiso):
     return permiso in MATRIZ_PERMISOS.get(perfil, [])
-PERMISO_VISTA = {
-    "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
-    "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
-    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
-    "Administrador": "ver_administracion",
-}
-if not tiene_permiso(PERMISO_VISTA.get(perfil, "")):
-    st.error("Tu cuenta no tiene autorización para consultar este acceso. Solicita al Administrador que revise la matriz de permisos.")
-    st.stop()
 
 
 def obtener_usuarios_configurados():
@@ -309,6 +300,16 @@ with st.sidebar:
     st.markdown("---")
     st.caption("Paleta corporativa")
     st.markdown("Azul rey · Azul claro\n\nGrises · Amarillo · Café")
+
+PERMISO_VISTA = {
+    "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
+    "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
+    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
+    "Administrador": "ver_administracion",
+}
+if not tiene_permiso(PERMISO_VISTA.get(perfil, "")):
+    st.error("Tu cuenta no tiene autorización para consultar este acceso. Solicita al Administrador que revise la matriz de permisos.")
+    st.stop()
 
 st.markdown(f"""
 <div class="hero">
