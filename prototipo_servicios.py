@@ -268,9 +268,9 @@ def tiene_permiso(permiso):
     return permiso in MATRIZ_PERMISOS.get(perfil_cuenta, [])
 
 
-def obtener_customers_configurados():
+def obtener_usuarios_configurados():
     try:
-        return dict(st.secrets.get("customers", {}))
+        return dict(st.secrets.get("usuarios", {}))
     except Exception:
         return {}
 
@@ -284,78 +284,78 @@ def verificar_password(clave, hash_configurado):
     ).hex()
     return hmac.compare_digest(hash_calculado, hash_esperado)
 
-customers_configurados = obtener_customers_configurados()
-autenticacion_activa = bool(customers_configurados)
+usuarios_configurados = obtener_usuarios_configurados()
+autenticacion_activa = bool(usuarios_configurados)
 
 try:
     entorno_silcab = str(st.secrets.get("APP_ENV", "development")).strip().lower()
 except Exception:
     entorno_silcab = "development"
 if entorno_silcab == "production" and not autenticacion_activa:
-    st.error("SILCAB está en producción, pero no hay cuentas configuradas. Define customers y keys en Streamlit Secrets.")
+    st.error("SILCAB está en producción, pero no hay cuentas configuradas. Define usuarios y contraseñas en Streamlit Secrets.")
     st.stop()
 
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con monograma SC en heptágono"><defs><linearGradient id="silcabShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123B78"/><stop offset="100%" stop-color="#061A38"/></linearGradient></defs><path d="M9 7 H91 L98 39 L83 76 L50 105 L17 76 L2 39 Z" fill="url(#silcabShield)" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><path d="M50 14 V94" stroke="#FFFFFF" stroke-width="1.4" opacity=".22"/><path d="M17 39 L50 14 L83 39" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".18"/><text x="39" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#F08ABC">S</text><text x="66" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#8CCBF0">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Panel de acceso")
     if autenticacion_activa:
-        if st.session_state.get("silcab_customer") not in customers_configurados:
-            st.session_state.pop("silcab_customer", None)
+        if st.session_state.get("silcab_usuario") not in usuarios_configurados:
+            st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
-                customer_login = st.text_input("Customer")
+                usuario_login = st.text_input("Customer")
                 clave_login = st.text_input("Key", type="password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
-                cuenta = customers_configurados.get(customer_login.strip(), {})
+                cuenta = usuarios_configurados.get(usuario_login.strip(), {})
                 hash_configurado = str(cuenta.get("password_hash", ""))
-                perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(customer_login.strip().lower(), {}).get("perfil"))
+                perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil"))
                 if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
-                    tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(customer_login.strip().lower(), {}).get("tecnicos", []))
+                    tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
                     tecnico_unico = str(cuenta.get("tecnico", "")).strip()
                     if tecnico_unico and not tecnicos_cuenta:
                         tecnicos_cuenta = [tecnico_unico]
                     if perfil_login == "Laboratorio" and not tecnicos_cuenta:
                         st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
                     else:
-                        st.session_state["silcab_customer"] = customer_login.strip()
+                        st.session_state["silcab_usuario"] = usuario_login.strip()
                         st.rerun()
                 else:
-                    st.error("Customer o key incorrectos.")
-            st.info("Acceso protegido por customer y key.")
+                    st.error("Customer o Key incorrectos.")
+            st.info("Acceso protegido por Customer y Key.")
             st.stop()
-        customer_actual = st.session_state["silcab_customer"]
-        cuenta_actual = customers_configurados[customer_actual]
-        perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(customer_actual.lower(), {}).get("perfil"))
-        tecnicos_customer = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(customer_actual.lower(), {}).get("tecnicos", [])))
+        usuario_actual = st.session_state["silcab_usuario"]
+        cuenta_actual = usuarios_configurados[usuario_actual]
+        perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
+        tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
         tecnico_unico = str(cuenta_actual.get("tecnico", "")).strip()
-        if tecnico_unico and not tecnicos_customer:
-            tecnicos_customer = [tecnico_unico]
-        if customer_actual == "laboratorio" and not tecnicos_customer:
-            tecnicos_customer = ["Técnico A", "Raúl"]
-        elif customer_actual == "ajustes" and not tecnicos_customer:
-            tecnicos_customer = ["Alberto", "Yon"]
-        elif customer_actual == "inge" and not tecnicos_customer:
-            tecnicos_customer = ["Ing. Echeverría"]
-        st.write(f"**Customer:** {customer_actual}")
+        if tecnico_unico and not tecnicos_usuario:
+            tecnicos_usuario = [tecnico_unico]
+        if usuario_actual == "laboratorio" and not tecnicos_usuario:
+            tecnicos_usuario = ["Técnico A", "Raúl"]
+        elif usuario_actual == "ajustes" and not tecnicos_usuario:
+            tecnicos_usuario = ["Alberto", "Yon"]
+        elif usuario_actual == "inge" and not tecnicos_usuario:
+            tecnicos_usuario = ["Ing. Echeverría"]
+        st.write(f"**Customer:** {usuario_actual}")
         st.caption(f"Perfil: {perfil_cuenta}")
         areas_disponibles = [perfil_cuenta]
         if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
             areas_disponibles.append("Entrega")
         perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa")
         if perfil_cuenta == "Laboratorio":
-            st.caption("Personal asociado: " + ", ".join(tecnicos_customer))
+            st.caption("Personal asociado: " + ", ".join(tecnicos_usuario))
         if st.button("Cerrar sesión", use_container_width=True):
-            st.session_state.pop("silcab_customer", None)
+            st.session_state.pop("silcab_usuario", None)
             st.rerun()
     else:
         perfil = st.selectbox("Vista de demostración", PERFILES)
         perfil_cuenta = perfil
-        tecnicos_customer = []
+        tecnicos_usuario = []
         areas_disponibles = [perfil_cuenta]
         if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
             areas_disponibles.append("Entrega")
         perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa_demo")
-        st.warning("Modo demostración: no hay autenticación activa. Configura customers en Streamlit Secrets para proteger los accesos.")
+        st.warning("Modo demostración: no hay autenticación activa. Configura usuarios en Streamlit Secrets para proteger los accesos.")
     st.markdown("---")
     st.caption("REGISTROS COMPARTIDOS · BASE DE DATOS")
     st.markdown("**Código de muestra**")
@@ -645,7 +645,7 @@ elif perfil == "Laboratorio":
     if registros_lab:
         tecnicos = sorted({r.get("Técnico asignado", "") for r in registros_lab if r.get("Técnico asignado")})
         if autenticacion_activa:
-            tecnicos_actuales = tecnicos_customer
+            tecnicos_actuales = tecnicos_usuario
             st.caption("Cuenta técnica: " + ", ".join(tecnicos_actuales))
         else:
             tecnicos_actuales = [st.selectbox("Técnico (demostración)", tecnicos)]
@@ -996,7 +996,7 @@ else:
         if autenticacion_activa:
             st.info("Cada cuenta recibe los permisos del perfil asignado en Streamlit Secrets. El Administrador puede ajustar la matriz desde esta pantalla.")
         else:
-            st.warning("La matriz se puede preparar en modo de demostración, pero la protección de producción exige cuentas y keys en Streamlit Secrets.")
+            st.warning("La matriz se puede preparar en modo de demostración, pero la protección de producción exige cuentas y contraseñas en Streamlit Secrets.")
     with tab3:
         st.markdown("**Auxiliares auditivos**")
         st.write(", ".join(servicios_aux))
