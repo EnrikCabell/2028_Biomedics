@@ -34,6 +34,13 @@ st.markdown(f"""
 .stApp {{ background: #F4F7FA; }}
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stCaption,
+[data-testid="stSidebar"] p {{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }}
+
 .brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
 .brand-mark {{ width:68px;height:68px;min-width:68px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#061A38;border:1px solid #8CCBF0;box-shadow:0 5px 15px rgba(0,0,0,.24); }}
 .brand-mark svg {{ width:56px;height:60px;display:block; }}
@@ -297,7 +304,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
 
 with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con monograma SC en heptágono"><defs><linearGradient id="silcabShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123B78"/><stop offset="100%" stop-color="#061A38"/></linearGradient></defs><path d="M9 7 H91 L98 39 L83 76 L50 105 L17 76 L2 39 Z" fill="url(#silcabShield)" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><path d="M50 14 V94" stroke="#FFFFFF" stroke-width="1.4" opacity=".22"/><path d="M17 39 L50 14 L83 39" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".18"/><text x="39" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#F08ABC">S</text><text x="66" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#8CCBF0">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
-    st.markdown("### Panel de acceso")
+    st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
             st.session_state.pop("silcab_usuario", None)
