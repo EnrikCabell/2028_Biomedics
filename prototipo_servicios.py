@@ -181,7 +181,7 @@ folios = [int(str(p.get("Folio de pago", "PAG-0000")).split("-")[-1])
 st.session_state.siguiente_pago = max(folios or [0]) + 1
 
 
-PERFILES = ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Entrega", "Administrador"]
+PERFILES = ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Administrador"]
 
 PERMISOS = {
     "ver_recepcion": "Consultar Recepción",
@@ -207,13 +207,12 @@ MATRIZ_PREDETERMINADA = {
     "Gerencia": ["ver_gerencia", "guardar_constancia_gerencia"],
     "Dirección general": ["ver_direccion"],
     "Cobranza": ["ver_cobranza", "revisar_pagos"],
-    "Entrega": ["ver_entrega", "registrar_entregas"],
     "Administrador": list(PERMISOS.keys()),
 }
 PERMISO_VISTA = {
     "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
     "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
-    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
+    "Cobranza": "ver_cobranza",
     "Administrador": "ver_administracion",
 }
 
@@ -254,7 +253,7 @@ MATRIZ_PERMISOS = cargar_matriz_permisos()
 # Inicializa la matriz en SQLite y conserva los permisos normalizados entre ejecuciones.
 guardar_matriz_permisos(MATRIZ_PERMISOS)
 def tiene_permiso(permiso):
-    return permiso in MATRIZ_PERMISOS.get(perfil, [])
+    return permiso in MATRIZ_PERMISOS.get(perfil_cuenta, [])
 
 
 def obtener_usuarios_configurados():
@@ -298,8 +297,12 @@ with st.sidebar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
                 hash_configurado = str(cuenta.get("password_hash", ""))
                 if hash_configurado and verificar_password(clave_login, hash_configurado) and cuenta.get("perfil") in PERFILES:
-                    if cuenta.get("perfil") == "Laboratorio" and not str(cuenta.get("tecnico", "")).strip():
-                        st.error("La cuenta de Laboratorio requiere el campo tecnico en la configuración.")
+                    tecnicos_cuenta = cuenta.get("tecnicos", [])
+                    tecnico_unico = str(cuenta.get("tecnico", "")).strip()
+                    if tecnico_unico and not tecnicos_cuenta:
+                        tecnicos_cuenta = [tecnico_unico]
+                    if cuenta.get("perfil") == "Laboratorio" and not tecnicos_cuenta:
+                        st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
                     else:
                         st.session_state["silcab_usuario"] = usuario_login.strip()
                         st.rerun()
@@ -309,16 +312,36 @@ with st.sidebar:
             st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
-        perfil = cuenta_actual["perfil"]
-        tecnico_usuario = str(cuenta_actual.get("tecnico", "")).strip()
+        perfil_cuenta = cuenta_actual["perfil"]
+        tecnicos_usuario = list(cuenta_actual.get("tecnicos", []))
+        tecnico_unico = str(cuenta_actual.get("tecnico", "")).strip()
+        if tecnico_unico and not tecnicos_usuario:
+            tecnicos_usuario = [tecnico_unico]
+        if usuario_actual == "laboratorio" and not tecnicos_usuario:
+            tecnicos_usuario = ["Técnico A", "Raúl"]
+        elif usuario_actual == "ajustes" and not tecnicos_usuario:
+            tecnicos_usuario = ["Alberto", "Yon"]
+        elif usuario_actual == "inge" and not tecnicos_usuario:
+            tecnicos_usuario = ["Ing. Echeverría"]
         st.write(f"**Usuario:** {usuario_actual}")
-        st.caption(f"Perfil: {perfil}")
+        st.caption(f"Perfil: {perfil_cuenta}")
+        areas_disponibles = [perfil_cuenta]
+        if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
+            areas_disponibles.append("Entrega")
+        perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa")
+        if perfil_cuenta == "Laboratorio":
+            st.caption("Personal asociado: " + ", ".join(tecnicos_usuario))
         if st.button("Cerrar sesión", use_container_width=True):
             st.session_state.pop("silcab_usuario", None)
             st.rerun()
     else:
         perfil = st.selectbox("Vista de demostración", PERFILES)
-        tecnico_usuario = ""
+        perfil_cuenta = perfil
+        tecnicos_usuario = []
+        areas_disponibles = [perfil_cuenta]
+        if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
+            areas_disponibles.append("Entrega")
+        perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa_demo")
         st.warning("Modo demostración: no hay autenticación activa. Configura usuarios en Streamlit Secrets para proteger los accesos.")
     st.markdown("---")
     st.caption("REGISTROS COMPARTIDOS · BASE DE DATOS")
@@ -328,7 +351,8 @@ with st.sidebar:
     st.caption("Paleta corporativa")
     st.markdown("Azul rey · Azul claro\n\nGrises · Amarillo · Café")
 
-if not tiene_permiso(PERMISO_VISTA.get(perfil, "")):
+permiso_vista_activa = "ver_entrega" if perfil == "Entrega" else PERMISO_VISTA.get(perfil_cuenta, "")
+if not tiene_permiso(permiso_vista_activa):
     st.error("Tu cuenta no tiene autorización para consultar este acceso. Solicita al Administrador que revise la matriz de permisos.")
     st.stop()
 
@@ -608,11 +632,11 @@ elif perfil == "Laboratorio":
     if registros_lab:
         tecnicos = sorted({r.get("Técnico asignado", "") for r in registros_lab if r.get("Técnico asignado")})
         if autenticacion_activa:
-            tecnico_actual = tecnico_usuario
-            st.caption(f"Cuenta técnica: {tecnico_actual}")
+            tecnicos_actuales = tecnicos_usuario
+            st.caption("Cuenta técnica: " + ", ".join(tecnicos_actuales))
         else:
-            tecnico_actual = st.selectbox("Técnico (demostración)", tecnicos)
-        asignados = [r for r in registros_lab if r.get("Técnico asignado") == tecnico_actual]
+            tecnicos_actuales = [st.selectbox("Técnico (demostración)", tecnicos)]
+        asignados = [r for r in registros_lab if r.get("Técnico asignado") in tecnicos_actuales]
         kpis([("Asignados", len(asignados), "Registros reales"), ("En proceso", sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in asignados), "Activos"), ("Terminados", sum(r.get("Estatus") == "Terminado" for r in asignados), "Cerrados")])
         st.markdown("### Incidencias registradas")
         incidencias_lab = pd.DataFrame([{"Código": r.get("Código"), "Cliente": r.get("Cliente"), "Equipo": r.get("Equipo"), "Incidencia registrada": r.get("Incidencia registrada", "") or "—", "Estatus": r.get("Estatus")} for r in asignados])
@@ -920,7 +944,7 @@ else:
         use_container_width=True,
     )
     st.caption("El PDF incluye los servicios registrados en la sesión actual y sus datos de recepción.")
-    st.caption("La entrega de equipos se gestiona desde el perfil independiente Entrega. Cobranza conserva la revisión y confirmación de pagos.")
+    st.caption("La entrega de equipos se habilita como acceso adicional desde la matriz de permisos. Cobranza conserva la revisión y confirmación de pagos.")
     tab1, tab2, tab3, tab4 = st.tabs(["Reglas para asignación", "Accesos", "Catálogo", "Avisos"])
     with tab1:
         st.markdown("#### Reglas para asignación automática")
@@ -933,7 +957,7 @@ else:
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
         st.markdown("#### Matriz efectiva de permisos")
-        st.caption("Los cambios se guardan en la base de datos SILCAB. Los permisos de consulta de cada perfil y el control total del Administrador permanecen activos para evitar bloqueos accidentales.")
+        st.caption("Los cambios se guardan en la base de datos SILCAB. Entrega es un permiso adicional, no un perfil: habilita su consulta y registro para los perfiles que selecciones.")
         filas_matriz = []
         for perfil_nombre in PERFILES:
             fila = {"Perfil": perfil_nombre}
