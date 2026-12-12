@@ -210,20 +210,39 @@ MATRIZ_PREDETERMINADA = {
     "Entrega": ["ver_entrega", "registrar_entregas"],
     "Administrador": list(PERMISOS.keys()),
 }
+PERMISO_VISTA = {
+    "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
+    "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
+    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
+    "Administrador": "ver_administracion",
+}
+
+def normalizar_matriz_permisos(matriz):
+    """Conserva los permisos elegidos y evita bloquear el acceso base de un perfil."""
+    normalizada = {}
+    for nombre in PERFILES:
+        permisos = matriz.get(nombre, MATRIZ_PREDETERMINADA[nombre])
+        normalizada[nombre] = [p for p in permisos if p in PERMISOS]
+        permiso_vista = PERMISO_VISTA[nombre]
+        if permiso_vista not in normalizada[nombre]:
+            normalizada[nombre].append(permiso_vista)
+    # El Administrador siempre conserva el control de la matriz y la administración.
+    normalizada["Administrador"] = list(PERMISOS.keys())
+    return normalizada
+
 def cargar_matriz_permisos():
     try:
         with conectar_db() as conn:
             fila = conn.execute("SELECT contenido FROM configuracion WHERE clave='matriz_permisos'").fetchone()
         if fila:
             guardada = json.loads(fila[0])
-            return {
-                nombre: [p for p in guardada.get(nombre, MATRIZ_PREDETERMINADA[nombre]) if p in PERMISOS]
-                for nombre in PERFILES
-            }
+            return normalizar_matriz_permisos(guardada)
     except Exception:
         pass
-    return {nombre: list(permisos) for nombre, permisos in MATRIZ_PREDETERMINADA.items()}
+    return normalizar_matriz_permisos(MATRIZ_PREDETERMINADA)
+
 def guardar_matriz_permisos(matriz):
+    matriz = normalizar_matriz_permisos(matriz)
     contenido = json.dumps(matriz, ensure_ascii=False)
     with conectar_db() as conn:
         conn.execute(
@@ -307,12 +326,6 @@ with st.sidebar:
     st.caption("Paleta corporativa")
     st.markdown("Azul rey · Azul claro\n\nGrises · Amarillo · Café")
 
-PERMISO_VISTA = {
-    "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
-    "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
-    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
-    "Administrador": "ver_administracion",
-}
 if not tiene_permiso(PERMISO_VISTA.get(perfil, "")):
     st.error("Tu cuenta no tiene autorización para consultar este acceso. Solicita al Administrador que revise la matriz de permisos.")
     st.stop()
@@ -918,7 +931,7 @@ else:
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
         st.markdown("#### Matriz efectiva de permisos")
-        st.caption("Los cambios se guardan en la base de datos SILCAB y se aplican a las operaciones de cada perfil.")
+        st.caption("Los cambios se guardan en la base de datos SILCAB. Los permisos de consulta de cada perfil y el control total del Administrador permanecen activos para evitar bloqueos accidentales.")
         filas_matriz = []
         for perfil_nombre in PERFILES:
             fila = {"Perfil": perfil_nombre}
@@ -937,12 +950,9 @@ else:
             for _, fila in matriz_editada.iterrows():
                 nombre_perfil = str(fila["Perfil"])
                 nueva_matriz[nombre_perfil] = [pid for pid, etiqueta in PERMISOS.items() if bool(fila[etiqueta])]
-            if "ver_administracion" not in nueva_matriz.get("Administrador", []):
-                nueva_matriz["Administrador"].append("ver_administracion")
-            if "administrar_matriz" not in nueva_matriz.get("Administrador", []):
-                nueva_matriz["Administrador"].append("administrar_matriz")
+            nueva_matriz = normalizar_matriz_permisos(nueva_matriz)
             guardar_matriz_permisos(nueva_matriz)
-            st.success("Matriz guardada. Los permisos se aplicarán en la siguiente ejecución.")
+            st.success("Matriz guardada. Los permisos se aplicaron y el acceso principal de cada perfil quedó protegido.")
             st.rerun()
         if autenticacion_activa:
             st.info("Cada cuenta recibe los permisos del perfil asignado en Streamlit Secrets. El Administrador puede ajustar la matriz desde esta pantalla.")
