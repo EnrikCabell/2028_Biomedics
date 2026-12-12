@@ -183,6 +183,17 @@ st.session_state.siguiente_pago = max(folios or [0]) + 1
 
 PERFILES = ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Administrador"]
 
+CUENTAS_BASE = {
+    "recepcion": {"perfil": "Recepción"},
+    "laboratorio": {"perfil": "Laboratorio", "tecnicos": ["Técnico A", "Raúl"]},
+    "ajustes": {"perfil": "Laboratorio", "tecnicos": ["Alberto", "Yon"]},
+    "inge": {"perfil": "Laboratorio", "tecnicos": ["Ing. Echeverría"]},
+    "gerencia": {"perfil": "Gerencia"},
+    "ceo": {"perfil": "Dirección general"},
+    "cobranza": {"perfil": "Cobranza"},
+    "administracion": {"perfil": "Administrador"},
+}
+
 PERMISOS = {
     "ver_recepcion": "Consultar Recepción",
     "registrar_servicios": "Registrar servicios",
@@ -296,8 +307,9 @@ with st.sidebar:
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
                 hash_configurado = str(cuenta.get("password_hash", ""))
-                if hash_configurado and verificar_password(clave_login, hash_configurado) and cuenta.get("perfil") in PERFILES:
-                    tecnicos_cuenta = cuenta.get("tecnicos", [])
+                perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil"))
+                if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
+                    tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
                     tecnico_unico = str(cuenta.get("tecnico", "")).strip()
                     if tecnico_unico and not tecnicos_cuenta:
                         tecnicos_cuenta = [tecnico_unico]
@@ -312,8 +324,8 @@ with st.sidebar:
             st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
-        perfil_cuenta = cuenta_actual["perfil"]
-        tecnicos_usuario = list(cuenta_actual.get("tecnicos", []))
+        perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
+        tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
         tecnico_unico = str(cuenta_actual.get("tecnico", "")).strip()
         if tecnico_unico and not tecnicos_usuario:
             tecnicos_usuario = [tecnico_unico]
@@ -930,7 +942,7 @@ elif perfil == "Entrega":
 
 else:
     header("ADMINISTRACIÓN GENERAL", "Administración general", "Consulta la matriz de permisos y configura reglas, catálogos y notificaciones. Las cuentas se administran desde Streamlit Secrets.")
-    kpis([("Accesos", "07", "Perfiles definidos"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
+    kpis([("Cuentas genéricas", "08", "Accesos configurables"), ("Servicios", "12", "Catálogo inicial"), ("Reglas", "03", "Distribución")])
     st.markdown("### Reporte de servicios")
     registros_reporte = st.session_state.servicios_registrados
     pdf_reporte = generar_reporte_pdf(registros_reporte)
