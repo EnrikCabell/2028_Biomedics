@@ -251,6 +251,8 @@ def guardar_matriz_permisos(matriz):
             (contenido,)
         )
 MATRIZ_PERMISOS = cargar_matriz_permisos()
+# Inicializa la matriz en SQLite y conserva los permisos normalizados entre ejecuciones.
+guardar_matriz_permisos(MATRIZ_PERMISOS)
 def tiene_permiso(permiso):
     return permiso in MATRIZ_PERMISOS.get(perfil, [])
 
