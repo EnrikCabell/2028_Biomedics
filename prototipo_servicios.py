@@ -4,6 +4,7 @@ import sqlite3
 import json
 import os
 import hmac
+import hashlib
 from datetime import date
 from io import BytesIO
 from html import escape
@@ -182,6 +183,16 @@ def obtener_usuarios_configurados():
     except Exception:
         return {}
 
+def verificar_password(clave, hash_configurado):
+    try:
+        salt, hash_esperado = str(hash_configurado).split("$", 1)
+    except ValueError:
+        return False
+    hash_calculado = hashlib.pbkdf2_hmac(
+        "sha256", clave.encode("utf-8"), salt.encode("utf-8"), 310000
+    ).hex()
+    return hmac.compare_digest(hash_calculado, hash_esperado)
+
 usuarios_configurados = obtener_usuarios_configurados()
 autenticacion_activa = bool(usuarios_configurados)
 
@@ -197,8 +208,8 @@ with st.sidebar:
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
-                clave_correcta = str(cuenta.get("password", ""))
-                if clave_correcta and hmac.compare_digest(clave_login, clave_correcta) and cuenta.get("perfil") in PERFILES:
+                hash_configurado = str(cuenta.get("password_hash", ""))
+                if hash_configurado and verificar_password(clave_login, hash_configurado) and cuenta.get("perfil") in PERFILES:
                     if cuenta.get("perfil") == "Laboratorio" and not str(cuenta.get("tecnico", "")).strip():
                         st.error("La cuenta de Laboratorio requiere el campo tecnico en la configuración.")
                     else:
