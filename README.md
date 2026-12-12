@@ -37,7 +37,7 @@ streamlit run SILCAB.py
 
 ### Publicación en Streamlit Community Cloud
 
-Al crear o editar la aplicación SILCAB, selecciona la rama `prototipo-gestion-servicios` y establece `SILCAB.py` como **Main file path**. No uses `app.py`, porque ese archivo inicia BIOMEDICS.
+En Streamlit Community Cloud crea una segunda aplicación para SILCAB (con su propia URL, sin modificar la aplicación BIOMEDICS). Selecciona la rama `prototipo-gestion-servicios` y establece `SILCAB.py` como **Main file path**. No uses `app.py`, porque ese archivo inicia BIOMEDICS.
 
 ### Configuración de accesos
 
