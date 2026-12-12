@@ -313,7 +313,7 @@ with st.sidebar:
                     tecnico_unico = str(cuenta.get("tecnico", "")).strip()
                     if tecnico_unico and not tecnicos_cuenta:
                         tecnicos_cuenta = [tecnico_unico]
-                    if cuenta.get("perfil") == "Laboratorio" and not tecnicos_cuenta:
+                    if perfil_login == "Laboratorio" and not tecnicos_cuenta:
                         st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
                     else:
                         st.session_state["silcab_usuario"] = usuario_login.strip()
