@@ -200,8 +200,6 @@ PERMISOS = {
     "ver_administracion": "Consultar Administración",
     "administrar_matriz": "Modificar matriz de permisos",
     "descargar_pdf": "Descargar reporte PDF",
-    "administrar_reglas": "Modificar reglas de asignación",
-    "administrar_catalogos": "Modificar catálogos y notificaciones",
 }
 MATRIZ_PREDETERMINADA = {
     "Recepción": ["ver_recepcion", "registrar_servicios", "registrar_pagos_auxiliares"],
