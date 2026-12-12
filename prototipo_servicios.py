@@ -134,6 +134,11 @@ def conectar_db():
         datos TEXT NOT NULL,
         actualizado TEXT DEFAULT CURRENT_TIMESTAMP
     )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS configuracion (
+        clave TEXT PRIMARY KEY,
+        contenido TEXT NOT NULL,
+        actualizado TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
     return conn
 
 def cargar_registros():
@@ -175,7 +180,72 @@ folios = [int(str(p.get("Folio de pago", "PAG-0000")).split("-")[-1])
           for r in st.session_state.servicios_registrados for p in r.get("Pagos", [])]
 st.session_state.siguiente_pago = max(folios or [0]) + 1
 
+
 PERFILES = ["Recepción", "Laboratorio", "Gerencia", "Dirección general", "Cobranza", "Entrega", "Administrador"]
+
+PERMISOS = {
+    "ver_recepcion": "Consultar Recepción",
+    "registrar_servicios": "Registrar servicios",
+    "registrar_pagos_auxiliares": "Registrar pagos de auxiliares",
+    "ver_laboratorio": "Consultar Laboratorio",
+    "actualizar_laboratorio": "Actualizar estatus y reportes",
+    "registrar_pagos_equipos": "Registrar pagos de equipos",
+    "ver_gerencia": "Consultar Gerencia",
+    "guardar_constancia_gerencia": "Guardar constancia y comentarios de Gerencia",
+    "ver_direccion": "Consultar Dirección general",
+    "ver_cobranza": "Consultar Cobranza",
+    "revisar_pagos": "Confirmar o rechazar pagos",
+    "ver_entrega": "Consultar Entrega",
+    "registrar_entregas": "Registrar entrega y pagos recibidos",
+    "ver_administracion": "Consultar Administración",
+    "administrar_matriz": "Modificar matriz de permisos",
+    "descargar_pdf": "Descargar reporte PDF",
+    "administrar_reglas": "Modificar reglas de asignación",
+    "administrar_catalogos": "Modificar catálogos y notificaciones",
+}
+MATRIZ_PREDETERMINADA = {
+    "Recepción": ["ver_recepcion", "registrar_servicios", "registrar_pagos_auxiliares"],
+    "Laboratorio": ["ver_laboratorio", "actualizar_laboratorio", "registrar_pagos_equipos"],
+    "Gerencia": ["ver_gerencia", "guardar_constancia_gerencia"],
+    "Dirección general": ["ver_direccion"],
+    "Cobranza": ["ver_cobranza", "revisar_pagos"],
+    "Entrega": ["ver_entrega", "registrar_entregas"],
+    "Administrador": list(PERMISOS.keys()),
+}
+def cargar_matriz_permisos():
+    try:
+        with conectar_db() as conn:
+            fila = conn.execute("SELECT contenido FROM configuracion WHERE clave='matriz_permisos'").fetchone()
+        if fila:
+            guardada = json.loads(fila[0])
+            return {
+                nombre: [p for p in guardada.get(nombre, MATRIZ_PREDETERMINADA[nombre]) if p in PERMISOS]
+                for nombre in PERFILES
+            }
+    except Exception:
+        pass
+    return {nombre: list(permisos) for nombre, permisos in MATRIZ_PREDETERMINADA.items()}
+def guardar_matriz_permisos(matriz):
+    contenido = json.dumps(matriz, ensure_ascii=False)
+    with conectar_db() as conn:
+        conn.execute(
+            "INSERT INTO configuracion(clave, contenido, actualizado) VALUES('matriz_permisos', ?, CURRENT_TIMESTAMP) "
+            "ON CONFLICT(clave) DO UPDATE SET contenido=excluded.contenido, actualizado=CURRENT_TIMESTAMP",
+            (contenido,)
+        )
+MATRIZ_PERMISOS = cargar_matriz_permisos()
+def tiene_permiso(permiso):
+    return permiso in MATRIZ_PERMISOS.get(perfil, [])
+PERMISO_VISTA = {
+    "Recepción": "ver_recepcion", "Laboratorio": "ver_laboratorio",
+    "Gerencia": "ver_gerencia", "Dirección general": "ver_direccion",
+    "Cobranza": "ver_cobranza", "Entrega": "ver_entrega",
+    "Administrador": "ver_administracion",
+}
+if not tiene_permiso(PERMISO_VISTA.get(perfil, "")):
+    st.error("Tu cuenta no tiene autorización para consultar este acceso. Solicita al Administrador que revise la matriz de permisos.")
+    st.stop()
+
 
 def obtener_usuarios_configurados():
     try:
@@ -395,59 +465,62 @@ if perfil == "Recepción":
     en_ejecucion = sum(r.get("Estatus") not in ("Terminado", "Entregado") for r in registros_recepcion)
     kpis([("Servicios registrados", total_registrados, "Base compartida"), ("Sin técnico asignado", sin_tecnico, "Requieren asignación"), ("En ejecución", en_ejecucion, "Servicios activos")])
     st.markdown("### Registrar un nuevo servicio")
-    with st.form("form_recepcion", border=True):
-        c1, c2 = st.columns(2)
-        with c1:
-            cliente = st.text_input("Nombre del cliente *", placeholder="Nombre completo")
-            correo = st.text_input("Correo electrónico", placeholder="cliente@correo.com")
-            contacto = st.text_input("Contacto", placeholder="Teléfono")
-            empresa_cliente = st.text_input("Empresa del cliente", placeholder="Razón social")
-            categoria = st.selectbox("Categoría del equipo", ["Auxiliares auditivos", "Equipo audiológico"])
-            equipo = st.text_input("Equipo / auxiliar", placeholder="Marca y modelo")
-        with c2:
-            serial = st.text_input("Número de serie", placeholder="Número de serie")
-            opciones = servicios_aux if categoria == "Auxiliares auditivos" else servicios_equipo
-            servicio = st.selectbox("Servicio solicitado", opciones)
-            precio = st.number_input("Precio", min_value=0.0, step=100.0, format="%.2f")
-            entrega = st.text_input("Periodo de entrega", placeholder="Anota el plazo")
-            recibido = st.text_input("Recibido por", placeholder="Nombre del empleado")
-            empresa_servicio = st.text_input("Empresa que realiza el servicio", placeholder="Empresa responsable")
-        revision = st.text_area("Reporte de revisión de ingreso", placeholder="Condiciones físicas, pruebas iniciales, accesorios recibidos y observaciones...", height=110)
-        st.caption("Al registrar el servicio, el sistema seleccionará un técnico conforme a las reglas y a la distribución acumulada.")
-        submitted = st.form_submit_button("Registrar servicio y asignar técnico", type="primary", use_container_width=True)
-        if submitted:
-            if not cliente.strip():
-                st.error("Captura el nombre del cliente para registrar el servicio.")
-            else:
-                tecnico, porcentaje = asignar_tecnico(categoria, servicio)
-                codigo = f"SRV-2028-{st.session_state.siguiente_codigo:03d}"
-                st.session_state.siguiente_codigo += 1
-                registro = {
-                    "Código": codigo,
-                    "Cliente": cliente.strip(),
-                    "Categoría": categoria,
-                    "Equipo": equipo,
-                    "Número de serie": serial,
-                    "Servicio": servicio,
-                    "Técnico asignado": tecnico,
-                    "Regla aplicada": f"{porcentaje}%",
-                    "Estatus": "Por asignar",
-                    "Correo": correo,
-                    "Contacto": contacto,
-                    "Empresa": empresa_cliente,
-                    "Reporte de ingreso": revision,
-                    "Precio": precio,
-                    "Estatus de entrega": "No entregado",
-                    "Estatus de pago": "No pagado",
-                    "Pagos": [],
-                    "Periodo de entrega": entrega,
-                    "Recibido por": recibido,
-                    "Empresa que realiza el servicio": empresa_servicio,
-                }
-                guardar_registro(registro)
-                st.session_state.servicios_registrados = cargar_registros()
-                st.session_state.ultimo_registro = registro
-
+    if tiene_permiso("registrar_servicios"):
+      with st.form("form_recepcion", border=True):
+          c1, c2 = st.columns(2)
+          with c1:
+              cliente = st.text_input("Nombre del cliente *", placeholder="Nombre completo")
+              correo = st.text_input("Correo electrónico", placeholder="cliente@correo.com")
+              contacto = st.text_input("Contacto", placeholder="Teléfono")
+              empresa_cliente = st.text_input("Empresa del cliente", placeholder="Razón social")
+              categoria = st.selectbox("Categoría del equipo", ["Auxiliares auditivos", "Equipo audiológico"])
+              equipo = st.text_input("Equipo / auxiliar", placeholder="Marca y modelo")
+          with c2:
+              serial = st.text_input("Número de serie", placeholder="Número de serie")
+              opciones = servicios_aux if categoria == "Auxiliares auditivos" else servicios_equipo
+              servicio = st.selectbox("Servicio solicitado", opciones)
+              precio = st.number_input("Precio", min_value=0.0, step=100.0, format="%.2f")
+              entrega = st.text_input("Periodo de entrega", placeholder="Anota el plazo")
+              recibido = st.text_input("Recibido por", placeholder="Nombre del empleado")
+              empresa_servicio = st.text_input("Empresa que realiza el servicio", placeholder="Empresa responsable")
+          revision = st.text_area("Reporte de revisión de ingreso", placeholder="Condiciones físicas, pruebas iniciales, accesorios recibidos y observaciones...", height=110)
+          st.caption("Al registrar el servicio, el sistema seleccionará un técnico conforme a las reglas y a la distribución acumulada.")
+          submitted = st.form_submit_button("Registrar servicio y asignar técnico", type="primary", use_container_width=True)
+          if submitted:
+              if not cliente.strip():
+                  st.error("Captura el nombre del cliente para registrar el servicio.")
+              else:
+                  tecnico, porcentaje = asignar_tecnico(categoria, servicio)
+                  codigo = f"SRV-2028-{st.session_state.siguiente_codigo:03d}"
+                  st.session_state.siguiente_codigo += 1
+                  registro = {
+                      "Código": codigo,
+                      "Cliente": cliente.strip(),
+                      "Categoría": categoria,
+                      "Equipo": equipo,
+                      "Número de serie": serial,
+                      "Servicio": servicio,
+                      "Técnico asignado": tecnico,
+                      "Regla aplicada": f"{porcentaje}%",
+                      "Estatus": "Por asignar",
+                      "Correo": correo,
+                      "Contacto": contacto,
+                      "Empresa": empresa_cliente,
+                      "Reporte de ingreso": revision,
+                      "Precio": precio,
+                      "Estatus de entrega": "No entregado",
+                      "Estatus de pago": "No pagado",
+                      "Pagos": [],
+                      "Periodo de entrega": entrega,
+                      "Recibido por": recibido,
+                      "Empresa que realiza el servicio": empresa_servicio,
+                  }
+                  guardar_registro(registro)
+                  st.session_state.servicios_registrados = cargar_registros()
+                  st.session_state.ultimo_registro = registro
+  
+    else:
+        st.info("Tu perfil puede consultar Recepción, pero no tiene permiso para registrar servicios.")
     if "ultimo_registro" in st.session_state:
         ultimo = st.session_state.ultimo_registro
         st.markdown(
@@ -482,25 +555,28 @@ if perfil == "Recepción":
         registro_pago = next(r for r in pagos_recepcion if r["Código"] == codigo_pago)
         confirmado, revision, rechazado, balance, estatus = resumen_pagos(registro_pago)
         st.write(f"Precio: $ {float(registro_pago.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Balance: $ {balance:,.2f}")
-        with st.form("form_pago_recepcion", border=True):
-            importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
-            metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
-            fecha = st.date_input("Fecha de recepción", value=date.today())
-            referencia = st.text_input("Referencia de operación")
-            receptor = st.text_input("Nombre de quien recibe")
-            comprobante = st.text_input("Nombre o referencia del comprobante")
-            guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
-            if guardar:
-                if importe > balance:
-                    st.error("El importe supera el balance por cubrir calculado sobre pagos confirmados.")
-                elif not receptor.strip():
-                    st.error("Indica quién recibió el pago.")
-                else:
-                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Confirmación": "En espera de revisión", "Observaciones de Cobranza": ""}
-                    st.session_state.siguiente_pago += 1
-                    registro_pago.setdefault("Pagos", []).append(pago)
-                    guardar_registro(registro_pago)
-                    st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+        if tiene_permiso("registrar_pagos_auxiliares"):
+          with st.form("form_pago_recepcion", border=True):
+              importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
+              metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
+              fecha = st.date_input("Fecha de recepción", value=date.today())
+              referencia = st.text_input("Referencia de operación")
+              receptor = st.text_input("Nombre de quien recibe")
+              comprobante = st.text_input("Nombre o referencia del comprobante")
+              guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
+              if guardar:
+                  if importe > balance:
+                      st.error("El importe supera el balance por cubrir calculado sobre pagos confirmados.")
+                  elif not receptor.strip():
+                      st.error("Indica quién recibió el pago.")
+                  else:
+                      pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Recepción", "Confirmación": "En espera de revisión", "Observaciones de Cobranza": ""}
+                      st.session_state.siguiente_pago += 1
+                      registro_pago.setdefault("Pagos", []).append(pago)
+                      guardar_registro(registro_pago)
+                      st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+        else:
+            st.info("Tu perfil no tiene permiso para registrar pagos de auxiliares.")
     else:
         st.info("No hay servicios de auxiliares auditivos registrados para capturar pagos.")
 
@@ -539,8 +615,8 @@ elif perfil == "Laboratorio":
                 especificaciones = st.text_area("Especificaciones del servicio", value=registro_lab.get("Especificaciones", ""), height=100)
                 comentarios = st.text_area("Comentarios generales", value=registro_lab.get("Comentarios laboratorio", ""))
                 incidencia = st.text_area("Incidencia registrada", value=registro_lab.get("Incidencia registrada", ""), height=100, help="Describe fallas, retrasos, falta de refacciones, riesgos o cualquier situación que requiera seguimiento de Gerencia.")
-                guardar_lab = st.form_submit_button("Guardar actualización del servicio", type="primary", use_container_width=True)
-                if guardar_lab:
+                guardar_lab = st.form_submit_button("Guardar actualización del servicio", type="primary", use_container_width=True, disabled=not tiene_permiso("actualizar_laboratorio"))
+                if guardar_lab and tiene_permiso("actualizar_laboratorio"):
                     registro_lab.update({"Estatus": nuevo_estatus, "Reporte inicial": reporte_inicial, "Reporte de progresión": reporte_progresion, "Reporte de cierre": reporte_cierre, "Especificaciones": especificaciones, "Comentarios laboratorio": comentarios, "Incidencia registrada": incidencia.strip()})
                     guardar_registro(registro_lab)
                     st.success("La actualización quedó guardada y estará disponible en las demás vistas.")
@@ -557,24 +633,27 @@ elif perfil == "Laboratorio":
         registro_tecnico = next(r for r in pagos_tecnico if r["Código"] == codigo_tecnico)
         confirmado, revision, rechazado, balance, estatus = resumen_pagos(registro_tecnico)
         st.write(f"Precio: $ {float(registro_tecnico.get('Precio', 0)):,.2f} · Pagos confirmados: $ {confirmado:,.2f} · Balance: $ {balance:,.2f}")
-        with st.form("form_pago_tecnico", border=True):
-            importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
-            metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
-            fecha = st.date_input("Fecha de recepción", value=date.today())
-            referencia = st.text_input("Referencia de operación")
-            receptor = st.text_input("Nombre del técnico que recibe")
-            comprobante = st.text_input("Nombre o referencia del comprobante")
-            guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
-            if guardar:
-                if importe > balance:
-                    st.error("El importe supera el balance por cubrir calculado sobre pagos confirmados.")
-                elif not receptor.strip():
-                    st.error("Indica quién recibió el pago.")
-                else:
-                    pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Confirmación": "En espera de revisión", "Observaciones de Cobranza": ""}
-                    registro_tecnico.setdefault("Pagos", []).append(pago)
-                    guardar_registro(registro_tecnico)
-                    st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+        if tiene_permiso("registrar_pagos_equipos"):
+          with st.form("form_pago_tecnico", border=True):
+              importe = st.number_input("Importe recibido", min_value=0.01, step=100.0, format="%.2f")
+              metodo = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"])
+              fecha = st.date_input("Fecha de recepción", value=date.today())
+              referencia = st.text_input("Referencia de operación")
+              receptor = st.text_input("Nombre del técnico que recibe")
+              comprobante = st.text_input("Nombre o referencia del comprobante")
+              guardar = st.form_submit_button("Registrar pago recibido", type="primary", use_container_width=True)
+              if guardar:
+                  if importe > balance:
+                      st.error("El importe supera el balance por cubrir calculado sobre pagos confirmados.")
+                  elif not receptor.strip():
+                      st.error("Indica quién recibió el pago.")
+                  else:
+                      pago = {"Folio de pago": f"PAG-{st.session_state.siguiente_pago:04d}", "Importe": float(importe), "Método": metodo, "Fecha": fecha.isoformat(), "Referencia": referencia.strip(), "Recibido por": receptor.strip(), "Comprobante": comprobante.strip(), "Registrado desde": "Laboratorio", "Confirmación": "En espera de revisión", "Observaciones de Cobranza": ""}
+                      registro_tecnico.setdefault("Pagos", []).append(pago)
+                      guardar_registro(registro_tecnico)
+                      st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
+        else:
+            st.info("Tu perfil no tiene permiso para registrar pagos de equipos.")
     else:
         st.info("No hay servicios de equipo audiológico registrados para capturar pagos.")
 
@@ -591,12 +670,13 @@ elif perfil == "Gerencia":
         with st.container(border=True):
             for campo in ["Código", "Cliente", "Empresa", "Categoría", "Equipo", "Número de serie", "Servicio", "Técnico asignado", "Estatus", "Incidencia registrada", "Reporte de ingreso", "Reporte inicial", "Reporte de progresión", "Reporte de cierre", "Periodo de entrega"]:
                 st.write(f'**{campo}:** {detalle.get(campo) or "—"}')
-            st.checkbox("He revisado este registro y estoy enterado.", key=f'ack_gerencia_{codigo_gerencia}')
-            comentario = st.text_area("Comentarios de Gerencia", value=detalle.get("Comentarios Gerencia", ""), key=f'comentario_gerencia_{codigo_gerencia}')
-            if st.button("Guardar comentarios de Gerencia", type="primary", key=f'guardar_gerencia_{codigo_gerencia}'):
+            constancia_gerencia = st.checkbox("He revisado este registro y estoy enterado.", value=bool(detalle.get("Constancia Gerencia", False)), key=f'ack_gerencia_{codigo_gerencia}', disabled=not tiene_permiso("guardar_constancia_gerencia"))
+            comentario = st.text_area("Comentarios de Gerencia", value=detalle.get("Comentarios Gerencia", ""), key=f'comentario_gerencia_{codigo_gerencia}', disabled=not tiene_permiso("guardar_constancia_gerencia"))
+            if st.button("Guardar comentarios de Gerencia", type="primary", key=f'guardar_gerencia_{codigo_gerencia}', disabled=not tiene_permiso("guardar_constancia_gerencia")) and tiene_permiso("guardar_constancia_gerencia"):
+                detalle["Constancia Gerencia"] = constancia_gerencia
                 detalle["Comentarios Gerencia"] = comentario
                 guardar_registro(detalle)
-                st.success("Comentario guardado.")
+                st.success("Constancia y comentario guardados.")
     else:
         st.info("No hay servicios registrados para consulta.")
 
@@ -681,7 +761,7 @@ elif perfil == "Cobranza":
                 st.write(f"**Comprobante:** {pago_revision.get('Comprobante') or 'No indicado'}")
                 decision = st.selectbox("Resultado de revisión", ["En espera de revisión", "Confirmado", "Rechazado"], key=f"decision_{folio}")
                 observacion = st.text_area("Observaciones de Cobranza", key=f"observacion_{folio}")
-                if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}"):
+                if st.button("Guardar revisión de pago", type="primary", key=f"guardar_{folio}", disabled=not tiene_permiso("revisar_pagos")) and tiene_permiso("revisar_pagos"):
                     pago_revision["Confirmación"] = decision
                     pago_revision["Observaciones de Cobranza"] = observacion.strip()
                     _, _, _, balance_recalculado, estatus_recalculado = resumen_pagos(registro_revision)
@@ -763,8 +843,8 @@ elif perfil == "Entrega":
             metodo_entrega = st.selectbox("Método de pago", ["Efectivo", "Transferencia", "Tarjeta", "Otro"], key=f"metodo_entrega_{cod_entrega}")
             referencia_entrega = st.text_input("Referencia de operación", key=f"referencia_entrega_{cod_entrega}")
             comprobante_entrega = st.text_input("Comprobante o referencia", key=f"comprobante_entrega_{cod_entrega}")
-            confirmar_entrega = st.form_submit_button("Registrar entrega y actualizar pago", type="primary", use_container_width=True)
-            if confirmar_entrega:
+            confirmar_entrega = st.form_submit_button("Registrar entrega y actualizar pago", type="primary", use_container_width=True, disabled=not tiene_permiso("registrar_entregas"))
+            if confirmar_entrega and tiene_permiso("registrar_entregas"):
                 if not persona_entrega.strip():
                     st.error("Indica el nombre de la persona que entrega el equipo.")
                 elif importe_entrega > balance:
@@ -813,6 +893,7 @@ else:
         data=pdf_reporte,
         file_name=f"SILCAB_reporte_servicios_{date.today().isoformat()}.pdf",
         mime="application/pdf",
+        disabled=not tiene_permiso("descargar_pdf"),
         type="primary",
         use_container_width=True,
     )
@@ -826,24 +907,40 @@ else:
             ["Auxiliares (excepto cambio de tubo)", "Técnico A", 60], ["Auxiliares (excepto cambio de tubo)", "Raúl", 40],
             ["Cambio de tubo", "Alberto", 50], ["Cambio de tubo", "Yon", 50],
         ], columns=["Categoría / excepción", "Técnico", "Porcentaje"])
-        st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=["Categoría / excepción"], column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
+        st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=True, column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
         st.caption("En producción, la distribución se calculará sobre las asignaciones realizadas y la carga de trabajo, conservando las proporciones configuradas.")
     with tab2:
-        permisos = pd.DataFrame([
-            ["Recepción", "Registrar servicios", "Consultar servicios recientes", "Registrar pagos de auxiliares", "—"],
-            ["Laboratorio", "—", "Consultar solo servicios asignados", "Actualizar estatus y reportes", "Registrar pagos de equipos"],
-            ["Gerencia", "—", "Consultar servicios e incidencias", "Constancia y comentarios", "—"],
-            ["Dirección general", "—", "Consultar indicadores y servicios", "Solo lectura", "—"],
-            ["Cobranza", "—", "Consultar precios y transacciones", "Confirmar o rechazar pagos", "—"],
-            ["Entrega", "—", "Consultar equipos terminados", "Registrar entrega y pagos recibidos", "—"],
-            ["Administrador", "Configurar accesos", "Consultar configuración", "Administrar reglas y catálogos", "Descargar reporte PDF"],
-        ], columns=["Perfil", "Captura", "Consulta", "Operación autorizada", "Funciones adicionales"])
-        permisos_estilo = permisos.style.set_properties(**{"background-color":"#FFFFFF","color":"#092B50","border-color":"#D9E3EC"}).set_table_styles([{"selector":"th","props":[("background-color","#123B78"),("color","#FFFFFF"),("font-weight":"700")]},{"selector":"td","props":[("color","#092B50")]}])
-        st.dataframe(permisos_estilo, use_container_width=True, hide_index=True)
+        st.markdown("#### Matriz efectiva de permisos")
+        st.caption("Los cambios se guardan en la base de datos SILCAB y se aplican a las operaciones de cada perfil.")
+        filas_matriz = []
+        for perfil_nombre in PERFILES:
+            fila = {"Perfil": perfil_nombre}
+            for permiso_id, etiqueta_permiso in PERMISOS.items():
+                fila[etiqueta_permiso] = permiso_id in MATRIZ_PERMISOS.get(perfil_nombre, [])
+            filas_matriz.append(fila)
+        matriz_df = pd.DataFrame(filas_matriz, columns=["Perfil"] + list(PERMISOS.values()))
+        matriz_editada = st.data_editor(
+            matriz_df, use_container_width=True, hide_index=True,
+            disabled=["Perfil"] if tiene_permiso("administrar_matriz") else True,
+            column_config={etiqueta: st.column_config.CheckboxColumn(etiqueta) for etiqueta in PERMISOS.values()},
+            key="matriz_permisos_editor",
+        )
+        if st.button("Guardar matriz de permisos", type="primary", disabled=not tiene_permiso("administrar_matriz")) and tiene_permiso("administrar_matriz"):
+            nueva_matriz = {}
+            for _, fila in matriz_editada.iterrows():
+                nombre_perfil = str(fila["Perfil"])
+                nueva_matriz[nombre_perfil] = [pid for pid, etiqueta in PERMISOS.items() if bool(fila[etiqueta])]
+            if "ver_administracion" not in nueva_matriz.get("Administrador", []):
+                nueva_matriz["Administrador"].append("ver_administracion")
+            if "administrar_matriz" not in nueva_matriz.get("Administrador", []):
+                nueva_matriz["Administrador"].append("administrar_matriz")
+            guardar_matriz_permisos(nueva_matriz)
+            st.success("Matriz guardada. Los permisos se aplicarán en la siguiente ejecución.")
+            st.rerun()
         if autenticacion_activa:
-            st.info("Los perfiles se asignan a cada cuenta desde Streamlit Secrets. Las cuentas de Laboratorio deben incluir su técnico asignado.")
+            st.info("Cada cuenta recibe los permisos del perfil asignado en Streamlit Secrets. El Administrador puede ajustar la matriz desde esta pantalla.")
         else:
-            st.warning("La selección de perfiles es solo demostrativa hasta configurar usuarios y contraseñas en Streamlit Secrets.")
+            st.warning("La matriz se puede preparar en modo de demostración, pero la protección de producción exige cuentas y contraseñas en Streamlit Secrets.")
     with tab3:
         st.markdown("**Auxiliares auditivos**")
         st.write(", ".join(servicios_aux))
