@@ -474,46 +474,28 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: flecha y botón de limpiar con contraste alto sobre el campo blanco. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  position:relative !important;
-  background:#FFFFFF !important;
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+/* Customer: contraste directo en el icono nativo de desplegar. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
   display:block !important;
   width:18px !important;
   height:18px !important;
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
   opacity:1 !important;
   visibility:visible !important;
-  color:#092B50 !important;
-  fill:none !important;
-  stroke:#092B50 !important;
   filter:none !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg path,
-.stApp .st-key-login_customer [data-baseweb="select"] svg line,
-.stApp .st-key-login_customer [data-baseweb="select"] svg polyline {{
-  fill:none !important;
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg path {{
+  fill:#092B50 !important;
   stroke:#092B50 !important;
-  stroke-width:2.4px !important;
+  stroke-width:1.8px !important;
   opacity:1 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] [role="button"],
-.stApp .st-key-login_customer [data-baseweb="select"] button {{
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
   color:#092B50 !important;
-  background:#FFFFFF !important;
   opacity:1 !important;
   visibility:visible !important;
-  border:0 !important;
-  box-shadow:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] [role="button"] svg,
-.stApp .st-key-login_customer [data-baseweb="select"] button svg {{
-  stroke:#092B50 !important;
-  color:#092B50 !important;
-  opacity:1 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
@@ -611,47 +593,6 @@ button[aria-label*="password" i],
 }}
 
 
-/* Flecha del desplegable: separada del icono X para que ambos se distingan. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  padding-right:42px !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
-  content:"" !important;
-  position:absolute !important;
-  right:13px !important;
-  top:50% !important;
-  width:9px !important;
-  height:9px !important;
-  border-right:2.5px solid #092B50 !important;
-  border-bottom:2.5px solid #092B50 !important;
-  transform:translateY(-70%) rotate(45deg) !important;
-  display:block !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:none !important;
-  z-index:20 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] [role="button"] {{
-  min-width:28px !important;
-  width:28px !important;
-  height:28px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:#FFFFFF !important;
-  border-radius:5px !important;
-  color:#092B50 !important;
-  opacity:1 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] [role="button"] svg {{
-  width:17px !important;
-  height:17px !important;
-  stroke:#092B50 !important;
-  color:#092B50 !important;
-  fill:none !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
 </style>
 """, unsafe_allow_html=True)
 
