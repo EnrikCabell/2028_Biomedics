@@ -91,13 +91,32 @@ h1,h2,h3 {{ color:{NAVY}; }}
   opacity:1 !important;
 }}
 [data-testid="stSidebar"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-baseweb="input"] input,
+[data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
 [data-testid="stSidebar"] input,
 [data-testid="stSidebar"] textarea {{
   color:{NAVY} !important;
   -webkit-text-fill-color:{NAVY} !important;
   background-color:#FFFFFF !important;
 }}
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="input"] > div,
+[data-testid="stSidebar"] [data-baseweb="textarea"] > div {{
+  background-color:#FFFFFF !important;
+}}
+[data-testid="stSidebar"] [role="listbox"],
+[data-testid="stSidebar"] [role="option"] {{
+  color:{NAVY} !important;
+  -webkit-text-fill-color:{NAVY} !important;
+  background-color:#FFFFFF !important;
+}}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill:{NAVY} !important; }}
+[data-testid="stSidebar"] .stButton button[kind="primary"] {{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  background-color:{ROYAL} !important;
+  border-color:{ROYAL} !important;
+}}
 /* Código de muestra: texto oscuro sobre bloque claro */
 [data-testid="stSidebar"] [data-testid="stCode"],
 [data-testid="stSidebar"] [data-testid="stCode"] pre,
@@ -303,7 +322,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB con monograma SC en heptágono"><defs><linearGradient id="silcabShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123B78"/><stop offset="100%" stop-color="#061A38"/></linearGradient></defs><path d="M9 7 H91 L98 39 L83 76 L50 105 L17 76 L2 39 Z" fill="url(#silcabShield)" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><path d="M50 14 V94" stroke="#FFFFFF" stroke-width="1.4" opacity=".22"/><path d="M17 39 L50 14 L83 39" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".18"/><text x="39" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#F08ABC">S</text><text x="66" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="900" fill="#8CCBF0">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB: heptágono ancho arriba y terminado en punta abajo, con monograma SC"><path d="M8 7 H92 L99 35 L82 71 L50 106 L18 71 L1 35 Z" fill="#092B50" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><text x="38" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#FF8FC7">S</text><text x="67" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
