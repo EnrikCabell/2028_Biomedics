@@ -592,16 +592,16 @@ button[aria-label*="password" i],
 
 
 /* Customer: selector restaurado con contraste alto en el texto y la flecha nativa. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
   background-color:#FFFFFF !important;
   border:1.5px solid #456783 !important;
-}
+}}
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"],
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] * {
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] * {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   display:block !important;
   width:20px !important;
   height:20px !important;
@@ -611,13 +611,13 @@ button[aria-label*="password" i],
   opacity:1 !important;
   visibility:visible !important;
   filter:brightness(0) saturate(100%) !important;
-}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
   fill:#092B50 !important;
   stroke:#092B50 !important;
   stroke-width:1.5px !important;
   opacity:1 !important;
-}
+}}
 
 
 </style>
