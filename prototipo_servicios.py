@@ -564,20 +564,24 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC entrelazado dentro de un heptágono vertical">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC entrelazado dentro de un heptágono vertical invertido">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
+    <clipPath id="silcabPinkCore">
+      <path d="M58 142 C86 104 142 104 177 137 C205 164 201 211 165 235 C138 253 106 264 83 286 L207 286 L207 320 L49 320 L49 292 C49 265 82 240 121 216 C149 198 163 184 163 164 C163 144 147 131 128 131 C108 131 91 145 84 164 Z"/>
+    </clipPath>
   </defs>
-  <path d="M150 12 L264 70 L288 230 L210 376 L90 376 L12 230 L36 70 Z"
-        fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M150 31 L247 81 L268 225 L201 357 L99 357 L32 225 L53 81 Z"
+  <path d="M34 14 L266 14 L288 154 L236 286 L150 378 L64 286 L12 154 Z"
+        fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
+  <path d="M43 31 L257 31 L273 151 L226 278 L150 360 L74 278 L27 151 Z"
         fill="none" stroke="#70D5FF" stroke-width="2.5" opacity=".7" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800">
-    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
-    <text x="139" y="286" font-size="166" fill="#3698D4" letter-spacing="-12">C</text>
+    <text x="48" y="238" font-size="205" fill="#3698D4" letter-spacing="-18">C</text>
+    <text x="72" y="270" font-size="206" fill="#E84F9D" letter-spacing="-18">S</text>
+    <text x="72" y="270" font-size="206" fill="#E84F9D" letter-spacing="-18" clip-path="url(#silcabPinkCore)">S</text>
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
@@ -659,20 +663,24 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC entrelazado dentro de un heptágono vertical">
+  <div class="hero-brand"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC entrelazado dentro de un heptágono vertical invertido">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
+    <clipPath id="silcabPinkCore">
+      <path d="M58 142 C86 104 142 104 177 137 C205 164 201 211 165 235 C138 253 106 264 83 286 L207 286 L207 320 L49 320 L49 292 C49 265 82 240 121 216 C149 198 163 184 163 164 C163 144 147 131 128 131 C108 131 91 145 84 164 Z"/>
+    </clipPath>
   </defs>
-  <path d="M150 12 L264 70 L288 230 L210 376 L90 376 L12 230 L36 70 Z"
-        fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M150 31 L247 81 L268 225 L201 357 L99 357 L32 225 L53 81 Z"
+  <path d="M34 14 L266 14 L288 154 L236 286 L150 378 L64 286 L12 154 Z"
+        fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
+  <path d="M43 31 L257 31 L273 151 L226 278 L150 360 L74 278 L27 151 Z"
         fill="none" stroke="#70D5FF" stroke-width="2.5" opacity=".7" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800">
-    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
-    <text x="139" y="286" font-size="166" fill="#3698D4" letter-spacing="-12">C</text>
+    <text x="48" y="238" font-size="205" fill="#3698D4" letter-spacing="-18">C</text>
+    <text x="72" y="270" font-size="206" fill="#E84F9D" letter-spacing="-18">S</text>
+    <text x="72" y="270" font-size="206" fill="#E84F9D" letter-spacing="-18" clip-path="url(#silcabPinkCore)">S</text>
   </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
