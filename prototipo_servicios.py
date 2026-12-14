@@ -141,60 +141,60 @@ h1,h2,h3 {{ color:{NAVY}; }}
 .stApp [data-testid="stCaptionContainer"] *,
 .stApp [data-testid="stMetricLabel"],
 .stApp [data-testid="stMetricValue"],
-.stApp [data-testid="stMetricDelta"] {
+.stApp [data-testid="stMetricDelta"] {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 .stApp [data-testid="stAlert"] *,
-.stApp [data-testid="stNotification"] * {
+.stApp [data-testid="stNotification"] * {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 .stApp [data-baseweb="select"] [data-testid="stMarkdownContainer"] *,
 .stApp [data-baseweb="popover"] *,
 .stApp [role="listbox"] *,
-.stApp [role="option"] * {
+.stApp [role="option"] * {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 .stApp input, .stApp textarea,
-.stApp [data-baseweb="select"] input {
+.stApp [data-baseweb="select"] input {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
-.stApp input::placeholder, .stApp textarea::placeholder {
+}}
+.stApp input::placeholder, .stApp textarea::placeholder {{
   color:#52677D !important;
   -webkit-text-fill-color:#52677D !important;
   opacity:1 !important;
-}
+}}
 .stApp .stButton button:not([kind="primary"]),
-.stApp [data-testid="stDownloadButton"] button {
+.stApp [data-testid="stDownloadButton"] button {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   border:1px solid #8AA6BF !important;
-}
-.stApp .stButton button[kind="primary"] {
+}}
+.stApp .stButton button[kind="primary"] {{
   background:#123B78 !important;
   color:#FFFFFF !important;
   border:1px solid #123B78 !important;
-}
+}}
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
 [data-testid="stSidebar"] label,
 [data-testid="stSidebar"] p,
-[data-testid="stSidebar"] .stCaption {
+[data-testid="stSidebar"] .stCaption {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
-}
+}}
 [data-testid="stSidebar"] input,
 [data-testid="stSidebar"] textarea,
 [data-testid="stSidebar"] [data-baseweb="select"] *,
-[data-testid="stSidebar"] [role="option"] * {
+[data-testid="stSidebar"] [role="option"] * {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 
 footer {{visibility:hidden;}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
