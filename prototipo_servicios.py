@@ -33,7 +33,10 @@ st.markdown(f"""
 :root {{ color-scheme: light; }}
 .stApp {{ background: #F4F7FA; }}
 [data-testid="stSidebar"] {{ background: linear-gradient(180deg,{NAVY},{ROYAL}); }}
-[data-testid="stSidebar"] * {{ color: white !important; }}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stCaption {{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }}
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
@@ -575,13 +578,13 @@ button[aria-label*="password" i],
   width:20px !important;
   height:20px !important;
   color:#FFFFFF !important;
-  fill:none !important;
+  fill:#FFFFFF !important;
   stroke:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg path,
 .stApp .st-key-login_customer [data-baseweb="select"] svg polyline,
 .stApp .st-key-login_customer [data-baseweb="select"] svg line {{
-  fill:none !important;
+  fill:#FFFFFF !important;
   stroke:#FFFFFF !important;
   stroke-width:2.5px !important;
 }}
