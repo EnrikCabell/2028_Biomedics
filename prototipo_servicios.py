@@ -197,41 +197,41 @@ h1,h2,h3 {{ color:{NAVY}; }}
 }}
 
 /* Contraste de barra lateral: texto blanco sobre azul marino. */
-[data-testid="stSidebar"] .brand-name,
-[data-testid="stSidebar"] .brand-sub,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] .stCaption,
-[data-testid="stSidebar"] [data-testid="stRadio"] *,
-[data-testid="stSidebar"] [data-testid="stCheckbox"] * {{
+.stApp [data-testid="stSidebar"] .brand-name,
+.stApp [data-testid="stSidebar"] .brand-sub,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stSidebar"] label,
+.stApp [data-testid="stSidebar"] .stCaption,
+.stApp [data-testid="stSidebar"] [data-testid="stRadio"] *,
+.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] * {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 /* Campos de captura: superficie blanca, texto azul marino. */
-[data-testid="stSidebar"] input,
-[data-testid="stSidebar"] textarea,
-[data-testid="stSidebar"] [data-baseweb="input"] input,
-[data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
-[data-testid="stSidebar"] [data-baseweb="select"] input,
-[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
-[data-testid="stSidebar"] [role="listbox"],
-[data-testid="stSidebar"] [role="option"],
-[data-testid="stSidebar"] [role="option"] * {{
+.stApp [data-testid="stSidebar"] input,
+.stApp [data-testid="stSidebar"] textarea,
+.stApp [data-testid="stSidebar"] [data-baseweb="input"] input,
+.stApp [data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
+.stApp [data-testid="stSidebar"] [data-baseweb="select"] input,
+.stApp [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSidebar"] [role="listbox"],
+.stApp [data-testid="stSidebar"] [role="option"],
+.stApp [data-testid="stSidebar"] [role="option"] * {{
   background-color:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
 /* Botón celeste con texto azul marino, sin texto claro sobre base clara. */
-[data-testid="stSidebar"] .stButton button[kind="primary"] {{
+.stApp [data-testid="stSidebar"] .stButton button[kind="primary"] {{
   background:#64B5E8 !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #64B5E8 !important;
 }}
-[data-testid="stSidebar"] .stButton button:not([kind="primary"]) {{
+.stApp [data-testid="stSidebar"] .stButton button:not([kind="primary"]) {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
