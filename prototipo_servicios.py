@@ -655,41 +655,8 @@ with st.sidebar:
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
-        if st.session_state.get("silcab_usuario") not in usuarios_configurados:
-            st.session_state.pop("silcab_usuario", None)
-            with st.form("silcab_login"):
-                customers_disponibles = sorted(usuarios_configurados.keys())
-                usuario_login = st.selectbox(
-                    "Customer",
-                    options=customers_disponibles,
-                    index=None,
-                    placeholder="Customer",
-                )
-                clave_login = st.text_input(
-                    "Key Access",
-                    type="default",
-                    placeholder="Key Access",
-                )
-                ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
-            if ingresar:
-                cuenta = usuarios_configurados.get(usuario_login.strip(), {})
-                hash_configurado = str(cuenta.get("password_hash", ""))
-                perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil"))
-                if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
-                    tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
-                    tecnico_unico = str(cuenta.get("tecnico", "")).strip()
-                    if tecnico_unico and not tecnicos_cuenta:
-                        tecnicos_cuenta = [tecnico_unico]
-                    if perfil_login == "Laboratorio" and not tecnicos_cuenta:
-                        st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
-                    else:
-                        st.session_state["silcab_usuario"] = usuario_login.strip()
-                        st.rerun()
-                else:
-                    st.error("Customer o Key incorrectos.")
-            st.info("Acceso protegido por Customer y Key.")
-            st.stop()
-        usuario_actual = st.session_state["silcab_usuario"]
+        if st.session_state.get("silcab_usuario") in usuarios_configurados:
+            usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
         perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
         tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
@@ -723,6 +690,41 @@ with st.sidebar:
         perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa_demo")
         st.warning("Modo demostración: no hay autenticación activa. Configura usuarios en Streamlit Secrets para proteger los accesos.")
 
+
+# En móviles la barra lateral inicia cerrada. Mostrar el acceso en el área
+# principal evita una pantalla vacía antes de iniciar sesión.
+if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuarios_configurados:
+    st.session_state.pop("silcab_usuario", None)
+    st.markdown("""
+    <div style="background:linear-gradient(110deg,#092B50,#123B78);padding:24px 18px;border-radius:16px;text-align:center;margin:8px 0 20px;">
+      <div style="font-size:30px;font-weight:900;letter-spacing:4px;color:#FFFFFF;">SILCAB</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#D9EFFB;">SISTEMA DE GESTIÓN Y CONTROL DE SERVICIOS</div>
+    </div>
+    """, unsafe_allow_html=True)
+    st.markdown("### Acceso")
+    with st.form("silcab_login_main"):
+        customers_disponibles = sorted(usuarios_configurados.keys())
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer")
+        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access")
+        ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
+    if ingresar:
+        cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
+        hash_configurado = str(cuenta.get("password_hash", ""))
+        perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil")) if usuario_login else None
+        if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
+            tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
+            tecnico_unico = str(cuenta.get("tecnico", "")).strip()
+            if tecnico_unico and not tecnicos_cuenta:
+                tecnicos_cuenta = [tecnico_unico]
+            if perfil_login == "Laboratorio" and not tecnicos_cuenta:
+                st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
+            else:
+                st.session_state["silcab_usuario"] = usuario_login.strip()
+                st.rerun()
+        else:
+            st.error("Customer o Key incorrectos.")
+    st.info("Acceso protegido por Customer y Key.")
+    st.stop()
 
 permiso_vista_activa = "ver_entrega" if perfil == "Entrega" else PERMISO_VISTA.get(perfil_cuenta, "")
 if not tiene_permiso(permiso_vista_activa):
