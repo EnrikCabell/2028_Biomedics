@@ -586,6 +586,28 @@ button[aria-label*="password" i],
   pointer-events:none !important;
 }}
 
+
+/* Flecha visible del selector Customer: indicador independiente del SVG de Streamlit. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div {
+  position:relative !important;
+  padding-right:38px !important;
+}
+.stApp .st-key-login_customer [data-baseweb="select"] > div::after {
+  content:"" !important;
+  position:absolute !important;
+  right:15px !important;
+  top:50% !important;
+  width:9px !important;
+  height:9px !important;
+  border-right:2.5px solid #092B50 !important;
+  border-bottom:2.5px solid #092B50 !important;
+  transform:translateY(-70%) rotate(45deg) !important;
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+  z-index:20 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
