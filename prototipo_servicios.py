@@ -508,8 +508,8 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: chevron SVG superpuesto al control, centrado verticalmente. */
-.stApp .st-key-login_customer [data-baseweb="select"] {{
+/* Customer: flecha dibujada en el contenedor del widget para que siempre quede visible. */
+.stApp .st-key-login_customer {{
   position:relative !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
@@ -521,19 +521,20 @@ footer {{
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:none !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"]::after {{
+.stApp .st-key-login_customer::after {{
   content:"" !important;
   position:absolute !important;
-  top:0 !important;
-  bottom:0 !important;
   right:13px !important;
+  bottom:12px !important;
   width:18px !important;
   height:18px !important;
-  margin:auto 0 !important;
   display:block !important;
-  z-index:20 !important;
+  z-index:999 !important;
   pointer-events:none !important;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:18px 18px !important;
   opacity:1 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
