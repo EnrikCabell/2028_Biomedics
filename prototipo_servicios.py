@@ -581,29 +581,29 @@ button[aria-label*="password" i],
   visibility:visible !important;
 }}
 
-/* Customer: contraste forzado exclusivamente en el selector de acceso. */
-.stApp .st-key-login_customer [data-baseweb="select"],
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  background:#FFFFFF !important;
-  color:#092B50 !important;
+/* Flecha de Customer dibujada en el contenedor del widget, fuera del SVG de BaseWeb. */
+.stApp .st-key-login_customer {{
+  position:relative !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg,
-.stApp .st-key-login_customer [data-baseweb="select"] svg *,
-.stApp .st-key-login_customer [data-baseweb="select"] path {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-  filter:brightness(0) saturate(100%) !important;
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+  display:none !important;
+}}
+.stApp .st-key-login_customer::after {{
+  content:"" !important;
+  position:absolute !important;
+  right:16px !important;
+  bottom:15px !important;
+  width:10px !important;
+  height:10px !important;
+  border-right:3px solid #092B50 !important;
+  border-bottom:3px solid #092B50 !important;
+  transform:rotate(45deg) !important;
+  pointer-events:none !important;
+  z-index:9999 !important;
+  display:block !important;
   opacity:1 !important;
   visibility:visible !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:block !important;
-  width:20px !important;
-  height:20px !important;
-}}
-
 /* Key Access: ojo personalizado; el control nativo conserva el clic. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
 .stApp [data-testid="stTextInput"]:has(input[type="text"]) button {{
@@ -936,7 +936,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer")
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer", key="login_customer")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
