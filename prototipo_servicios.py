@@ -564,34 +564,34 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma geométrico SC integrado en una sola estructura: la S emerge del cuadrado y enlaza con la C construida en el triángulo">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC: una sola figura geométrica formada por un cuadrado rosa y una extensión triangular azul, con S y C definidas por espacio negativo">
   <defs>
-    <linearGradient id="silcab-mark" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="silcab-unity" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#F05AA8"/>
-      <stop offset=".48" stop-color="#D96EAD"/>
-      <stop offset=".52" stop-color="#5599D0"/>
+      <stop offset=".49" stop-color="#D96FAE"/>
+      <stop offset=".51" stop-color="#579BD1"/>
       <stop offset="1" stop-color="#45A8E8"/>
     </linearGradient>
-    <mask id="silcab-letterforms" maskUnits="userSpaceOnUse" x="20" y="15" width="325" height="150">
-      <rect x="20" y="15" width="325" height="150" fill="#fff"/>
-      <path d="M143 48
-               C129 39 111 35 94 38
-               C70 41 57 54 57 69
-               C57 84 71 91 97 99
-               L116 105
-               C137 112 146 122 140 135
-               C134 148 117 153 96 151
-               C77 150 60 142 47 130"
-            fill="none" stroke="#000" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
-      <path d="M297 57
-               C284 45 268 39 250 39
-               C219 39 199 60 199 90
-               C199 120 219 141 250 141
-               C268 141 284 135 297 123"
-            fill="none" stroke="#000" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
+    <mask id="silcab-negative-sc" maskUnits="userSpaceOnUse" x="20" y="18" width="325" height="144">
+      <rect x="20" y="18" width="325" height="144" fill="white"/>
+      <path d="M145 48
+               C130 37 111 32 92 35
+               C68 38 53 52 53 70
+               C53 86 67 96 91 103
+               L113 110
+               C132 116 140 125 136 137
+               C131 151 112 158 91 155
+               C72 153 55 145 42 132"
+            fill="none" stroke="black" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M297 54
+               C283 41 266 34 247 34
+               C213 34 194 56 194 90
+               C194 124 213 146 247 146
+               C266 146 283 139 297 126"
+            fill="none" stroke="black" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
     </mask>
   </defs>
-  <path d="M28 28 H174 L332 90 L174 152 H28 Z" fill="url(#silcab-mark)" mask="url(#silcab-letterforms)"/>
+  <path d="M28 28 H178 L332 90 L178 152 H28 Z" fill="url(#silcab-unity)" mask="url(#silcab-negative-sc)"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -672,34 +672,34 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma geométrico SC integrado en una sola estructura: la S emerge del cuadrado y enlaza con la C construida en el triángulo">
+  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC: una sola figura geométrica formada por un cuadrado rosa y una extensión triangular azul, con S y C definidas por espacio negativo">
   <defs>
-    <linearGradient id="silcab-mark" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="silcab-unity" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#F05AA8"/>
-      <stop offset=".48" stop-color="#D96EAD"/>
-      <stop offset=".52" stop-color="#5599D0"/>
+      <stop offset=".49" stop-color="#D96FAE"/>
+      <stop offset=".51" stop-color="#579BD1"/>
       <stop offset="1" stop-color="#45A8E8"/>
     </linearGradient>
-    <mask id="silcab-letterforms" maskUnits="userSpaceOnUse" x="20" y="15" width="325" height="150">
-      <rect x="20" y="15" width="325" height="150" fill="#fff"/>
-      <path d="M143 48
-               C129 39 111 35 94 38
-               C70 41 57 54 57 69
-               C57 84 71 91 97 99
-               L116 105
-               C137 112 146 122 140 135
-               C134 148 117 153 96 151
-               C77 150 60 142 47 130"
-            fill="none" stroke="#000" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
-      <path d="M297 57
-               C284 45 268 39 250 39
-               C219 39 199 60 199 90
-               C199 120 219 141 250 141
-               C268 141 284 135 297 123"
-            fill="none" stroke="#000" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter"/>
+    <mask id="silcab-negative-sc" maskUnits="userSpaceOnUse" x="20" y="18" width="325" height="144">
+      <rect x="20" y="18" width="325" height="144" fill="white"/>
+      <path d="M145 48
+               C130 37 111 32 92 35
+               C68 38 53 52 53 70
+               C53 86 67 96 91 103
+               L113 110
+               C132 116 140 125 136 137
+               C131 151 112 158 91 155
+               C72 153 55 145 42 132"
+            fill="none" stroke="black" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M297 54
+               C283 41 266 34 247 34
+               C213 34 194 56 194 90
+               C194 124 213 146 247 146
+               C266 146 283 139 297 126"
+            fill="none" stroke="black" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
     </mask>
   </defs>
-  <path d="M28 28 H174 L332 90 L174 152 H28 Z" fill="url(#silcab-mark)" mask="url(#silcab-letterforms)"/>
+  <path d="M28 28 H178 L332 90 L178 152 H28 Z" fill="url(#silcab-unity)" mask="url(#silcab-negative-sc)"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
