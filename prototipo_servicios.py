@@ -508,33 +508,42 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: flecha dentro del control, centrada respecto al campo de 42 px. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+/* Customer: chevron propio sobre el contenedor completo; 42 px de alto, azul marino visible. */
+.stApp .st-key-login_customer [data-baseweb="select"] {{
   position:relative !important;
   min-height:42px !important;
   height:42px !important;
+  background:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  min-height:42px !important;
+  height:42px !important;
   padding-right:42px !important;
-  background-color:#FFFFFF !important;
+  background:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:none !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+.stApp .st-key-login_customer [data-baseweb="select"]::after {{
   content:"" !important;
   position:absolute !important;
-  top:50% !important;
-  right:13px !important;
-  width:18px !important;
-  height:18px !important;
+  top:21px !important;
+  right:15px !important;
+  width:9px !important;
+  height:9px !important;
+  border-right:2.5px solid #092B50 !important;
+  border-bottom:2.5px solid #092B50 !important;
+  border-top:0 !important;
+  border-left:0 !important;
+  background:transparent !important;
+  transform:translateY(-65%) rotate(45deg) !important;
+  transform-origin:center !important;
   display:block !important;
-  transform:translateY(-50%) !important;
-  z-index:999 !important;
+  z-index:1000 !important;
   pointer-events:none !important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-  background-position:center !important;
-  background-repeat:no-repeat !important;
-  background-size:18px 18px !important;
   opacity:1 !important;
+  visibility:visible !important;
+  box-sizing:border-box !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
