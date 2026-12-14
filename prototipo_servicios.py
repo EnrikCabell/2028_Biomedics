@@ -580,8 +580,8 @@ with st.sidebar:
         fill="none" stroke="#F6B5D5" stroke-width="2.5" opacity=".9" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
     <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12">C</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".38" style="mix-blend-mode:multiply">C</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" style="mix-blend-mode:multiply">C</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".58">C</text>
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
@@ -679,8 +679,8 @@ st.markdown(f"""
         fill="none" stroke="#F6B5D5" stroke-width="2.5" opacity=".9" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
     <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12">C</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".38" style="mix-blend-mode:multiply">C</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" style="mix-blend-mode:multiply">C</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".58">C</text>
   </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
