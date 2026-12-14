@@ -562,58 +562,48 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector azul rey y flecha propia de alto contraste. */
-.stApp .st-key-login_customer [data-baseweb="select"] {{
+/* CUSTOMER: estilos aplicados directamente al selectbox y al SVG nativo de Streamlit. */
+.stApp .st-key-login_customer [data-baseweb="select"],
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] {{
   width:100% !important;
   background:#123B78 !important;
+  border-radius:8px !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+.stApp .st-key-login_customer [data-baseweb="select"] div,
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] div {{
+  background-color:#123B78 !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div,
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] > div {{
   min-height:48px !important;
   height:48px !important;
-  display:flex !important;
-  align-items:center !important;
   box-sizing:border-box !important;
-  background:#123B78 !important;
   border:2px solid #8CCBFF !important;
   border-radius:8px !important;
   box-shadow:none !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] input,
 .stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"],
-.stApp .st-key-login_customer [data-baseweb="select"] [data-testid="stMarkdownContainer"] * {{
+.stApp .st-key-login_customer [data-baseweb="select"] span,
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] input,
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] input {{
   background:#123B78 !important;
   caret-color:#FFFFFF !important;
 }}
-/* Se reemplaza el SVG interno por una flecha CSS visible y centrada. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
-  flex:0 0 46px !important;
-  width:46px !important;
-  min-width:46px !important;
-  height:44px !important;
-  margin:0 !important;
-  padding:0 !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  align-self:center !important;
-  border-left:1px solid #8CCBFF !important;
-  box-sizing:border-box !important;
-  position:relative !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child::after {{
-  content:"" !important;
+/* Se conserva el chevron nativo; el filtro garantiza contraste sin depender de su SVG interno. */
+.stApp .st-key-login_customer [data-baseweb="select"] svg,
+.stApp [data-testid="stSelectbox"].st-key-login_customer [data-baseweb="select"] svg {{
   display:block !important;
-  width:10px !important;
-  height:10px !important;
-  border-right:3px solid #FFFFFF !important;
-  border-bottom:3px solid #FFFFFF !important;
-  transform:translateY(-3px) rotate(45deg) !important;
-  box-sizing:border-box !important;
+  width:20px !important;
+  height:20px !important;
+  filter:brightness(0) invert(1) !important;
+  opacity:1 !important;
+  visibility:visible !important;
 }}
 .stApp [data-baseweb="popover"] [role="listbox"] {{
   background:#FFFFFF !important;
