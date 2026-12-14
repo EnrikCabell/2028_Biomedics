@@ -598,7 +598,7 @@ button[aria-label*="password" i],
   fill:#092B50 !important;
   stroke:#092B50 !important;
   opacity:1 !important;
-}
+}}
 /* Key Access: ojo personalizado; el control nativo conserva el clic. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
 .stApp [data-testid="stTextInput"]:has(input[type="text"]) button {{
