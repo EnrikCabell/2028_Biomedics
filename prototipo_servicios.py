@@ -196,46 +196,47 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
 }}
 
-/* Corrección de contraste del texto de toda la barra lateral: texto claro sobre azul oscuro. */
-.stApp [data-testid="stSidebar"] .brand-name,
-.stApp [data-testid="stSidebar"] .brand-sub,
-.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
-.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
-.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
-.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
-.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
-.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
-.stApp [data-testid="stSidebar"] label,
-.stApp [data-testid="stSidebar"] .stCaption,
-.stApp [data-testid="stSidebar"] [data-testid="stRadio"] *,
-.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] * {
+/* Contraste de barra lateral: texto blanco sobre azul marino. */
+[data-testid="stSidebar"] .brand-name,
+[data-testid="stSidebar"] .brand-sub,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stCaption,
+[data-testid="stSidebar"] [data-testid="stRadio"] *,
+[data-testid="stSidebar"] [data-testid="stCheckbox"] * {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
-}
-/* Los controles conservan superficie blanca y texto azul oscuro. */
-.stApp [data-testid="stSidebar"] input,
-.stApp [data-testid="stSidebar"] textarea,
-.stApp [data-testid="stSidebar"] [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stSidebar"] [data-baseweb="select"] [data-testid="stMarkdownContainer"] *,
-.stApp [data-testid="stSidebar"] [role="listbox"] *,
-.stApp [data-testid="stSidebar"] [role="option"] * {
+}}
+/* Campos de captura: superficie blanca, texto azul marino. */
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea,
+[data-testid="stSidebar"] [data-baseweb="input"] input,
+[data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
+[data-testid="stSidebar"] [data-baseweb="select"] input,
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] [role="listbox"],
+[data-testid="stSidebar"] [role="option"],
+[data-testid="stSidebar"] [role="option"] * {{
   background-color:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
-.stApp [data-testid="stSidebar"] .stButton button:not([kind="primary"]) {
-  background:#FFFFFF !important;
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-}
-.stApp [data-testid="stSidebar"] .stButton button[kind="primary"] {
+}}
+/* Botón celeste con texto azul marino, sin texto claro sobre base clara. */
+[data-testid="stSidebar"] .stButton button[kind="primary"] {{
   background:#64B5E8 !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #64B5E8 !important;
-}
+}}
+[data-testid="stSidebar"] .stButton button:not([kind="primary"]) {{
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  border:1px solid #FFFFFF !important;
+}}
 
 footer {{visibility:hidden;}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
