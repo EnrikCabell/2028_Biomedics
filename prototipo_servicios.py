@@ -564,15 +564,19 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico">
-  <g>
-    <path d="M111.4 8.8 L188.6 52.9 L173.1 68.2 L111.4 32.1 Z" fill="#102A45"/>
-    <path d="M191.6 56.4 L209.6 183.4 L190.4 182.0 L175.5 69.9 Z" fill="#17496D"/>
-    <path d="M209.6 187.4 L166.4 347.0 L151.4 326.7 L190.4 185.5 Z" fill="#1D6794"/>
-    <path d="M163.0 350 L57.0 350 L70.2 326 L149.8 326 Z" fill="#247EAD"/>
-    <path d="M53.6 347.0 L10.4 187.4 L29.6 185.5 L68.6 326.7 Z" fill="#1D6794"/>
-    <path d="M10.4 183.4 L28.4 56.4 L44.5 69.9 L29.6 182.0 Z" fill="#17496D"/>
-    <path d="M31.4 52.9 L108.6 8.8 L108.6 32.1 L46.9 68.2 Z" fill="#102A45"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en heptágono tecnológico de siete segmentos">
+  <g fill="none" stroke-linejoin="round" stroke-linecap="square">
+    <path d="M108 18 L181 59" stroke="#102A45" stroke-width="9"/>
+    <path d="M194 77 L205 170" stroke="#17496D" stroke-width="9"/>
+    <path d="M203 194 L168 324" stroke="#1D6794" stroke-width="9"/>
+    <path d="M151 357 L110 382" stroke="#247EAD" stroke-width="9"/>
+    <path d="M94 382 L52 357" stroke="#247EAD" stroke-width="9"/>
+    <path d="M42 324 L7 194" stroke="#1D6794" stroke-width="9"/>
+    <path d="M15 170 L26 77" stroke="#17496D" stroke-width="9"/>
+    <path d="M39 59 L108 18" stroke="#102A45" stroke-width="9"/>
+  </g>
+  <g fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round">
+    <path d="M108 18 L181 59 M194 77 L205 170 M203 194 L168 324 M151 357 L110 382 M94 382 L52 357 M42 324 L7 194 M15 170 L26 77 M39 59 L108 18" opacity=".9"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
@@ -658,15 +662,19 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico">
-  <g>
-    <path d="M111.4 8.8 L188.6 52.9 L173.1 68.2 L111.4 32.1 Z" fill="#102A45"/>
-    <path d="M191.6 56.4 L209.6 183.4 L190.4 182.0 L175.5 69.9 Z" fill="#17496D"/>
-    <path d="M209.6 187.4 L166.4 347.0 L151.4 326.7 L190.4 185.5 Z" fill="#1D6794"/>
-    <path d="M163.0 350 L57.0 350 L70.2 326 L149.8 326 Z" fill="#247EAD"/>
-    <path d="M53.6 347.0 L10.4 187.4 L29.6 185.5 L68.6 326.7 Z" fill="#1D6794"/>
-    <path d="M10.4 183.4 L28.4 56.4 L44.5 69.9 L29.6 182.0 Z" fill="#17496D"/>
-    <path d="M31.4 52.9 L108.6 8.8 L108.6 32.1 L46.9 68.2 Z" fill="#102A45"/>
+  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en heptágono tecnológico de siete segmentos">
+  <g fill="none" stroke-linejoin="round" stroke-linecap="square">
+    <path d="M108 18 L181 59" stroke="#102A45" stroke-width="9"/>
+    <path d="M194 77 L205 170" stroke="#17496D" stroke-width="9"/>
+    <path d="M203 194 L168 324" stroke="#1D6794" stroke-width="9"/>
+    <path d="M151 357 L110 382" stroke="#247EAD" stroke-width="9"/>
+    <path d="M94 382 L52 357" stroke="#247EAD" stroke-width="9"/>
+    <path d="M42 324 L7 194" stroke="#1D6794" stroke-width="9"/>
+    <path d="M15 170 L26 77" stroke="#17496D" stroke-width="9"/>
+    <path d="M39 59 L108 18" stroke="#102A45" stroke-width="9"/>
+  </g>
+  <g fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round">
+    <path d="M108 18 L181 59 M194 77 L205 170 M203 194 L168 324 M151 357 L110 382 M94 382 L52 357 M42 324 L7 194 M15 170 L26 77 M39 59 L108 18" opacity=".9"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
