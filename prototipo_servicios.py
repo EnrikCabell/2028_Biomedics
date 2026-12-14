@@ -460,7 +460,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 108" role="img" aria-label="Logotipo SILCAB: monograma SC en un heptágono geométrico"><path d="M15 8 H105 L117 37 L91 76 L60 101 L29 76 L3 37 Z" fill="none" stroke="#8CCBF0" stroke-width="2.4" stroke-linejoin="round"/><text x="44" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="#FF8FC7">S</text><text x="77" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: letras S rosa y C azul dentro de un heptágono de base puntiaguda"><path d="M15 9 H105 L117 39 L91 82 L60 113 L29 82 L3 39 Z" fill="none" stroke="#8CCBF0" stroke-width="3" stroke-linejoin="round"/><text x="43" y="72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700" fill="#FF8FC7">S</text><text x="78" y="72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
