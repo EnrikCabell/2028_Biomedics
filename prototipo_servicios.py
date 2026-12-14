@@ -564,10 +564,21 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado: letras de trazo tipográfico enlazadas a una única estructura geométrica">
-  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="miter"/>
-  <path d="M154 28 V48 C133 34 102 31 78 39 C55 47 45 63 52 79 C59 95 81 100 108 108 C134 116 148 126 140 142 C131 160 99 164 72 154 C53 147 40 137 28 125" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M332 90 L300 51 C285 38 265 31 245 31 C208 31 184 56 184 90 C184 124 208 149 245 149 C265 149 285 142 300 129 L332 90" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Símbolo único: una estructura geométrica continua de cuadrado y triángulo con las letras S y C caladas en su interior">
+  <defs>
+    <linearGradient id="sc-structure" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F05AA8"/>
+      <stop offset="48%" stop-color="#D875B8"/>
+      <stop offset="52%" stop-color="#5A9FD8"/>
+      <stop offset="100%" stop-color="#45A8E8"/>
+    </linearGradient>
+    <mask id="sc-cutout" maskUnits="userSpaceOnUse" x="20" y="18" width="320" height="144">
+      <rect x="20" y="18" width="320" height="144" fill="white"/>
+      <path d="M143 48 C128 37 103 35 83 41 C61 48 57 66 76 77 C90 85 112 88 127 98 C145 110 140 130 121 138 C100 147 72 139 55 126" fill="none" stroke="black" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M296 60 C282 45 265 39 247 39 C218 39 199 60 199 90 C199 120 218 141 247 141 C265 141 282 135 296 120" fill="none" stroke="black" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M28 28 H178 L332 90 L178 152 H28 Z" fill="url(#sc-structure)" mask="url(#sc-cutout)"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -648,10 +659,21 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado: letras de trazo tipográfico enlazadas a una única estructura geométrica">
-  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="miter"/>
-  <path d="M154 28 V48 C133 34 102 31 78 39 C55 47 45 63 52 79 C59 95 81 100 108 108 C134 116 148 126 140 142 C131 160 99 164 72 154 C53 147 40 137 28 125" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M332 90 L300 51 C285 38 265 31 245 31 C208 31 184 56 184 90 C184 124 208 149 245 149 C265 149 285 142 300 129 L332 90" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Símbolo único: una estructura geométrica continua de cuadrado y triángulo con las letras S y C caladas en su interior">
+  <defs>
+    <linearGradient id="sc-structure" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F05AA8"/>
+      <stop offset="48%" stop-color="#D875B8"/>
+      <stop offset="52%" stop-color="#5A9FD8"/>
+      <stop offset="100%" stop-color="#45A8E8"/>
+    </linearGradient>
+    <mask id="sc-cutout" maskUnits="userSpaceOnUse" x="20" y="18" width="320" height="144">
+      <rect x="20" y="18" width="320" height="144" fill="white"/>
+      <path d="M143 48 C128 37 103 35 83 41 C61 48 57 66 76 77 C90 85 112 88 127 98 C145 110 140 130 121 138 C100 147 72 139 55 126" fill="none" stroke="black" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M296 60 C282 45 265 39 247 39 C218 39 199 60 199 90 C199 120 218 141 247 141 C265 141 282 135 296 120" fill="none" stroke="black" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M28 28 H178 L332 90 L178 152 H28 Z" fill="url(#sc-structure)" mask="url(#sc-cutout)"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
