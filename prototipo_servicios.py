@@ -238,6 +238,23 @@ h1,h2,h3 {{ color:{NAVY}; }}
   border:1px solid #FFFFFF !important;
 }}
 
+/* Aviso de acceso: caja blanca con texto azul marino legible. */
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"],
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] > div {{
+  background:#FFFFFF !important;
+  background-color:#FFFFFF !important;
+  border:1px solid #C7D7E5 !important;
+  color:#092B50 !important;
+}}
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] *,
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] p,
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] span,
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] div {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}}
+
+
 footer {{visibility:hidden;}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
 .hero-ornament span {{ display:block;width:48px;height:1.5px;background:linear-gradient(90deg,transparent,{SKY}); }}
