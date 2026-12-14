@@ -564,7 +564,13 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 180 120" role="img" aria-label="Símbolo SC integrado en dos estructuras heptagonales, con letras en espacio negativo"><defs><mask id="sc-cutout"><rect width="180" height="120" fill="white"/><text x="18" y="84" fill="black" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900">S</text><text x="91" y="84" fill="black" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900">C</text></mask></defs><path d="M7 27 L31 7 L69 10 L91 35 L84 77 L55 108 L18 96 L2 59 Z" fill="#F05AA8" mask="url(#sc-cutout)"/><path d="M91 27 L115 7 L153 10 L176 35 L169 77 L140 108 L103 96 L86 59 Z" fill="#45A8E8" mask="url(#sc-cutout)"/><path d="M7 27 L31 7 L69 10 L91 35 L84 77 L55 108 L18 96 L2 59 Z" fill="none" stroke="#8CCBF0" stroke-width="2.5" stroke-linejoin="round"/><path d="M91 27 L115 7 L153 10 L176 35 L169 77 L140 108 L103 96 L86 59 Z" fill="none" stroke="#8CCBF0" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 200 120" role="img" aria-label="Monograma SC entrelazado con dos estructuras heptagonales de siete lados">
+  <path d="M8 31 L34 8 L70 13 L88 43 L78 79 L43 108 L10 81 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M112 43 L130 13 L166 8 L192 31 L190 81 L157 108 L122 79 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 8 L70 13 L88 43 C83 47 77 49 67 49 C48 49 38 56 38 67 C38 78 48 83 63 83 C72 83 78 81 84 77" fill="none" stroke="#F05AA8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 13 L166 8 L192 31 L190 81 L157 108 L122 79 C131 83 140 85 150 83 C166 80 175 69 175 57 C175 45 166 35 151 34 C139 33 129 37 122 43" fill="none" stroke="#45A8E8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 43 L100 60 L112 43" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
@@ -650,7 +656,13 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 180 120" role="img" aria-label="Símbolo SC integrado en dos estructuras heptagonales, con letras en espacio negativo"><defs><mask id="sc-cutout"><rect width="180" height="120" fill="white"/><text x="18" y="84" fill="black" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900">S</text><text x="91" y="84" fill="black" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900">C</text></mask></defs><path d="M7 27 L31 7 L69 10 L91 35 L84 77 L55 108 L18 96 L2 59 Z" fill="#F05AA8" mask="url(#sc-cutout)"/><path d="M91 27 L115 7 L153 10 L176 35 L169 77 L140 108 L103 96 L86 59 Z" fill="#45A8E8" mask="url(#sc-cutout)"/><path d="M7 27 L31 7 L69 10 L91 35 L84 77 L55 108 L18 96 L2 59 Z" fill="none" stroke="#8CCBF0" stroke-width="2.5" stroke-linejoin="round"/><path d="M91 27 L115 7 L153 10 L176 35 L169 77 L140 108 L103 96 L86 59 Z" fill="none" stroke="#8CCBF0" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+  <div class="hero-brand"><svg viewBox="0 0 200 120" role="img" aria-label="Monograma SC entrelazado con dos estructuras heptagonales de siete lados">
+  <path d="M8 31 L34 8 L70 13 L88 43 L78 79 L43 108 L10 81 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M112 43 L130 13 L166 8 L192 31 L190 81 L157 108 L122 79 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 8 L70 13 L88 43 C83 47 77 49 67 49 C48 49 38 56 38 67 C38 78 48 83 63 83 C72 83 78 81 84 77" fill="none" stroke="#F05AA8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 13 L166 8 L192 31 L190 81 L157 108 L122 79 C131 83 140 85 150 83 C166 80 175 69 175 57 C175 45 166 35 151 34 C139 33 129 37 122 43" fill="none" stroke="#45A8E8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 43 L100 60 L112 43" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
   <p>Control y seguimiento de servicios · Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
