@@ -620,6 +620,32 @@ button[aria-label*="password" i],
 }}
 
 
+/* Corrección específica del indicador Customer: oscuro sobre blanco. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child,
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg,
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg * {{
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:brightness(0) saturate(100%) !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg path {{
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:2.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}}
+
+
 </style>
 """, unsafe_allow_html=True)
 
