@@ -508,43 +508,48 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: zona del desplegable en azul rey, con chevron blanco de alto contraste. */
+/* Customer: usar el indicador nativo de Streamlit; bloque azul y chevron blanco visible. */
 .stApp .st-key-login_customer [data-baseweb="select"] {{
-  position:relative !important;
   min-height:42px !important;
   height:42px !important;
-  background:#FFFFFF !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  min-height:42px !important;
-  height:42px !important;
-  padding-right:44px !important;
   background:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"]::after {{
-  content:"" !important;
-  position:absolute !important;
-  top:6px !important;
-  right:6px !important;
-  width:30px !important;
-  height:30px !important;
-  border:0 !important;
-  border-radius:5px !important;
-  background-color:#1769AA !important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-  background-position:center !important;
-  background-repeat:no-repeat !important;
-  background-size:17px 17px !important;
-  transform:none !important;
   display:block !important;
-  z-index:1000 !important;
-  pointer-events:none !important;
+  width:18px !important;
+  height:18px !important;
+  color:#FFFFFF !important;
+  fill:none !important;
+  stroke:#FFFFFF !important;
+  filter:none !important;
   opacity:1 !important;
   visibility:visible !important;
-  box-sizing:border-box !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
+  fill:none !important;
+  stroke:#FFFFFF !important;
+  stroke-width:2.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] div:has(> svg) {{
+  width:38px !important;
+  min-width:38px !important;
+  height:38px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#1769AA !important;
+  border-radius:5px !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] div:has(> svg) svg {{
+  flex:none !important;
+  color:#FFFFFF !important;
+  fill:none !important;
+  stroke:#FFFFFF !important;
+  filter:none !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
