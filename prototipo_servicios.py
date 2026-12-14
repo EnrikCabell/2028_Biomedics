@@ -449,14 +449,24 @@ footer {{
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 
-/* Acceso: iconos, flechas y textos oscuros sobre controles blancos. */
-.stApp [data-testid="stTextInput"] label,
-.stApp [data-testid="stSelectbox"] label,
-.stApp [data-testid="stTextInput"] [data-testid="stWidgetLabel"] *,
-.stApp [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] * {{
+/* Acceso: texto oscuro en controles blancos; etiquetas según el fondo. */
+/* Área principal clara: etiquetas azul marino. */
+.stApp [data-testid="stMain"] [data-testid="stTextInput"] label,
+.stApp [data-testid="stMain"] [data-testid="stSelectbox"] label,
+.stApp [data-testid="stMain"] [data-testid="stTextInput"] [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stMain"] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] * {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
+/* Barra lateral azul: etiquetas blancas. */
+.stApp [data-testid="stSidebar"] [data-testid="stTextInput"] label,
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] label,
+.stApp [data-testid="stSidebar"] [data-testid="stTextInput"] [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] * {{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}}
+/* Los campos Customer y Key Access siempre tienen fondo blanco y texto oscuro. */
 .stApp [data-testid="stTextInput"] input,
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] input {{
@@ -464,11 +474,12 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
+/* Flecha de Customer e icono de mostrar contraseña: azul marino visible. */
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
 .stApp [data-testid="stTextInput"] button,
 .stApp [data-testid="stTextInput"] button svg,
-.stApp [data-testid="stTextInput"] button svg * ,
+.stApp [data-testid="stTextInput"] button svg *,
 .stApp [data-baseweb="input"] button,
 .stApp [data-baseweb="input"] button svg,
 .stApp [data-baseweb="input"] button svg * {{
