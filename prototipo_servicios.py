@@ -449,6 +449,26 @@ footer {{
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 
+/* Indicadores visibles en el acceso: desplegar Customer y mostrar/ocultar contraseña. */
+.stApp [data-baseweb="select"] [aria-hidden="true"] svg,
+.stApp [data-baseweb="select"] svg {{
+  fill:#123B78 !important;
+  color:#123B78 !important;
+  opacity:1 !important;
+}}
+.stApp [data-baseweb="input"] button,
+.stApp [data-baseweb="input"] button svg,
+.stApp [data-baseweb="input"] button path {{
+  color:#123B78 !important;
+  fill:#123B78 !important;
+  stroke:#123B78 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp [data-baseweb="input"] button {{
+  background:#FFFFFF !important;
+  border:0 !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -720,7 +740,7 @@ with st.sidebar:
 if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuarios_configurados:
     st.session_state.pop("silcab_usuario", None)
     st.markdown("""
-    <div style="background:linear-gradient(110deg,#092B50,#123B78);padding:18px;border-radius:16px;text-align:center;margin:8px 0 20px;">
+    <div style="background:linear-gradient(110deg,#092B50,#123B78);padding:18px;border-radius:16px;text-align:center;margin:8px 0 20px;min-height:38vh;display:flex;flex-direction:column;align-items:center;justify-content:center;">
       <svg viewBox="-25 -22 380 435" role="img" aria-label="Logo SILCAB" style="width:88px;height:88px;display:block;margin:0 auto 8px;">
         <defs>
           <linearGradient id="silcabFrameMobile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102A45"/><stop offset="1" stop-color="#3698D4"/></linearGradient>
