@@ -376,10 +376,10 @@ footer {{visibility:hidden;}}
 .stApp .hero,
 .stApp .hero > div,
 .stApp .hero p,
-.stApp .hero .hero-title span {
+.stApp .hero .hero-title span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
-}
+}}
 
 </style>
 """, unsafe_allow_html=True)
