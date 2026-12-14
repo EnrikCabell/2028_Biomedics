@@ -564,25 +564,16 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en un heptágono tecnológico">
-  <defs>
-    <linearGradient id="scFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#102A45"/>
-      <stop offset=".52" stop-color="#246B9A"/>
-      <stop offset="1" stop-color="#39A8E8"/>
-    </linearGradient>
-  </defs>
-  <g fill="none" stroke="url(#scFrame)" stroke-width="7" stroke-linecap="square">
-    <path d="M119 17 L182 53"/>
-    <path d="M193 67 L203 180"/>
-    <path d="M204 199 L166 340"/>
-    <path d="M151 350 L69 350"/>
-    <path d="M54 340 L16 199"/>
-    <path d="M17 180 L27 67"/>
-    <path d="M38 53 L101 17"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico">
+  <g>
+    <path d="M111.4 8.8 L188.6 52.9 L173.1 68.2 L111.4 32.1 Z" fill="#102A45"/>
+    <path d="M191.6 56.4 L209.6 183.4 L190.4 182.0 L175.5 69.9 Z" fill="#17496D"/>
+    <path d="M209.6 187.4 L166.4 347.0 L151.4 326.7 L190.4 185.5 Z" fill="#1D6794"/>
+    <path d="M163.0 350 L57.0 350 L70.2 326 L149.8 326 Z" fill="#247EAD"/>
+    <path d="M53.6 347.0 L10.4 187.4 L29.6 185.5 L68.6 326.7 Z" fill="#1D6794"/>
+    <path d="M10.4 183.4 L28.4 56.4 L44.5 69.9 L29.6 182.0 Z" fill="#17496D"/>
+    <path d="M31.4 52.9 L108.6 8.8 L108.6 32.1 L46.9 68.2 Z" fill="#102A45"/>
   </g>
-  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
-        fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
     <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
@@ -667,25 +658,16 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en un heptágono tecnológico">
-  <defs>
-    <linearGradient id="scFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#102A45"/>
-      <stop offset=".52" stop-color="#246B9A"/>
-      <stop offset="1" stop-color="#39A8E8"/>
-    </linearGradient>
-  </defs>
-  <g fill="none" stroke="url(#scFrame)" stroke-width="7" stroke-linecap="square">
-    <path d="M119 17 L182 53"/>
-    <path d="M193 67 L203 180"/>
-    <path d="M204 199 L166 340"/>
-    <path d="M151 350 L69 350"/>
-    <path d="M54 340 L16 199"/>
-    <path d="M17 180 L27 67"/>
-    <path d="M38 53 L101 17"/>
+  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico">
+  <g>
+    <path d="M111.4 8.8 L188.6 52.9 L173.1 68.2 L111.4 32.1 Z" fill="#102A45"/>
+    <path d="M191.6 56.4 L209.6 183.4 L190.4 182.0 L175.5 69.9 Z" fill="#17496D"/>
+    <path d="M209.6 187.4 L166.4 347.0 L151.4 326.7 L190.4 185.5 Z" fill="#1D6794"/>
+    <path d="M163.0 350 L57.0 350 L70.2 326 L149.8 326 Z" fill="#247EAD"/>
+    <path d="M53.6 347.0 L10.4 187.4 L29.6 185.5 L68.6 326.7 Z" fill="#1D6794"/>
+    <path d="M10.4 183.4 L28.4 56.4 L44.5 69.9 L29.6 182.0 Z" fill="#17496D"/>
+    <path d="M31.4 52.9 L108.6 8.8 L108.6 32.1 L46.9 68.2 Z" fill="#102A45"/>
   </g>
-  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
-        fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
     <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
