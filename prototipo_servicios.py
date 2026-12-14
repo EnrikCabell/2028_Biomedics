@@ -446,14 +446,20 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB: heptágono de siete lados delineado y monograma SC sin relleno"><path d="M17 9 H78 L95 34 L87 73 L60 91 H23 L5 48 Z" fill="none" stroke="#8CCBF0" stroke-width="3.5" stroke-linejoin="round"/><text x="39" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="none" stroke="#FF8FC7" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round">S</text><text x="67" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="none" stroke="#75CCFF" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 100" role="img" aria-label="Logotipo SILCAB: emblema heptagonal lineal con monograma SC trazado"><path d="M23 8 H83 L108 34 L98 70 L68 92 H31 L7 48 Z" fill="none" stroke="#8CCBF0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 31 C48 24 34 27 34 37 C34 46 54 44 54 55 C54 67 38 72 29 62" fill="none" stroke="#FF8FC7" stroke-width="4.2" stroke-linecap="round"/><path d="M88 34 C82 27 68 28 63 39 C57 53 65 68 78 68 C83 68 87 66 90 62" fill="none" stroke="#75CCFF" stroke-width="4.2" stroke-linecap="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
-                usuario_login = st.text_input("Customer")
-                clave_login = st.text_input("Key", type="password")
+                customers_disponibles = sorted(usuarios_configurados.keys())
+                usuario_login = st.selectbox(
+                    "Customer",
+                    options=customers_disponibles,
+                    index=None,
+                    placeholder="Selecciona un Customer",
+                )
+                clave_login = st.text_input("Key", type="default", placeholder="Escribe tu Key")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
