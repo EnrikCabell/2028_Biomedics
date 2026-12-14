@@ -564,11 +564,22 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC tipográfico integrado en un heptágono de siete lados">
-  <path d="M160 15 L265 60 L287 170 L218 259 L102 259 L33 170 L55 60 Z"
-        fill="#173B61"/>
-  <path d="M160 27 L255 67 L275 166 L211 247 L109 247 L45 166 L65 67 Z"
-        fill="#F7FAFD"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC en estructura tecnológica heptagonal de siete lados">
+  <path d="M160 12 L269 58 L293 170 L222 264 L98 264 L27 170 L51 58 Z"
+        fill="#102A45" stroke="#39A8E8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M160 28 L254 68 L276 164 L214 246 L106 246 L44 164 L66 68 Z"
+        fill="#F7FAFD" stroke="#315B7C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 12 L160 28 M269 58 L254 68 M293 170 L276 164 M222 264 L214 246 M98 264 L106 246 M27 170 L44 164 M51 58 L66 68"
+        fill="none" stroke="#70D5FF" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#70D5FF">
+    <circle cx="160" cy="12" r="4.5"/><circle cx="269" cy="58" r="4.5"/>
+    <circle cx="293" cy="170" r="4.5"/><circle cx="222" cy="264" r="4.5"/>
+    <circle cx="98" cy="264" r="4.5"/><circle cx="27" cy="170" r="4.5"/>
+    <circle cx="51" cy="58" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#9ACBE6" stroke-width="2" opacity=".9">
+    <path d="M160 34 V49 H176 M250 76 H238 V88 M270 166 H258 V179 M211 238 H198 V226 M109 238 H122 V226 M50 166 H62 V179 M70 76 H82 V88"/>
+  </g>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="132" letter-spacing="-16">
     <text x="69" y="183" fill="#E84F9D">S</text>
     <text x="140" y="183" fill="#3698D4">C</text>
@@ -653,11 +664,22 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC tipográfico integrado en un heptágono de siete lados">
-  <path d="M160 15 L265 60 L287 170 L218 259 L102 259 L33 170 L55 60 Z"
-        fill="#173B61"/>
-  <path d="M160 27 L255 67 L275 166 L211 247 L109 247 L45 166 L65 67 Z"
-        fill="#F7FAFD"/>
+  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC en estructura tecnológica heptagonal de siete lados">
+  <path d="M160 12 L269 58 L293 170 L222 264 L98 264 L27 170 L51 58 Z"
+        fill="#102A45" stroke="#39A8E8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M160 28 L254 68 L276 164 L214 246 L106 246 L44 164 L66 68 Z"
+        fill="#F7FAFD" stroke="#315B7C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 12 L160 28 M269 58 L254 68 M293 170 L276 164 M222 264 L214 246 M98 264 L106 246 M27 170 L44 164 M51 58 L66 68"
+        fill="none" stroke="#70D5FF" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#70D5FF">
+    <circle cx="160" cy="12" r="4.5"/><circle cx="269" cy="58" r="4.5"/>
+    <circle cx="293" cy="170" r="4.5"/><circle cx="222" cy="264" r="4.5"/>
+    <circle cx="98" cy="264" r="4.5"/><circle cx="27" cy="170" r="4.5"/>
+    <circle cx="51" cy="58" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#9ACBE6" stroke-width="2" opacity=".9">
+    <path d="M160 34 V49 H176 M250 76 H238 V88 M270 166 H258 V179 M211 238 H198 V226 M109 238 H122 V226 M50 166 H62 V179 M70 76 H82 V88"/>
+  </g>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="132" letter-spacing="-16">
     <text x="69" y="183" fill="#E84F9D">S</text>
     <text x="140" y="183" fill="#3698D4">C</text>
