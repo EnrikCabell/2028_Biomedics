@@ -770,7 +770,7 @@ with st.sidebar:
     <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" clip-path="url(#silcabWeaveSidebar)" style="mix-blend-mode:multiply">C</text>
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
-    st.markdown("### Acceso")
+    st.markdown("### *Access*")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
             st.session_state.pop("silcab_usuario", None)
@@ -856,7 +856,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
       <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#D9EFFB;">SISTEMA DE GESTIÓN Y CONTROL DE SERVICIOS</div>
     </div>
     """, unsafe_allow_html=True)
-    st.markdown("### Acceso")
+    st.markdown("### *Access*")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
         usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
