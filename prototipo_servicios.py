@@ -770,7 +770,7 @@ with st.sidebar:
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
                 usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer")
-                clave_login = st.text_input("Key Access", type="password", placeholder="Key Access")
+                clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
@@ -853,7 +853,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
         usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer")
-        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access")
+        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
         cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
