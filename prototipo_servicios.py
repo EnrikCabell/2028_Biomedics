@@ -474,25 +474,30 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: flecha nativa oscura y de alto contraste sobre el campo blanco. */
-.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] svg {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
+/* Customer: indicador de apertura visible sobre el fondo blanco. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  position:relative !important;
+  background:#FFFFFF !important;
+  padding-right:42px !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+  content:"" !important;
+  position:absolute !important;
+  right:16px !important;
+  top:50% !important;
+  width:10px !important;
+  height:10px !important;
+  border-right:3px solid #092B50 !important;
+  border-bottom:3px solid #092B50 !important;
+  transform:translateY(-70%) rotate(45deg) !important;
+  display:block !important;
   opacity:1 !important;
   visibility:visible !important;
-  filter:brightness(0) saturate(100%) invert(14%) sepia(23%) saturate(2050%) hue-rotate(174deg) brightness(92%) contrast(105%) !important;
+  pointer-events:none !important;
+  z-index:20 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] svg path {{
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  stroke-width:2.5px !important;
-  opacity:1 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] {{
-  color:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+  opacity:0 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
@@ -590,18 +595,6 @@ button[aria-label*="password" i],
 }}
 
 
-/* Indicador de apertura Customer: flecha dibujada en el extremo derecho del campo. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  background-color:#FFFFFF !important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23092B50' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-repeat:no-repeat !important;
-  background-position:right 12px center !important;
-  background-size:19px 19px !important;
-  padding-right:38px !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
-  padding-right:22px !important;
-}}
 </style>
 """, unsafe_allow_html=True)
 
