@@ -559,6 +559,27 @@ footer {{
   stroke-linejoin:round !important;
   opacity:1 !important;
 }}
+/* Último refuerzo de contraste para los iconos nativos de BaseWeb/Streamlit. */
+[data-baseweb="select"] svg,
+[data-baseweb="select"] svg *,
+button[aria-label*="password" i] svg,
+button[aria-label*="password" i] svg *,
+[data-testid="stTextInput"] button svg,
+[data-testid="stTextInput"] button svg * {{
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  filter:brightness(0) saturate(100%) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+button[aria-label*="password" i],
+[data-testid="stTextInput"] button {{
+  color:#092B50 !important;
+  background-color:#FFFFFF !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
