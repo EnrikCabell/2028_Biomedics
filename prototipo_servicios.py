@@ -562,14 +562,14 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector de acceso. Se apunta al testid del widget, no a clases generadas por key. */
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] {{
-  position:relative !important;
+/* CUSTOMER: selector aislado por su key de Streamlit.
+   Fondo rosa y flecha nativa blanca de alto contraste; sin flechas superpuestas. */
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] {{
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] > div {{
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -579,34 +579,24 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
-  padding-right:42px !important;
+  padding-right:10px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span {{
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] input,
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
-  content:"" !important;
-  position:absolute !important;
-  z-index:99 !important;
-  right:17px !important;
-  top:50% !important;
-  width:11px !important;
-  height:11px !important;
-  border-right:3px solid #FFFFFF !important;
-  border-bottom:3px solid #FFFFFF !important;
-  transform:translateY(-70%) rotate(45deg) !important;
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg {{
   display:block !important;
-  pointer-events:none !important;
+  visibility:visible !important;
   opacity:1 !important;
+  filter:brightness(0) invert(1) !important;
+  fill:#FFFFFF !important;
+  color:#FFFFFF !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  opacity:0 !important;
-}}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
