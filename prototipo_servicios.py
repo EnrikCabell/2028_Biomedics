@@ -454,60 +454,7 @@ footer {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
-/* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
-.stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"],
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"],
-.stApp [data-testid="stPasswordInput"] button {{
-  width:42px !important;
-  min-width:42px !important;
-  height:42px !important;
-  min-height:42px !important;
-  padding:0 !important;
-  margin:0 !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:#FFFFFF !important;
-  border:0 !important;
-  border-radius:0 6px 6px 0 !important;
-  box-shadow:none !important;
-  color:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-.stApp [data-testid="stTextInput"]:has(input[type="password"]) button svg,
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"] svg,
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"] svg,
-.stApp [data-testid="stPasswordInput"] button svg {{
-  width:20px !important;
-  height:20px !important;
-  display:block !important;
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.2px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-  opacity:1 !important;
-}}
-.stApp [data-testid="stTextInput"]:has(input[type="password"]) button svg *,
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"] svg *,
-.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"] svg *,
-.stApp [data-testid="stPasswordInput"] button svg * {{
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.2px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-  opacity:1 !important;
-}}
-button[aria-label*="password" i],
-[data-testid="stTextInput"] button {{
-  color:#092B50 !important;
-  background-color:#FFFFFF !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
+/* Se conserva un único icono de visibilidad: el ojo personalizado del bloque siguiente. */
 
 
 /* Key Access: ojo personalizado; el control nativo conserva el clic. */
