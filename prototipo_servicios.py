@@ -839,8 +839,7 @@ with st.sidebar:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
-                with st.container(key="customer_selector_sidebar"):
-                    usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
+                usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
                 clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
@@ -923,8 +922,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        with st.container(key="customer_selector_main"):
-            usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer_main")
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
