@@ -564,35 +564,36 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado en una sola pieza: S y C caladas en una estructura geométrica compartida de cuadrado y triángulo">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 180" role="img" aria-label="Nuevo monograma SC construido desde cero: una estructura cuadrada y triangular entrelazada en un único símbolo">
   <defs>
-    <linearGradient id="silcab-monogram" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="sc-new-structure" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#F05AA8"/>
-      <stop offset=".46" stop-color="#D96DAF"/>
-      <stop offset=".54" stop-color="#579BD2"/>
+      <stop offset=".49" stop-color="#D95FAF"/>
+      <stop offset=".51" stop-color="#4B9DDA"/>
       <stop offset="1" stop-color="#45A8E8"/>
     </linearGradient>
-    <mask id="silcab-monogram-cutouts" maskUnits="userSpaceOnUse" x="18" y="12" width="330" height="156">
-      <rect x="18" y="12" width="330" height="156" fill="#fff"/>
-      <path d="M145 48
-        C132 39 115 35 97 35
-        C69 35 52 49 52 69
-        C52 87 67 97 94 105
-        L111 110
-        C132 116 143 126 138 139
-        C133 152 115 158 93 155
-        C72 153 55 144 41 131"
-        fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M300 54
-        C286 42 269 36 249 36
-        C216 36 196 57 196 90
-        C196 123 216 144 249 144
-        C269 144 286 138 300 126"
-        fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="sc-new-negative" maskUnits="userSpaceOnUse" x="12" y="12" width="276" height="156">
+      <rect x="12" y="12" width="276" height="156" fill="white"/>
+      <path d="M119 45
+        C105 34 87 31 69 35
+        C47 40 37 54 40 69
+        C43 83 58 90 82 97
+        L99 102
+        C119 108 127 119 122 133
+        C117 148 98 154 77 150
+        C59 147 44 138 32 126"
+        fill="none" stroke="black" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+      <path d="M260 52
+        C246 40 230 35 213 37
+        C186 40 170 61 170 90
+        C170 119 186 140 213 143
+        C230 145 246 140 260 128"
+        fill="none" stroke="black" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
     </mask>
   </defs>
-  <path d="M28 28 H178 L332 90 L178 152 H28 Z"
-        fill="url(#silcab-monogram)" mask="url(#silcab-monogram-cutouts)"/>
+  <path d="M28 28 H145 L272 90 L145 152 H28 Z"
+        fill="url(#sc-new-structure)" mask="url(#sc-new-negative)"/>
+  <path d="M145 28 V152" fill="none" stroke="#173F68" stroke-width="5" opacity=".9"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -673,35 +674,36 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado en una sola pieza: S y C caladas en una estructura geométrica compartida de cuadrado y triángulo">
+  <div class="hero-brand"><svg viewBox="0 0 300 180" role="img" aria-label="Nuevo monograma SC construido desde cero: una estructura cuadrada y triangular entrelazada en un único símbolo">
   <defs>
-    <linearGradient id="silcab-monogram" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="sc-new-structure" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#F05AA8"/>
-      <stop offset=".46" stop-color="#D96DAF"/>
-      <stop offset=".54" stop-color="#579BD2"/>
+      <stop offset=".49" stop-color="#D95FAF"/>
+      <stop offset=".51" stop-color="#4B9DDA"/>
       <stop offset="1" stop-color="#45A8E8"/>
     </linearGradient>
-    <mask id="silcab-monogram-cutouts" maskUnits="userSpaceOnUse" x="18" y="12" width="330" height="156">
-      <rect x="18" y="12" width="330" height="156" fill="#fff"/>
-      <path d="M145 48
-        C132 39 115 35 97 35
-        C69 35 52 49 52 69
-        C52 87 67 97 94 105
-        L111 110
-        C132 116 143 126 138 139
-        C133 152 115 158 93 155
-        C72 153 55 144 41 131"
-        fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M300 54
-        C286 42 269 36 249 36
-        C216 36 196 57 196 90
-        C196 123 216 144 249 144
-        C269 144 286 138 300 126"
-        fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <mask id="sc-new-negative" maskUnits="userSpaceOnUse" x="12" y="12" width="276" height="156">
+      <rect x="12" y="12" width="276" height="156" fill="white"/>
+      <path d="M119 45
+        C105 34 87 31 69 35
+        C47 40 37 54 40 69
+        C43 83 58 90 82 97
+        L99 102
+        C119 108 127 119 122 133
+        C117 148 98 154 77 150
+        C59 147 44 138 32 126"
+        fill="none" stroke="black" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+      <path d="M260 52
+        C246 40 230 35 213 37
+        C186 40 170 61 170 90
+        C170 119 186 140 213 143
+        C230 145 246 140 260 128"
+        fill="none" stroke="black" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
     </mask>
   </defs>
-  <path d="M28 28 H178 L332 90 L178 152 H28 Z"
-        fill="url(#silcab-monogram)" mask="url(#silcab-monogram-cutouts)"/>
+  <path d="M28 28 H145 L272 90 L145 152 H28 Z"
+        fill="url(#sc-new-structure)" mask="url(#sc-new-negative)"/>
+  <path d="M145 28 V152" fill="none" stroke="#173F68" stroke-width="5" opacity=".9"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
