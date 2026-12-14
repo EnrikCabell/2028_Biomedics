@@ -47,6 +47,8 @@ st.markdown(f"""
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
 .brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16);display:flex;flex-direction:column;align-items:stretch; }}
+.hero-brand {{ display:flex;justify-content:center;align-items:center;margin:0 auto 4px;width:82px;height:82px; }}
+.hero-brand svg {{ width:82px;height:82px;display:block; }}
 .hero .hero-title {{ display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;max-width:100% !important;margin:5px 0 7px !important;padding:0 !important;text-align:center !important; }}
 .hero .hero-title span {{ display:block !important;width:auto !important;margin:0 auto !important;padding:0 !important;text-align:center !important;color:#FFFFFF !important;font-size:40px;font-weight:900;letter-spacing:6px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.22); }}
 .hero > div {{ color:#FFFFFF !important; }}
@@ -546,6 +548,7 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
+  <div class="hero-brand"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: S rosa y C azul dentro de un heptágono"><path d="M14 8 L106 8 L119 37 L94 79 L60 112 L26 79 L1 37 Z" fill="none" stroke="#8CCBF0" stroke-width="3" stroke-linejoin="round"/><text x="43" y="72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700" fill="#FF8FC7">S</text><text x="78" y="72" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="700" fill="#75CCFF">C</text></svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
   <p>Control y seguimiento de servicios · Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
