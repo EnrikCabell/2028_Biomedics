@@ -240,12 +240,17 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #FFFFFF !important;
 }}
-.stApp [data-testid="stSidebar"] .stButton button[key="silcab_exit"],
-.stApp [data-testid="stSidebar"] .stButton button[key="silcab_exit"] * {{
+/* Streamlit identifica la key en el contenedor st-key, no como atributo del botón. */
+.stApp [data-testid="stSidebar"] .st-key-silcab_exit button,
+.stApp [data-testid="stSidebar"] .st-key-silcab_exit button *,
+.stApp [data-testid="stSidebar"] .st-key-silcab_exit button p,
+.stApp [data-testid="stSidebar"] .st-key-silcab_exit button span {{
+  background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
   font-weight:800 !important;
   opacity:1 !important;
+  visibility:visible !important;
 }}
 
 /* Botón de acceso: letras azul rey, forzadas también en el formulario. */
