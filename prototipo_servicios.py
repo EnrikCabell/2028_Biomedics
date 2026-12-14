@@ -240,17 +240,23 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #FFFFFF !important;
 }}
-/* Streamlit identifica la key en el contenedor st-key, no como atributo del botón. */
-.stApp [data-testid="stSidebar"] .st-key-silcab_exit button,
-.stApp [data-testid="stSidebar"] .st-key-silcab_exit button *,
-.stApp [data-testid="stSidebar"] .st-key-silcab_exit button p,
-.stApp [data-testid="stSidebar"] .st-key-silcab_exit button span {{
-  background:#FFFFFF !important;
+/* El botón que cierra la sesión debe mostrar siempre su etiqueta Exit. */
+.stApp [data-testid="stSidebar"] .stButton button,
+.stApp [data-testid="stSidebar"] .stButton button *,
+.stApp [data-testid="stSidebar"] .stButton button p,
+.stApp [data-testid="stSidebar"] .stButton button span {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
+  font-size:16px !important;
   font-weight:800 !important;
+  line-height:1.25 !important;
   opacity:1 !important;
   visibility:visible !important;
+  text-shadow:none !important;
+}}
+.stApp [data-testid="stSidebar"] .st-key-silcab_exit button {{
+  background:#FFFFFF !important;
+  border:1px solid #FFFFFF !important;
 }}
 
 /* Botón de acceso: letras azul rey, forzadas también en el formulario. */
