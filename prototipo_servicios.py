@@ -562,14 +562,14 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector aislado por su key de Streamlit.
-   Fondo rosa y flecha nativa blanca de alto contraste; sin flechas superpuestas. */
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] {{
+/* CUSTOMER: selector aislado. La flecha es el icono SVG nativo de BaseWeb.
+   Se aplica tanto al acceso lateral como al acceso principal móvil. */
+.stApp .st-key-login_customer [data-baseweb="select"] {{
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] > div {{
+.stApp .st-key-login_customer [data-baseweb="select"] > div {{
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -579,24 +579,29 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
-  padding-right:10px !important;
 }}
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] span {{
+.stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"],
+.stApp .st-key-login_customer [data-baseweb="select"] input,
+.stApp .st-key-login_customer [data-baseweb="select"] span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg {{
+.stApp .st-key-login_customer [data-baseweb="select"] svg,
+.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
   display:block !important;
   visibility:visible !important;
   opacity:1 !important;
-  filter:brightness(0) invert(1) !important;
-  fill:#FFFFFF !important;
   color:#FFFFFF !important;
+  fill:#FFFFFF !important;
+  stroke:#FFFFFF !important;
+  filter:none !important;
 }}
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
+.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] {{
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
