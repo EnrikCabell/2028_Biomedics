@@ -844,12 +844,9 @@ with st.sidebar:
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
                 with st.container(key="customer_selector_sidebar"):
-                    with st.container(key="customer_selector_main"):
-            usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer_main")
+                    usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
                 clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
-            if ingresar:
-                cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
                 hash_configurado = str(cuenta.get("password_hash", ""))
                 perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil")) if usuario_login else None
                 if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
@@ -928,13 +925,10 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
+        with st.container(key="customer_selector_main"):
+            usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer_main")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
-    if ingresar:
-        cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
-        hash_configurado = str(cuenta.get("password_hash", ""))
-        perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil")) if usuario_login else None
         if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
             tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
             tecnico_unico = str(cuenta.get("tecnico", "")).strip()
