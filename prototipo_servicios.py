@@ -289,7 +289,31 @@ h1,h2,h3 {{ color:{NAVY}; }}
 }}
 
 
-footer {{visibility:hidden;}}
+/* Ocultar controles y accesos de Streamlit/GitHub en escritorio y móvil.
+   Se conserva el encabezado funcional para poder abrir la barra lateral. */
+header [data-testid="stToolbar"],
+header [data-testid="stDecoration"],
+#MainMenu,
+[data-testid="stDeployButton"],
+[data-testid="stStatusWidget"],
+[data-testid="stToolbar"] {{
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+}}
+footer {{
+  display:none !important;
+  visibility:hidden !important;
+}}
+@media (max-width: 768px) {{
+  header [data-testid="stToolbar"],
+  #MainMenu,
+  [data-testid="stDeployButton"],
+  [data-testid="stStatusWidget"] {{
+    display:none !important;
+    visibility:hidden !important;
+  }}
+}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
 .hero-ornament span {{ display:block;width:48px;height:1.5px;background:linear-gradient(90deg,transparent,{SKY}); }}
 .hero-ornament span:last-child {{ transform:scaleX(-1); }}
