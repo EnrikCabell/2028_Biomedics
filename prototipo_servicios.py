@@ -474,58 +474,67 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Flecha del selector Customer: oscura y definida sobre blanco. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] svg {{
+/* Customer: flecha y todos sus trazos en azul marino, sin depender de la estructura interna de BaseWeb. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="button"] svg,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="button"] svg * {{
   color:#092B50 !important;
   fill:#092B50 !important;
-  stroke:none !important;
+  stroke:#092B50 !important;
   opacity:1 !important;
-  width:16px !important;
-  height:16px !important;
+  visibility:visible !important;
 }}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] svg path {{
-  fill:#092B50 !important;
-  stroke:none !important;
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+  width:18px !important;
+  height:18px !important;
 }}
-/* Botón de visibilidad de contraseña: centrado, compacto y con trazo limpio. */
-.stApp [data-testid="stPasswordInput"] button,
-.stApp [data-testid="stTextInput"] button[aria-label*="password"],
-.stApp [data-testid="stTextInput"] button[aria-label*="Password"] {{
-  width:40px !important;
-  min-width:40px !important;
-  height:40px !important;
-  min-height:40px !important;
+/* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"],
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"],
+.stApp [data-testid="stPasswordInput"] button {{
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
   padding:0 !important;
-  margin:0 4px 0 0 !important;
+  margin:0 !important;
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
-  background:transparent !important;
+  background:#FFFFFF !important;
   border:0 !important;
+  border-radius:0 6px 6px 0 !important;
   box-shadow:none !important;
   color:#092B50 !important;
   opacity:1 !important;
+  visibility:visible !important;
 }}
-.stApp [data-testid="stPasswordInput"] button svg,
-.stApp [data-testid="stTextInput"] button[aria-label*="password"] svg,
-.stApp [data-testid="stTextInput"] button[aria-label*="Password"] svg {{
-  width:19px !important;
-  height:19px !important;
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button svg,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"] svg,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"] svg,
+.stApp [data-testid="stPasswordInput"] button svg {{
+  width:20px !important;
+  height:20px !important;
   display:block !important;
   fill:none !important;
   stroke:#092B50 !important;
-  stroke-width:1.8px !important;
+  stroke-width:2.2px !important;
   stroke-linecap:round !important;
   stroke-linejoin:round !important;
+  opacity:1 !important;
 }}
-.stApp [data-testid="stPasswordInput"] button svg *,
-.stApp [data-testid="stTextInput"] button[aria-label*="password"] svg *,
-.stApp [data-testid="stTextInput"] button[aria-label*="Password"] svg * {{
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button svg *,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"] svg *,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="Password"] svg *,
+.stApp [data-testid="stPasswordInput"] button svg * {{
   fill:none !important;
   stroke:#092B50 !important;
-  stroke-width:1.8px !important;
+  stroke-width:2.2px !important;
   stroke-linecap:round !important;
   stroke-linejoin:round !important;
+  opacity:1 !important;
 }}
 </style>
 """, unsafe_allow_html=True)
