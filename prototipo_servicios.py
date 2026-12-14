@@ -474,25 +474,22 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: contraste directo en el icono nativo de desplegar. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
-  display:block !important;
-  width:18px !important;
-  height:18px !important;
+/* Customer: flecha nativa oscura y de alto contraste sobre el campo blanco. */
+.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] svg {{
   color:#092B50 !important;
   fill:#092B50 !important;
   stroke:#092B50 !important;
   opacity:1 !important;
   visibility:visible !important;
-  filter:none !important;
+  filter:brightness(0) saturate(100%) invert(14%) sepia(23%) saturate(2050%) hue-rotate(174deg) brightness(92%) contrast(105%) !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg path {{
+.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] svg path {{
   fill:#092B50 !important;
   stroke:#092B50 !important;
-  stroke-width:1.8px !important;
+  stroke-width:2.5px !important;
   opacity:1 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] {{
   color:#092B50 !important;
   opacity:1 !important;
   visibility:visible !important;
