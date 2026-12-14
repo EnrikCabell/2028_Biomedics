@@ -562,43 +562,68 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector azul rey con texto y flecha visibles, centrados y con contraste. */
+/* CUSTOMER: control azul rey; texto y flecha blancos, visibles y alineados. */
+.stApp [data-testid="stSelectbox"].st-key-login_customer,
+.stApp .st-key-login_customer [data-testid="stSelectbox"] {{
+  width:100% !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] {{
+  width:100% !important;
+  background:#123B78 !important;
+  border-radius:8px !important;
+}}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  min-height:48px !important;
+  height:48px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:center !important;
   background:#123B78 !important;
   border:2px solid #8CCBFF !important;
   border-radius:8px !important;
-  min-height:48px !important;
   box-shadow:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div {{
   display:flex !important;
   align-items:center !important;
+  min-height:44px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"],
-.stApp .st-key-login_customer [data-baseweb="select"] * {{
+.stApp .st-key-login_customer [data-baseweb="select"] *,
+.stApp .st-key-login_customer [data-baseweb="select"] input,
+.stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"] {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] input {{
   background:#123B78 !important;
-  color:#FFFFFF !important;
-  -webkit-text-fill-color:#FFFFFF !important;
+  caret-color:#FFFFFF !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+.stApp .st-key-login_customer [data-baseweb="select"] svg,
+.stApp .st-key-login_customer [data-baseweb="select"] svg *,
+.stApp .st-key-login_customer [data-baseweb="select"] path {{
   display:block !important;
-  width:20px !important;
-  height:20px !important;
   color:#FFFFFF !important;
   fill:#FFFFFF !important;
   stroke:#FFFFFF !important;
   opacity:1 !important;
   visibility:visible !important;
-  filter:none !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+  flex:0 0 44px !important;
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
-  min-width:42px !important;
-  height:100% !important;
+  padding:0 !important;
+  margin:0 !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
+  width:20px !important;
+  height:20px !important;
+  margin:auto !important;
 }}
 .stApp [data-baseweb="popover"] [role="listbox"] {{
   background:#FFFFFF !important;
