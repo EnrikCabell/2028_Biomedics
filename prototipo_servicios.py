@@ -562,14 +562,14 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector aislado. La flecha es el icono SVG nativo de BaseWeb.
-   Se aplica tanto al acceso lateral como al acceso principal móvil. */
+/* CUSTOMER: control y flecha independientes del icono interno de Streamlit. */
 .stApp .st-key-login_customer [data-baseweb="select"] {{
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  position:relative !important;
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -579,6 +579,7 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
+  padding-right:46px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"],
 .stApp .st-key-login_customer [data-baseweb="select"] input,
@@ -587,19 +588,27 @@ button[aria-label*="password" i],
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg,
-.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
-  color:#FFFFFF !important;
-  fill:#FFFFFF !important;
-  stroke:#FFFFFF !important;
-  filter:none !important;
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+  visibility:hidden !important;
+  opacity:0 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] {{
-  color:#FFFFFF !important;
+.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+  content:"" !important;
+  position:absolute !important;
+  display:block !important;
+  width:10px !important;
+  height:10px !important;
+  right:17px !important;
+  top:50% !important;
+  margin-top:-7px !important;
+  border-right:3px solid #FFFFFF !important;
+  border-bottom:3px solid #FFFFFF !important;
+  transform:rotate(45deg) !important;
+  background:transparent !important;
   opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+  z-index:20 !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
