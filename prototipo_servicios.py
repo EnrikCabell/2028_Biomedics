@@ -562,86 +562,30 @@ button[aria-label*="password" i],
 }}
 
 
-/* Customer: selector restaurado con contraste alto en el texto y la flecha nativa. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  background-color:#FFFFFF !important;
-  border:1.5px solid #456783 !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"],
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] * {{
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  display:block !important;
-  width:20px !important;
-  height:20px !important;
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  filter:brightness(0) saturate(100%) !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  stroke-width:1.5px !important;
-  opacity:1 !important;
-}}
-
-
-/* Corrección específica del indicador Customer: oscuro sobre blanco. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child,
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child * {{
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg,
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg * {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  filter:brightness(0) saturate(100%) !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg path {{
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.8px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-}}
-
-
-
-
-
-
-/* CUSTOMER: selector azul rey; se conserva la flecha nativa de Streamlit. */
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+/* CUSTOMER: selector azul rey con texto y flecha visibles, centrados y con contraste. */
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  background-color:#123B78 !important;
+  background:#123B78 !important;
   border:2px solid #8CCBFF !important;
   border-radius:8px !important;
-  min-height:46px !important;
+  min-height:48px !important;
   box-shadow:none !important;
+  display:flex !important;
+  align-items:center !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"],
-.stApp .st-key-login_customer [data-baseweb="select"] *,
-.stApp .st-key-login_customer [data-baseweb="select"] input {{
+.stApp .st-key-login_customer [data-baseweb="select"] * {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] input {{
-  background-color:#123B78 !important;
+  background:#123B78 !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg,
-.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:block !important;
+  width:20px !important;
+  height:20px !important;
   color:#FFFFFF !important;
   fill:#FFFFFF !important;
   stroke:#FFFFFF !important;
@@ -649,11 +593,26 @@ button[aria-label*="password" i],
   visibility:visible !important;
   filter:none !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="tag"] {{
-  background:#FFFFFF !important;
-  color:#092B50 !important;
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:42px !important;
+  height:100% !important;
 }}
-
+.stApp [data-baseweb="popover"] [role="listbox"] {{
+  background:#FFFFFF !important;
+  border:1px solid #123B78 !important;
+}}
+.stApp [data-baseweb="popover"] [role="option"],
+.stApp [data-baseweb="popover"] [role="option"] * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  background:#FFFFFF !important;
+}}
+.stApp [data-baseweb="popover"] [role="option"]:hover {{
+  background:#DCEEFF !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -864,7 +823,7 @@ with st.sidebar:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
-                usuario_login = st.text_input("Customer", placeholder="Customer", key="login_customer")
+                usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
                 clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
@@ -947,7 +906,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        usuario_login = st.text_input("Customer", placeholder="Customer", key="login_customer")
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
