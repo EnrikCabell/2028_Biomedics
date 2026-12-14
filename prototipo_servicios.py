@@ -562,19 +562,17 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: control y flecha independientes del icono interno de Streamlit. */
+/* CUSTOMER: flecha dibujada en el contenedor real del select, no en su div interno. */
 .stApp .st-key-login_customer [data-baseweb="select"] {{
+  position:relative !important;
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  position:relative !important;
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
-  display:flex !important;
-  align-items:center !important;
   background:#D63384 !important;
   border:2px solid #8A174F !important;
   border-radius:9px !important;
@@ -589,16 +587,18 @@ button[aria-label*="password" i],
   background:transparent !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
+  display:none !important;
   visibility:hidden !important;
   opacity:0 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+/* Chevron blanco centrado, independiente del SVG que Streamlit vuelve a pintar. */
+.stApp .st-key-login_customer [data-baseweb="select"]::after {{
   content:"" !important;
   position:absolute !important;
   display:block !important;
   width:10px !important;
   height:10px !important;
-  right:17px !important;
+  right:18px !important;
   top:50% !important;
   margin-top:-7px !important;
   border-right:3px solid #FFFFFF !important;
@@ -608,7 +608,7 @@ button[aria-label*="password" i],
   opacity:1 !important;
   visibility:visible !important;
   pointer-events:none !important;
-  z-index:20 !important;
+  z-index:999 !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
