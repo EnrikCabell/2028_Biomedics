@@ -564,16 +564,16 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC con mayor separación del lado derecho de la C">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 330 390" role="img" aria-label="Monograma SC con el costado derecho del heptágono abierto para dar espacio a la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
-  <path d="M150 8 L276 8 L298 132 L266 286 L150 382 L34 286 L2 132 Z"
+  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
-  <path d="M150 27 L265 27 L284 135 L254 278 L150 362 L46 278 L16 135 Z"
+  <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
         fill="none" stroke="#70D5FF" stroke-width="2.5" opacity=".7" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
     <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
@@ -659,16 +659,16 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC con mayor separación del lado derecho de la C">
+  <div class="hero-brand"><svg viewBox="0 0 330 390" role="img" aria-label="Monograma SC con el costado derecho del heptágono abierto para dar espacio a la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
-  <path d="M150 8 L276 8 L298 132 L266 286 L150 382 L34 286 L2 132 Z"
+  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
-  <path d="M150 27 L265 27 L284 135 L254 278 L150 362 L46 278 L16 135 Z"
+  <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
         fill="none" stroke="#70D5FF" stroke-width="2.5" opacity=".7" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
     <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
