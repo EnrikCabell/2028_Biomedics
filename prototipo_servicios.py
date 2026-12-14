@@ -474,47 +474,33 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: conservar la flecha nativa y forzar contraste alto. */
-.stApp .st-key-login_customer [data-baseweb="select"] svg,
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg {{
-  display:block !important;
+/* Customer: sustituir por completo el indicador de despliegue. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+  position:relative !important;
+  width:42px !important;
+  min-width:42px !important;
+  height:100% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#FFFFFF !important;
   opacity:1 !important;
   visibility:visible !important;
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  filter:brightness(0) saturate(100%) !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg path,
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg path {{
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.8px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-  opacity:1 !important;
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
+  display:none !important;
 }}
-/* Refuerzo visible independiente del icono interno, sobre el control de Customer. */
-.stApp .st-key-login_customer [data-baseweb="select"],
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] {{
-  position:relative !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"]::after,
-.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"]::after {{
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child::after {{
   content:"" !important;
-  position:absolute !important;
-  right:15px !important;
-  top:50% !important;
-  width:9px !important;
-  height:9px !important;
+  display:block !important;
+  width:10px !important;
+  height:10px !important;
   border-right:3px solid #092B50 !important;
   border-bottom:3px solid #092B50 !important;
-  transform:translateY(-70%) rotate(45deg) !important;
-  display:block !important;
+  transform:translateY(-3px) rotate(45deg) !important;
   opacity:1 !important;
   visibility:visible !important;
   pointer-events:none !important;
-  z-index:50 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
