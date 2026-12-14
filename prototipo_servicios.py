@@ -562,10 +562,10 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector reconstruido con flecha propia en el contenedor real del icono. */
+/* CUSTOMER: selector rosa de alto contraste; flecha nativa visible. */
 .stApp .st-key-login_customer [data-baseweb="select"] {{
   width:100% !important;
-  background:#123B78 !important;
+  background:#D63384 !important;
   border-radius:8px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
@@ -574,8 +574,8 @@ button[aria-label*="password" i],
   box-sizing:border-box !important;
   display:flex !important;
   align-items:center !important;
-  background:#123B78 !important;
-  border:2px solid #8CCBFF !important;
+  background:#D63384 !important;
+  border:2px solid #8A174F !important;
   border-radius:8px !important;
   box-shadow:none !important;
 }}
@@ -589,40 +589,38 @@ button[aria-label*="password" i],
 .stApp .st-key-login_customer [data-baseweb="select"] input {{
   caret-color:#FFFFFF !important;
 }}
-/* Zona derecha del selector: flecha de alto contraste, independiente del SVG de Streamlit. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
-  position:relative !important;
-  flex:0 0 46px !important;
-  width:46px !important;
-  min-width:46px !important;
-  height:44px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  align-self:center !important;
-  border-left:1px solid #8CCBFF !important;
-  background:#123B78 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child::after {{
-  content:"" !important;
+/* Flecha original de BaseWeb: visible, blanca y centrada; no se sustituye por pseudo-elementos. */
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:block !important;
-  width:10px !important;
-  height:10px !important;
-  border-right:3px solid #FFFFFF !important;
-  border-bottom:3px solid #FFFFFF !important;
-  transform:translateY(-3px) rotate(45deg) !important;
-  box-sizing:border-box !important;
+  width:20px !important;
+  height:20px !important;
+  fill:#FFFFFF !important;
+  color:#FFFFFF !important;
+  filter:brightness(0) invert(1) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
+  fill:#FFFFFF !important;
+  stroke:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] [aria-hidden="true"] {{
+  opacity:1 !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
+/* Quita las instrucciones tenues que Streamlit muestra junto al control de acceso. */
+.stApp [data-testid="stTextInput"] [data-testid="InputInstructions"],
+.stApp [data-testid="stSelectbox"] [data-testid="InputInstructions"],
+.stApp [data-testid="stTextInput"] [data-testid="stTooltipContent"],
+.stApp [data-testid="stSelectbox"] [data-testid="stTooltipContent"] {{
+  display:none !important;
+}}
 .stApp [data-baseweb="popover"] [role="listbox"] {{
   background:#FFFFFF !important;
-  border:1px solid #123B78 !important;
+  border:1px solid #8A174F !important;
 }}
 .stApp [data-baseweb="popover"] [role="option"],
 .stApp [data-baseweb="popover"] [role="option"] * {{
@@ -631,7 +629,7 @@ button[aria-label*="password" i],
   background:#FFFFFF !important;
 }}
 .stApp [data-baseweb="popover"] [role="option"]:hover {{
-  background:#DCEEFF !important;
+  background:#FCE4F0 !important;
 }}
 </style>
 """, unsafe_allow_html=True)
@@ -844,7 +842,7 @@ with st.sidebar:
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
                 usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
-                clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
+                clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
@@ -927,7 +925,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
         usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
-        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
+        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
         cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
