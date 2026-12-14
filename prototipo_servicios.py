@@ -466,35 +466,6 @@ footer {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
-/* Los campos Customer y Key Access siempre tienen fondo blanco y texto oscuro. */
-.stApp [data-testid="stTextInput"] input,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] input {{
-  background:#FFFFFF !important;
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-}}
-/* Customer: flecha nativa del selectbox, con contraste AA alto. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  display:block !important;
-  width:20px !important;
-  height:20px !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  color:#092B50 !important;
-  filter:brightness(0) saturate(100%) !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.8px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-  opacity:1 !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  background-color:#FFFFFF !important;
-}}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
 .stApp [data-testid="stTextInput"]:has(input[type="text"]) button[aria-label*="password"],
@@ -648,71 +619,6 @@ button[aria-label*="password" i],
 
 
 
-/* Customer: sustituye el indicador interno por una flecha CSS propia y visible. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {{
-  position:relative !important;
-  min-width:38px !important;
-  width:38px !important;
-  height:100% !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:#FFFFFF !important;
-  opacity:1 !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child svg {{
-  display:none !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child::after {{
-  content:"" !important;
-  display:block !important;
-  width:10px !important;
-  height:10px !important;
-  border-right:3px solid #092B50 !important;
-  border-bottom:3px solid #092B50 !important;
-  transform:rotate(45deg) translateY(-2px) !important;
-  box-sizing:border-box !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:none !important;
-}}
-
-
-/* CUSTOMER: indicador dibujado sobre el contenedor completo, no sobre el SVG de Streamlit. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  position:relative !important;
-  padding-right:48px !important;
-  background:#FFFFFF !important;
-  border:1.5px solid #456783 !important;
-  box-sizing:border-box !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="presentation"] {{
-  display:none !important;
-  visibility:hidden !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div::after {{
-  content:"" !important;
-  position:absolute !important;
-  top:50% !important;
-  right:17px !important;
-  width:11px !important;
-  height:11px !important;
-  display:block !important;
-  border-right:3px solid #092B50 !important;
-  border-bottom:3px solid #092B50 !important;
-  transform:translateY(-70%) rotate(45deg) !important;
-  box-sizing:border-box !important;
-  opacity:1 !important;
-  visibility:visible !important;
-  pointer-events:none !important;
-  z-index:999 !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div * {{
-  color:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
-}}
 
 
 /* CUSTOMER: selector azul rey; se conserva la flecha nativa de Streamlit. */
@@ -748,6 +654,36 @@ button[aria-label*="password" i],
   color:#092B50 !important;
 }}
 
+/* CUSTOMER: estilos limitados exclusivamente al selector del acceso. */
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  background:#123B78 !important;
+  border:2px solid #8CCBFF !important;
+  border-radius:8px !important;
+  min-height:46px !important;
+  box-shadow:none !important;
+}}
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"],
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] * {{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] input {{
+  background:#123B78 !important;
+}}
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+  display:block !important;
+  width:22px !important;
+  height:22px !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
+  fill:none !important;
+  stroke:#FFFFFF !important;
+  stroke-width:3px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
