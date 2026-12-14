@@ -508,33 +508,32 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: misma caja de icono que Key Access; ambos quedan centrados en 42 × 42 px. */
+/* Customer: el pico se centra dentro de su propia caja, igual que el ojo de Key Access. */
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] {{
+  position:relative !important;
   min-height:42px !important;
   height:42px !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  min-height:42px !important;
-  height:42px !important;
-  align-items:center !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {{
-  width:42px !important;
-  min-width:42px !important;
-  height:42px !important;
-  min-height:42px !important;
-  padding:0 !important;
-  margin:0 !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  flex:0 0 42px !important;
+  padding-right:42px !important;
 }}
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  width:20px !important;
-  height:20px !important;
+  display:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"]::after {{
+  content:"" !important;
+  position:absolute !important;
+  top:50% !important;
+  right:16px !important;
+  width:10px !important;
+  height:10px !important;
+  box-sizing:border-box !important;
+  border-right:2.5px solid #092B50 !important;
+  border-bottom:2.5px solid #092B50 !important;
+  transform:translateY(-65%) rotate(45deg) !important;
+  transform-origin:center !important;
+  pointer-events:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
   display:block !important;
-  margin:auto !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
@@ -605,29 +604,7 @@ button[aria-label*="password" i],
   visibility:visible !important;
 }}
 
-/* Flecha de Customer dibujada en el contenedor del widget, fuera del SVG de BaseWeb. */
-.stApp .st-key-login_customer {{
-  position:relative !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer::after {{
-  content:"" !important;
-  position:absolute !important;
-  right:16px !important;
-  bottom:15px !important;
-  width:10px !important;
-  height:10px !important;
-  border-right:3px solid #092B50 !important;
-  border-bottom:3px solid #092B50 !important;
-  transform:rotate(45deg) !important;
-  pointer-events:none !important;
-  z-index:9999 !important;
-  display:block !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
+
 /* Key Access: ojo personalizado; el control nativo conserva el clic. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
 .stApp [data-testid="stTextInput"]:has(input[type="text"]) button {{
