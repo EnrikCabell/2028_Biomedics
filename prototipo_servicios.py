@@ -564,19 +564,25 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC dentro de un heptágono tecnológico">
-  <path d="M110 9 L190 54 L210 178 L169 344 L110 391 L51 344 L10 178 L30 54 Z"
-        fill="none" stroke="#102A45" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M110 22 L179 61 L196 177 L160 335 L110 374 L60 335 L24 177 L41 61 Z"
-        fill="none" stroke="#39A8E8" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M30 54 L55 68 L55 92 M190 54 L165 68 L165 92
-           M210 178 L184 178 L176 202 M10 178 L36 178 L44 202
-           M169 344 L148 330 L148 309 M51 344 L72 330 L72 309
-           M110 391 L110 365"
-        fill="none" stroke="#70D5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M110 22 V43 M179 61 L161 72 M196 177 H178 M160 335 L145 322
-           M110 374 V353 M60 335 L75 322 M24 177 H42 M41 61 L59 72"
-        fill="none" stroke="#9ACBE6" stroke-width="1.5" opacity=".85"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en un heptágono tecnológico">
+  <defs>
+    <linearGradient id="scFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset=".52" stop-color="#246B9A"/>
+      <stop offset="1" stop-color="#39A8E8"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#scFrame)" stroke-width="7" stroke-linecap="square">
+    <path d="M119 17 L182 53"/>
+    <path d="M193 67 L203 180"/>
+    <path d="M204 199 L166 340"/>
+    <path d="M151 350 L69 350"/>
+    <path d="M54 340 L16 199"/>
+    <path d="M17 180 L27 67"/>
+    <path d="M38 53 L101 17"/>
+  </g>
+  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
+        fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
     <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
@@ -661,19 +667,25 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC dentro de un heptágono tecnológico">
-  <path d="M110 9 L190 54 L210 178 L169 344 L110 391 L51 344 L10 178 L30 54 Z"
-        fill="none" stroke="#102A45" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M110 22 L179 61 L196 177 L160 335 L110 374 L60 335 L24 177 L41 61 Z"
-        fill="none" stroke="#39A8E8" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M30 54 L55 68 L55 92 M190 54 L165 68 L165 92
-           M210 178 L184 178 L176 202 M10 178 L36 178 L44 202
-           M169 344 L148 330 L148 309 M51 344 L72 330 L72 309
-           M110 391 L110 365"
-        fill="none" stroke="#70D5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M110 22 V43 M179 61 L161 72 M196 177 H178 M160 335 L145 322
-           M110 374 V353 M60 335 L75 322 M24 177 H42 M41 61 L59 72"
-        fill="none" stroke="#9ACBE6" stroke-width="1.5" opacity=".85"/>
+  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC integrado en un heptágono tecnológico">
+  <defs>
+    <linearGradient id="scFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset=".52" stop-color="#246B9A"/>
+      <stop offset="1" stop-color="#39A8E8"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#scFrame)" stroke-width="7" stroke-linecap="square">
+    <path d="M119 17 L182 53"/>
+    <path d="M193 67 L203 180"/>
+    <path d="M204 199 L166 340"/>
+    <path d="M151 350 L69 350"/>
+    <path d="M54 340 L16 199"/>
+    <path d="M17 180 L27 67"/>
+    <path d="M38 53 L101 17"/>
+  </g>
+  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
+        fill="none" stroke="#70D5FF" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
     <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
     <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
