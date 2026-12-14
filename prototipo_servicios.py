@@ -562,14 +562,21 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector de acceso. Se apunta al testid del widget, no a clases generadas por key. */
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] {{
+/* CUSTOMER AISLADO: contenedor exclusivo y flecha independiente del DOM interno de BaseWeb. */
+.stApp .st-key-customer_selector_sidebar,
+.stApp .st-key-customer_selector_main {{
   position:relative !important;
+  width:100% !important;
+  overflow:visible !important;
+}}
+.stApp .st-key-customer_selector_sidebar [data-testid="stSelectbox"] [data-baseweb="select"],
+.stApp .st-key-customer_selector_main [data-testid="stSelectbox"] [data-baseweb="select"] {{
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+.stApp .st-key-customer_selector_sidebar [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp .st-key-customer_selector_main [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -579,38 +586,36 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
-  padding-right:42px !important;
+  padding-right:48px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span {{
+.stApp .st-key-customer_selector_sidebar [data-testid="stSelectbox"] [data-baseweb="select"] *,
+.stApp .st-key-customer_selector_main [data-testid="stSelectbox"] [data-baseweb="select"] * {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
-  background:transparent !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
+/* Flecha blanca creada en el contenedor exterior: no depende del SVG de Streamlit. */
+.stApp .st-key-customer_selector_sidebar::after,
+.stApp .st-key-customer_selector_main::after {{
   content:"" !important;
   position:absolute !important;
-  z-index:99 !important;
-  right:17px !important;
-  top:50% !important;
-  width:11px !important;
-  height:11px !important;
+  z-index:999 !important;
+  right:19px !important;
+  top:calc(100% - 24px) !important;
+  width:12px !important;
+  height:12px !important;
   border-right:3px solid #FFFFFF !important;
   border-bottom:3px solid #FFFFFF !important;
-  transform:translateY(-70%) rotate(45deg) !important;
+  transform:translateY(-50%) rotate(45deg) !important;
   display:block !important;
   pointer-events:none !important;
   opacity:1 !important;
+  visibility:visible !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  opacity:0 !important;
-}}
-.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
+.stApp .st-key-customer_selector_sidebar [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div,
+.stApp .st-key-customer_selector_main [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
-/* Menú desplegado con contraste alto. */
 .stApp [data-baseweb="popover"] [role="listbox"] {{
   background:#FFFFFF !important;
   border:1px solid #8A174F !important;
@@ -624,7 +629,6 @@ button[aria-label*="password" i],
 .stApp [data-baseweb="popover"] [role="option"]:hover {{
   background:#FCE4F0 !important;
 }}
-/* Oculta las instrucciones tenues que acompañan la clave. */
 .stApp [data-testid="stTextInput"] [data-testid="InputInstructions"],
 .stApp [data-testid="stTextInput"] [data-testid="stInputInstructions"] {{
   display:none !important;
@@ -839,7 +843,9 @@ with st.sidebar:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
-                usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
+                with st.container(key="customer_selector_sidebar"):
+                    with st.container(key="customer_selector_main"):
+            usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer_main")
                 clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
