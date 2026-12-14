@@ -564,18 +564,13 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma integrado SC: una estructura geométrica continua une el cuadrado y el triángulo; la S rosa enlaza con la C azul">
-  <defs>
-    <linearGradient id="sc-flow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F05AA8"/>
-      <stop offset="43%" stop-color="#F05AA8"/>
-      <stop offset="57%" stop-color="#45A8E8"/>
-      <stop offset="100%" stop-color="#45A8E8"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 24 H154 L336 156 H24 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M154 24 V156" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linecap="round"/>
-  <path d="M126 47 C108 34 77 34 59 47 C39 61 49 81 75 89 C104 98 124 109 116 128 C108 147 77 149 55 137 C49 134 45 130 41 125 C65 147 99 155 132 151 C168 147 187 130 218 128 C215 101 219 72 237 55 C250 43 270 43 286 52" fill="none" stroke="url(#sc-flow)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma único SC: una estructura cuadrada se prolonga en un triángulo; la S rosa y la C azul comparten el mismo trazo y perímetro">
+  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M154 28 C126 28 79 28 63 48 C43 72 69 86 105 96 C138 105 157 116 145 136 C134 155 87 157 55 137" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M295 75 C271 51 226 51 209 73 C193 93 207 119 232 128 C254 136 279 126 295 105" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M55 137 L28 152 M154 28 L180 28 M295 75 L332 90 M295 105 L332 90" fill="none" stroke-width="7" stroke-linecap="square"/>
+  <path d="M55 137 L28 152 M154 28 L180 28" fill="none" stroke="#F05AA8" stroke-width="7" stroke-linecap="square"/>
+  <path d="M295 75 L332 90 M295 105 L332 90" fill="none" stroke="#45A8E8" stroke-width="7" stroke-linecap="square"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -656,18 +651,13 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma integrado SC: una estructura geométrica continua une el cuadrado y el triángulo; la S rosa enlaza con la C azul">
-  <defs>
-    <linearGradient id="sc-flow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F05AA8"/>
-      <stop offset="43%" stop-color="#F05AA8"/>
-      <stop offset="57%" stop-color="#45A8E8"/>
-      <stop offset="100%" stop-color="#45A8E8"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 24 H154 L336 156 H24 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M154 24 V156" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linecap="round"/>
-  <path d="M126 47 C108 34 77 34 59 47 C39 61 49 81 75 89 C104 98 124 109 116 128 C108 147 77 149 55 137 C49 134 45 130 41 125 C65 147 99 155 132 151 C168 147 187 130 218 128 C215 101 219 72 237 55 C250 43 270 43 286 52" fill="none" stroke="url(#sc-flow)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma único SC: una estructura cuadrada se prolonga en un triángulo; la S rosa y la C azul comparten el mismo trazo y perímetro">
+  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M154 28 C126 28 79 28 63 48 C43 72 69 86 105 96 C138 105 157 116 145 136 C134 155 87 157 55 137" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M295 75 C271 51 226 51 209 73 C193 93 207 119 232 128 C254 136 279 126 295 105" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M55 137 L28 152 M154 28 L180 28 M295 75 L332 90 M295 105 L332 90" fill="none" stroke-width="7" stroke-linecap="square"/>
+  <path d="M55 137 L28 152 M154 28 L180 28" fill="none" stroke="#F05AA8" stroke-width="7" stroke-linecap="square"/>
+  <path d="M295 75 L332 90 M295 105 L332 90" fill="none" stroke="#45A8E8" stroke-width="7" stroke-linecap="square"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
