@@ -564,20 +564,13 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 150" role="img" aria-label="Monograma SC tipográfico integrado en una estructura geométrica heptagonal">
-  <defs>
-    <clipPath id="sc-hepta-clip"><path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z"/></clipPath>
-  </defs>
-  <path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z" fill="#173B63"/>
-  <g clip-path="url(#sc-hepta-clip)">
-    <path d="M0 0 H110 V150 H0 Z" fill="#F05AA8"/>
-    <path d="M110 0 H220 V150 H110 Z" fill="#45A8E8"/>
-    <path d="M110 0 V150" stroke="#8CCBF0" stroke-width="4"/>
-  </g>
-  <path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="miter"/>
-  <text x="22" y="99" fill="#173B63" stroke="#FFFFFF" stroke-width="1.2" paint-order="stroke" font-family="Montserrat, Arial, sans-serif" font-size="91" font-weight="900" letter-spacing="-9">S</text>
-  <text x="103" y="99" fill="#173B63" stroke="#FFFFFF" stroke-width="1.2" paint-order="stroke" font-family="Montserrat, Arial, sans-serif" font-size="91" font-weight="900" letter-spacing="-8">C</text>
-  <path d="M73 8 L73 24 M147 8 L147 24 M35 88 L54 75 M185 88 L166 75" fill="none" stroke="#8CCBF0" stroke-width="5"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 150" role="img" aria-label="Monograma SC de trazos tipográficos integrados en un heptágono geométrico">
+  <path d="M25 27 L72 8 L148 8 L195 27 L181 87 L110 140 L39 87 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M72 8 L72 22 M148 8 L148 22" fill="none" stroke="#8CCBF0" stroke-width="6"/>
+  <text x="29" y="100" fill="#F05AA8" font-family="Montserrat, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="-9">S</text>
+  <text x="104" y="100" fill="#45A8E8" font-family="Montserrat, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="-8">C</text>
+  <path d="M39 87 L58 72 L73 72 M181 87 L162 72 L147 72" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M96 34 L110 24 L124 34" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -664,20 +657,13 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 220 150" role="img" aria-label="Monograma SC tipográfico integrado en una estructura geométrica heptagonal">
-  <defs>
-    <clipPath id="sc-hepta-clip"><path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z"/></clipPath>
-  </defs>
-  <path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z" fill="#173B63"/>
-  <g clip-path="url(#sc-hepta-clip)">
-    <path d="M0 0 H110 V150 H0 Z" fill="#F05AA8"/>
-    <path d="M110 0 H220 V150 H110 Z" fill="#45A8E8"/>
-    <path d="M110 0 V150" stroke="#8CCBF0" stroke-width="4"/>
-  </g>
-  <path d="M24 29 L73 8 L147 8 L196 29 L185 88 L110 140 L35 88 Z" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="miter"/>
-  <text x="22" y="99" fill="#173B63" stroke="#FFFFFF" stroke-width="1.2" paint-order="stroke" font-family="Montserrat, Arial, sans-serif" font-size="91" font-weight="900" letter-spacing="-9">S</text>
-  <text x="103" y="99" fill="#173B63" stroke="#FFFFFF" stroke-width="1.2" paint-order="stroke" font-family="Montserrat, Arial, sans-serif" font-size="91" font-weight="900" letter-spacing="-8">C</text>
-  <path d="M73 8 L73 24 M147 8 L147 24 M35 88 L54 75 M185 88 L166 75" fill="none" stroke="#8CCBF0" stroke-width="5"/>
+  <div class="hero-brand"><svg viewBox="0 0 220 150" role="img" aria-label="Monograma SC de trazos tipográficos integrados en un heptágono geométrico">
+  <path d="M25 27 L72 8 L148 8 L195 27 L181 87 L110 140 L39 87 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M72 8 L72 22 M148 8 L148 22" fill="none" stroke="#8CCBF0" stroke-width="6"/>
+  <text x="29" y="100" fill="#F05AA8" font-family="Montserrat, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="-9">S</text>
+  <text x="104" y="100" fill="#45A8E8" font-family="Montserrat, Arial, sans-serif" font-size="94" font-weight="900" letter-spacing="-8">C</text>
+  <path d="M39 87 L58 72 L73 72 M181 87 L162 72 L147 72" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M96 34 L110 24 L124 34" fill="none" stroke="#8CCBF0" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
