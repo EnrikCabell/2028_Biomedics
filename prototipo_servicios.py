@@ -474,55 +474,37 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Forzar iconos oscuros por filtro: evita que estilos internos de Streamlit los dejen gris claro. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
-.stApp [data-testid="stTextInput"] button svg,
-.stApp [data-testid="stTextInput"] button svg *,
-.stApp [data-testid="stPasswordInput"] button svg,
-.stApp [data-testid="stPasswordInput"] button svg * {{
-  filter:brightness(0) !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-}}
-.stApp [data-testid="stTextInput"] button,
-.stApp [data-testid="stPasswordInput"] button {{
-  background:#FFFFFF !important;
-  color:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-/* Customer: conservar y hacer visible el indicador nativo del selectbox. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
-  width:18px !important;
-  height:18px !important;
-  color:#092B50 !important;
-  fill:none !important;
-  stroke:#092B50 !important;
-  filter:none !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
-  fill:none !important;
-  stroke:#092B50 !important;
-  stroke-width:2.6px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-}}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [data-baseweb="select-arrow"],
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [aria-hidden="true"] {{
+/* Customer: indicador propio dentro del espacio reservado al icono del selectbox. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+  position:relative !important;
+  width:42px !important;
+  min-width:42px !important;
+  height:40px !important;
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
-  visibility:visible !important;
+  align-self:stretch !important;
+  background:#1769AA !important;
+  border-radius:0 5px 5px 0 !important;
   opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
+  display:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child::after {{
+  content:"" !important;
+  display:block !important;
+  width:18px !important;
+  height:18px !important;
+  flex:0 0 18px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:18px 18px !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
