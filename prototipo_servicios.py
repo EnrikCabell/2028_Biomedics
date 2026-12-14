@@ -474,33 +474,26 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: sustituir por completo el indicador de despliegue. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
-  position:relative !important;
-  width:42px !important;
-  min-width:42px !important;
-  height:100% !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  background:#FFFFFF !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child::after {{
-  content:"" !important;
+/* Customer: flecha nativa del selectbox, con contraste AA alto. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   display:block !important;
-  width:10px !important;
-  height:10px !important;
-  border-right:3px solid #092B50 !important;
-  border-bottom:3px solid #092B50 !important;
-  transform:translateY(-3px) rotate(45deg) !important;
+  width:20px !important;
+  height:20px !important;
   opacity:1 !important;
   visibility:visible !important;
-  pointer-events:none !important;
+  color:#092B50 !important;
+  filter:brightness(0) saturate(100%) !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:2.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  opacity:1 !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  background-color:#FFFFFF !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
