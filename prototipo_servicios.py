@@ -785,7 +785,7 @@ with st.sidebar:
                         st.rerun()
                 else:
                     st.error("Customer o Key incorrectos.")
-            st.info("Restricted Access by Customer & Key")
+            st.markdown("<p style=\"font-style:italic;\">Restricted Access by Customer &amp; Key</p>", unsafe_allow_html=True)
             st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
@@ -868,7 +868,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
                 st.rerun()
         else:
             st.error("Customer o Key incorrectos.")
-    st.info("Restricted Access by Customer & Key")
+    st.markdown("<p style=\"font-style:italic;\">Restricted Access by Customer &amp; Key</p>", unsafe_allow_html=True)
     st.stop()
 
 permiso_vista_activa = "ver_entrega" if perfil == "Entrega" else PERMISO_VISTA.get(perfil_cuenta, "")
