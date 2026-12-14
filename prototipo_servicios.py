@@ -654,36 +654,6 @@ button[aria-label*="password" i],
   color:#092B50 !important;
 }}
 
-/* CUSTOMER: estilos limitados exclusivamente al selector del acceso. */
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
-  background:#123B78 !important;
-  border:2px solid #8CCBFF !important;
-  border-radius:8px !important;
-  min-height:46px !important;
-  box-shadow:none !important;
-}}
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"],
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] * {{
-  color:#FFFFFF !important;
-  -webkit-text-fill-color:#FFFFFF !important;
-}}
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] input {{
-  background:#123B78 !important;
-}}
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  display:block !important;
-  width:22px !important;
-  height:22px !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
-  fill:none !important;
-  stroke:#FFFFFF !important;
-  stroke-width:3px !important;
-  stroke-linecap:round !important;
-  stroke-linejoin:round !important;
-}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -894,7 +864,7 @@ with st.sidebar:
             st.session_state.pop("silcab_usuario", None)
             with st.form("silcab_login"):
                 customers_disponibles = sorted(usuarios_configurados.keys())
-                usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer", key="login_customer")
+                usuario_login = st.text_input("Customer", placeholder="Customer", key="login_customer")
                 clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
@@ -977,7 +947,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer", key="login_customer")
+        usuario_login = st.text_input("Customer", placeholder="Customer", key="login_customer")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
