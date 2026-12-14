@@ -371,6 +371,16 @@ footer {{visibility:hidden;}}
   color:#092B50 !important;
 }
 
+
+/* El encabezado conserva texto blanco sobre su fondo azul rey. */
+.stApp .hero,
+.stApp .hero > div,
+.stApp .hero p,
+.stApp .hero .hero-title span {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
