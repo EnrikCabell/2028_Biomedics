@@ -42,8 +42,8 @@ st.markdown(f"""
 [data-testid="stSidebar"] p {{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }}
 
 .brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
-.brand-mark {{ width:68px;height:68px;min-width:68px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#061A38;border:1px solid #8CCBF0;box-shadow:0 5px 15px rgba(0,0,0,.24); }}
-.brand-mark svg {{ width:56px;height:60px;display:block; }}
+.brand-mark {{ width:68px;height:68px;min-width:68px;display:flex;align-items:center;justify-content:center;border-radius:0;background:transparent;border:0;box-shadow:none; }}
+.brand-mark svg {{ width:64px;height:64px;display:block;overflow:visible; }}
 .brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
 .brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16);display:flex;flex-direction:column;align-items:stretch; }}
@@ -387,7 +387,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB: heptágono geométrico sin punta inferior, con monograma SC"><path d="M18 7 H79 L97 36 L82 82 L48 94 L18 82 L3 36 Z" fill="#061A38" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><text x="39" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="900" fill="#FF8FC7">S</text><text x="67" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="900" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB: heptágono de siete lados delineado y monograma SC sin relleno"><path d="M17 9 H78 L95 34 L87 73 L60 91 H23 L5 48 Z" fill="none" stroke="#8CCBF0" stroke-width="3.5" stroke-linejoin="round"/><text x="39" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="none" stroke="#FF8FC7" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round">S</text><text x="67" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="700" fill="none" stroke="#75CCFF" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
