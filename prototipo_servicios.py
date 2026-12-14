@@ -474,19 +474,39 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: indicador de apertura visible sobre el fondo blanco. */
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  position:relative !important;
-  background:#FFFFFF !important;
-  padding-right:42px !important;
+/* Customer: conservar la flecha nativa y forzar contraste alto. */
+.stApp .st-key-login_customer [data-baseweb="select"] svg,
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg {{
+  display:block !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  filter:brightness(0) saturate(100%) !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+.stApp .st-key-login_customer [data-baseweb="select"] svg path,
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] svg path {{
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:2.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  opacity:1 !important;
+}}
+/* Refuerzo visible independiente del icono interno, sobre el control de Customer. */
+.stApp .st-key-login_customer [data-baseweb="select"],
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"] {{
+  position:relative !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"]::after,
+.stApp [data-testid="stSidebar"] .st-key-login_customer [data-baseweb="select"]::after {{
   content:"" !important;
   position:absolute !important;
-  right:16px !important;
+  right:15px !important;
   top:50% !important;
-  width:10px !important;
-  height:10px !important;
+  width:9px !important;
+  height:9px !important;
   border-right:3px solid #092B50 !important;
   border-bottom:3px solid #092B50 !important;
   transform:translateY(-70%) rotate(45deg) !important;
@@ -494,10 +514,7 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
   pointer-events:none !important;
-  z-index:20 !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  opacity:0 !important;
+  z-index:50 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
