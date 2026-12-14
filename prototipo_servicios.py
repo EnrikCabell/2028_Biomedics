@@ -564,10 +564,23 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 190 130" role="img" aria-label="Monograma SC">
-  <text x="7" y="108" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-12">
-    <tspan fill="#E84F9D">S</tspan><tspan fill="#3698D4" dx="-8">C</tspan>
-  </text>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC dentro de un heptágono tecnológico">
+  <path d="M110 9 L190 54 L210 178 L169 344 L110 391 L51 344 L10 178 L30 54 Z"
+        fill="none" stroke="#102A45" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M110 22 L179 61 L196 177 L160 335 L110 374 L60 335 L24 177 L41 61 Z"
+        fill="none" stroke="#39A8E8" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30 54 L55 68 L55 92 M190 54 L165 68 L165 92
+           M210 178 L184 178 L176 202 M10 178 L36 178 L44 202
+           M169 344 L148 330 L148 309 M51 344 L72 330 L72 309
+           M110 391 L110 365"
+        fill="none" stroke="#70D5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 22 V43 M179 61 L161 72 M196 177 H178 M160 335 L145 322
+           M110 374 V353 M60 335 L75 322 M24 177 H42 M41 61 L59 72"
+        fill="none" stroke="#9ACBE6" stroke-width="1.5" opacity=".85"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
+    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
+    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
+  </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -648,10 +661,23 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 190 130" role="img" aria-label="Monograma SC">
-  <text x="7" y="108" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-12">
-    <tspan fill="#E84F9D">S</tspan><tspan fill="#3698D4" dx="-8">C</tspan>
-  </text>
+  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC dentro de un heptágono tecnológico">
+  <path d="M110 9 L190 54 L210 178 L169 344 L110 391 L51 344 L10 178 L30 54 Z"
+        fill="none" stroke="#102A45" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M110 22 L179 61 L196 177 L160 335 L110 374 L60 335 L24 177 L41 61 Z"
+        fill="none" stroke="#39A8E8" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M30 54 L55 68 L55 92 M190 54 L165 68 L165 92
+           M210 178 L184 178 L176 202 M10 178 L36 178 L44 202
+           M169 344 L148 330 L148 309 M51 344 L72 330 L72 309
+           M110 391 L110 365"
+        fill="none" stroke="#70D5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 22 V43 M179 61 L161 72 M196 177 H178 M160 335 L145 322
+           M110 374 V353 M60 335 L75 322 M24 177 H42 M41 61 L59 72"
+        fill="none" stroke="#9ACBE6" stroke-width="1.5" opacity=".85"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
+    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
+    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
+  </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
