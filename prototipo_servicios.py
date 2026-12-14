@@ -564,15 +564,37 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC integrado en un heptágono de siete lados">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC legible dentro de un heptágono de siete lados">
   <path d="M160 12 L267 62 L286 174 L214 260 L106 260 L34 174 L53 62 Z"
-        fill="none" stroke="#243F59" stroke-width="9" stroke-linejoin="round"/>
-  <path d="M139 76 H205 L222 94 L205 112 H133 L116 130 L133 148 H205 L222 166 L205 184 H139"
-        fill="none" stroke="#E94D9B" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M239 96 H190 L173 113 V147 L190 164 H239"
-        fill="none" stroke="#3698D4" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M205 148 L222 166"
-        fill="none" stroke="#243F59" stroke-width="9" stroke-linecap="square"/>
+        fill="none" stroke="#243F59" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M145 77
+    C132 67 113 63 95 67
+    C76 71 66 82 66 97
+    C66 113 79 121 103 128
+    L126 135
+    C143 140 151 149 151 162
+    C151 180 136 192 113 194
+    C94 196 76 190 62 178
+    L75 160
+    C87 169 100 174 113 173
+    C126 172 133 167 133 160
+    C133 153 128 149 116 145
+    L94 138
+    C64 129 48 115 48 96
+    C48 72 67 54 95 49
+    C118 45 141 51 158 65 Z"
+    fill="#E94D9B"/>
+  <path d="M256 82
+    C241 69 224 63 205 63
+    C165 63 143 91 143 136
+    C143 181 165 209 205 209
+    C224 209 241 203 256 190
+    L241 171
+    C231 180 219 185 206 185
+    C181 185 167 167 167 136
+    C167 105 181 87 206 87
+    C219 87 231 92 241 101 Z"
+    fill="#3698D4"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -653,15 +675,37 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC integrado en un heptágono de siete lados">
+  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC legible dentro de un heptágono de siete lados">
   <path d="M160 12 L267 62 L286 174 L214 260 L106 260 L34 174 L53 62 Z"
-        fill="none" stroke="#243F59" stroke-width="9" stroke-linejoin="round"/>
-  <path d="M139 76 H205 L222 94 L205 112 H133 L116 130 L133 148 H205 L222 166 L205 184 H139"
-        fill="none" stroke="#E94D9B" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M239 96 H190 L173 113 V147 L190 164 H239"
-        fill="none" stroke="#3698D4" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M205 148 L222 166"
-        fill="none" stroke="#243F59" stroke-width="9" stroke-linecap="square"/>
+        fill="none" stroke="#243F59" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M145 77
+    C132 67 113 63 95 67
+    C76 71 66 82 66 97
+    C66 113 79 121 103 128
+    L126 135
+    C143 140 151 149 151 162
+    C151 180 136 192 113 194
+    C94 196 76 190 62 178
+    L75 160
+    C87 169 100 174 113 173
+    C126 172 133 167 133 160
+    C133 153 128 149 116 145
+    L94 138
+    C64 129 48 115 48 96
+    C48 72 67 54 95 49
+    C118 45 141 51 158 65 Z"
+    fill="#E94D9B"/>
+  <path d="M256 82
+    C241 69 224 63 205 63
+    C165 63 143 91 143 136
+    C143 181 165 209 205 209
+    C224 209 241 203 256 190
+    L241 171
+    C231 180 219 185 206 185
+    C181 185 167 167 167 136
+    C167 105 181 87 206 87
+    C219 87 231 92 241 101 Z"
+    fill="#3698D4"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
