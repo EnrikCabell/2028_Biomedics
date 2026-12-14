@@ -572,8 +572,6 @@ with st.sidebar:
     </linearGradient>
   </defs>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
-        fill="#B7DDF2" stroke="none"/>
-  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         transform="translate(-19.8 -23.4) scale(1.12)"
         fill="none" stroke="#E84F9D" stroke-width="3.5" stroke-linejoin="miter"/>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
@@ -671,8 +669,6 @@ st.markdown(f"""
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
-  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
-        fill="#B7DDF2" stroke="none"/>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         transform="translate(-19.8 -23.4) scale(1.12)"
         fill="none" stroke="#E84F9D" stroke-width="3.5" stroke-linejoin="miter"/>
