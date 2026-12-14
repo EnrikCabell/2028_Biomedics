@@ -240,6 +240,13 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #FFFFFF !important;
 }}
+.stApp [data-testid="stSidebar"] .stButton button[key="silcab_exit"],
+.stApp [data-testid="stSidebar"] .stButton button[key="silcab_exit"] * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  font-weight:800 !important;
+  opacity:1 !important;
+}}
 
 /* Botón de acceso: letras azul rey, forzadas también en el formulario. */
 .stApp [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button,
@@ -642,7 +649,7 @@ with st.sidebar:
         perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa")
         if perfil_cuenta == "Laboratorio":
             st.caption("Personal asociado: " + ", ".join(tecnicos_usuario))
-        if st.button("Cerrar sesión", use_container_width=True):
+        if st.button("Exit", use_container_width=True, key="silcab_exit", type="secondary"):
             st.session_state.pop("silcab_usuario", None)
             st.rerun()
     else:
