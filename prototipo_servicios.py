@@ -589,18 +589,25 @@ button[aria-label*="password" i],
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   display:none !important;
 }}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
+/* El chevrón se dibuja sobre la superficie blanca real del control BaseWeb. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  position:relative !important;
+  padding-right:34px !important;
+  overflow:visible !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div::after {{
   content:"" !important;
+  display:block !important;
   position:absolute !important;
   right:15px !important;
   top:50% !important;
   width:9px !important;
   height:9px !important;
-  border-right:2.5px solid #092B50 !important;
-  border-bottom:2.5px solid #092B50 !important;
+  border-right:3px solid #092B50 !important;
+  border-bottom:3px solid #092B50 !important;
   transform:translateY(-70%) rotate(45deg) !important;
   pointer-events:none !important;
-  z-index:20 !important;
+  z-index:999 !important;
 }}
 /* Key Access: el botón nativo sigue funcionando; solo se sustituye el dibujo del ojo. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
