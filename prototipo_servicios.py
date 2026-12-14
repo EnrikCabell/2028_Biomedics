@@ -306,12 +306,38 @@ footer {{
   visibility:hidden !important;
 }}
 @media (max-width: 768px) {{
+  /* En móvil el acceso de SILCAB vive en la barra lateral.
+     Se oculta el menú de Streamlit, pero se conserva el control
+     para desplegar la barra lateral e iniciar sesión. */
   header [data-testid="stToolbar"],
   #MainMenu,
   [data-testid="stDeployButton"],
   [data-testid="stStatusWidget"] {{
     display:none !important;
     visibility:hidden !important;
+  }}
+  [data-testid="stSidebarCollapsedControl"] {{
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+    position:fixed !important;
+    top:0.5rem !important;
+    left:0.5rem !important;
+    z-index:999999 !important;
+  }}
+  [data-testid="stSidebarCollapsedControl"] button {{
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+    background:#FFFFFF !important;
+    color:#092B50 !important;
+    border:1px solid #8AA6BF !important;
+  }}
+  [data-testid="stSidebar"] {{
+    width: min(88vw, 360px) !important;
+    min-width: min(88vw, 360px) !important;
   }}
 }}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
