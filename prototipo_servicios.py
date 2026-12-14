@@ -449,25 +449,40 @@ footer {{
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 
-/* Indicadores visibles en el acceso: desplegar Customer y mostrar/ocultar contraseña. */
-.stApp [data-baseweb="select"] [aria-hidden="true"] svg,
-.stApp [data-baseweb="select"] svg {{
-  fill:#123B78 !important;
-  color:#123B78 !important;
-  opacity:1 !important;
+/* Acceso: iconos, flechas y textos oscuros sobre controles blancos. */
+.stApp [data-testid="stTextInput"] label,
+.stApp [data-testid="stSelectbox"] label,
+.stApp [data-testid="stTextInput"] [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
 }}
+.stApp [data-testid="stTextInput"] input,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] input {{
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
+.stApp [data-testid="stTextInput"] button,
+.stApp [data-testid="stTextInput"] button svg,
+.stApp [data-testid="stTextInput"] button svg * ,
 .stApp [data-baseweb="input"] button,
 .stApp [data-baseweb="input"] button svg,
-.stApp [data-baseweb="input"] button path {{
-  color:#123B78 !important;
-  fill:#123B78 !important;
-  stroke:#123B78 !important;
+.stApp [data-baseweb="input"] button svg * {{
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
   opacity:1 !important;
   visibility:visible !important;
 }}
+.stApp [data-testid="stTextInput"] button,
 .stApp [data-baseweb="input"] button {{
   background:#FFFFFF !important;
-  border:0 !important;
+  border:1px solid #D5E0EA !important;
 }}
 </style>
 """, unsafe_allow_html=True)
