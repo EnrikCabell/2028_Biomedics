@@ -497,53 +497,32 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: flecha y todos sus trazos en azul marino, sin depender de la estructura interna de BaseWeb. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="button"] svg,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="button"] svg * {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  opacity:1 !important;
-  visibility:visible !important;
-}}
-/* Customer: flecha dibujada sobre el control visible, no sobre el contenedor externo. */
-.stApp .st-key-login_customer [data-baseweb="select"] {{
-  min-height:42px !important;
-  height:42px !important;
-  background:#FFFFFF !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  position:relative !important;
-  min-height:42px !important;
-  height:42px !important;
-  padding-right:46px !important;
-  overflow:visible !important;
-  background:#FFFFFF !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
-  content:"" !important;
-  position:absolute !important;
-  top:3px !important;
-  right:3px !important;
-  width:36px !important;
-  height:36px !important;
+/* Customer: conservar y hacer visible el indicador nativo del selectbox. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   display:block !important;
-  border-radius:5px !important;
-  background-color:#1769AA !important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-  background-repeat:no-repeat !important;
-  background-position:center !important;
-  background-size:18px 18px !important;
-  opacity:1 !important;
   visibility:visible !important;
-  z-index:20 !important;
-  pointer-events:none !important;
-  box-sizing:border-box !important;
+  opacity:1 !important;
+  width:18px !important;
+  height:18px !important;
+  color:#092B50 !important;
+  fill:none !important;
+  stroke:#092B50 !important;
+  filter:none !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:2.6px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [data-baseweb="select-arrow"],
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [aria-hidden="true"] {{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  visibility:visible !important;
+  opacity:1 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
