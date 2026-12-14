@@ -564,7 +564,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC dentro de un heptágono ligeramente más abierto">
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC con mayor separación del lado derecho de la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
@@ -659,7 +659,7 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC dentro de un heptágono ligeramente más abierto">
+  <div class="hero-brand"><svg viewBox="0 0 300 390" role="img" aria-label="Monograma SC con mayor separación del lado derecho de la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102A45"/>
