@@ -654,9 +654,8 @@ with st.sidebar:
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
-    if autenticacion_activa:
-        if st.session_state.get("silcab_usuario") in usuarios_configurados:
-            usuario_actual = st.session_state["silcab_usuario"]
+    if autenticacion_activa and st.session_state.get("silcab_usuario") in usuarios_configurados:
+        usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
         perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
         tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
@@ -680,7 +679,7 @@ with st.sidebar:
         if st.button("Exit", use_container_width=True, key="silcab_exit", type="secondary"):
             st.session_state.pop("silcab_usuario", None)
             st.rerun()
-    else:
+    elif not autenticacion_activa:
         perfil = st.selectbox("Vista de demostración", PERFILES)
         perfil_cuenta = perfil
         tecnicos_usuario = []
