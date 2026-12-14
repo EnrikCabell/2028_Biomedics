@@ -508,19 +508,33 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: flecha vectorial azul marino, centrada dentro del campo blanco. */
+/* Customer: chevron SVG superpuesto al control, centrado verticalmente. */
+.stApp .st-key-login_customer [data-baseweb="select"] {{
+  position:relative !important;
+}}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
   min-height:42px !important;
   height:42px !important;
   padding-right:42px !important;
   background-color:#FFFFFF !important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
-  background-repeat:no-repeat !important;
-  background-position:right 13px center !important;
-  background-size:18px 18px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"]::after {{
+  content:"" !important;
+  position:absolute !important;
+  top:0 !important;
+  bottom:0 !important;
+  right:13px !important;
+  width:18px !important;
+  height:18px !important;
+  margin:auto 0 !important;
+  display:block !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+  opacity:1 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
