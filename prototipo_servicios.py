@@ -564,13 +564,10 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma único SC: una estructura cuadrada se prolonga en un triángulo; la S rosa y la C azul comparten el mismo trazo y perímetro">
-  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M154 28 C126 28 79 28 63 48 C43 72 69 86 105 96 C138 105 157 116 145 136 C134 155 87 157 55 137" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M295 75 C271 51 226 51 209 73 C193 93 207 119 232 128 C254 136 279 126 295 105" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M55 137 L28 152 M154 28 L180 28 M295 75 L332 90 M295 105 L332 90" fill="none" stroke-width="7" stroke-linecap="square"/>
-  <path d="M55 137 L28 152 M154 28 L180 28" fill="none" stroke="#F05AA8" stroke-width="7" stroke-linecap="square"/>
-  <path d="M295 75 L332 90 M295 105 L332 90" fill="none" stroke="#45A8E8" stroke-width="7" stroke-linecap="square"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado: letras de trazo tipográfico enlazadas a una única estructura geométrica">
+  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="miter"/>
+  <path d="M154 28 V48 C133 34 102 31 78 39 C55 47 45 63 52 79 C59 95 81 100 108 108 C134 116 148 126 140 142 C131 160 99 164 72 154 C53 147 40 137 28 125" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M332 90 L300 51 C285 38 265 31 245 31 C208 31 184 56 184 90 C184 124 208 149 245 149 C265 149 285 142 300 129 L332 90" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -651,13 +648,10 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma único SC: una estructura cuadrada se prolonga en un triángulo; la S rosa y la C azul comparten el mismo trazo y perímetro">
-  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M154 28 C126 28 79 28 63 48 C43 72 69 86 105 96 C138 105 157 116 145 136 C134 155 87 157 55 137" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M295 75 C271 51 226 51 209 73 C193 93 207 119 232 128 C254 136 279 126 295 105" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M55 137 L28 152 M154 28 L180 28 M295 75 L332 90 M295 105 L332 90" fill="none" stroke-width="7" stroke-linecap="square"/>
-  <path d="M55 137 L28 152 M154 28 L180 28" fill="none" stroke="#F05AA8" stroke-width="7" stroke-linecap="square"/>
-  <path d="M295 75 L332 90 M295 105 L332 90" fill="none" stroke="#45A8E8" stroke-width="7" stroke-linecap="square"/>
+  <div class="hero-brand"><svg viewBox="0 0 360 180" role="img" aria-label="Monograma SC integrado: letras de trazo tipográfico enlazadas a una única estructura geométrica">
+  <path d="M28 28 H180 L332 90 L180 152 H28 Z" fill="none" stroke="#8CCBF0" stroke-width="6" stroke-linejoin="miter"/>
+  <path d="M154 28 V48 C133 34 102 31 78 39 C55 47 45 63 52 79 C59 95 81 100 108 108 C134 116 148 126 140 142 C131 160 99 164 72 154 C53 147 40 137 28 125" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M332 90 L300 51 C285 38 265 31 245 31 C208 31 184 56 184 90 C184 124 208 149 245 149 C265 149 285 142 300 129 L332 90" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
