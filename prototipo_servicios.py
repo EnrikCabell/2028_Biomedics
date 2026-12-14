@@ -564,14 +564,15 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 240 220" role="img" aria-label="Monograma SC integrado en una estructura geométrica de siete lados">
-  <path d="M48 18 H174 L220 68 L199 158 L120 202 L31 158 L10 68 Z" fill="#173B63" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M48 18 L77 49 M174 18 L148 49 M10 68 L49 82 M220 68 L190 82 M31 158 L68 145 M199 158 L169 145" fill="none" stroke="#8CCBF0" stroke-width="4" stroke-linecap="round"/>
-  <path d="M111 63 C94 48 67 54 65 76 C63 94 86 99 108 109 C132 120 128 149 105 157 C88 163 69 155 58 142" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M177 75 C164 59 142 56 127 70 C107 89 109 128 128 146 C143 160 166 155 179 139" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M111 63 L126 70 M58 142 L31 158 M177 75 L190 82 M179 139 L169 145" fill="none" stroke-width="5" stroke-linecap="round"/>
-  <path d="M111 63 L126 70 M58 142 L31 158" fill="none" stroke="#F05AA8" stroke-width="5" stroke-linecap="round"/>
-  <path d="M177 75 L190 82 M179 139 L169 145" fill="none" stroke="#45A8E8" stroke-width="5" stroke-linecap="round"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 240 220" role="img" aria-label="Identidad SILCAB: monograma SC integrado en una arquitectura heptagonal">
+  <path d="M120 12 L190 43 L216 112 L176 181 L101 207 L27 160 L22 77 Z" fill="none" stroke="#8CCBF0" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M22 77 L27 160 L101 207" fill="none" stroke="#F05AA8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M120 12 L190 43 L216 112" fill="none" stroke="#45A8E8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 54 C91 40 63 48 58 70 C53 92 76 101 103 112 C129 123 126 151 105 164 C87 176 62 167 49 151" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 72 C174 53 145 50 127 67 C105 88 105 128 126 150 C145 169 174 164 190 144" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 54 L120 12 M49 151 L27 160 M190 72 L190 43 M190 144 L176 181" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 54 L120 12 M49 151 L27 160" fill="none" stroke="#F05AA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 72 L190 43 M190 144 L176 181" fill="none" stroke="#45A8E8" stroke-width="5" stroke-linecap="round"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -652,14 +653,15 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 240 220" role="img" aria-label="Monograma SC integrado en una estructura geométrica de siete lados">
-  <path d="M48 18 H174 L220 68 L199 158 L120 202 L31 158 L10 68 Z" fill="#173B63" stroke="#8CCBF0" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M48 18 L77 49 M174 18 L148 49 M10 68 L49 82 M220 68 L190 82 M31 158 L68 145 M199 158 L169 145" fill="none" stroke="#8CCBF0" stroke-width="4" stroke-linecap="round"/>
-  <path d="M111 63 C94 48 67 54 65 76 C63 94 86 99 108 109 C132 120 128 149 105 157 C88 163 69 155 58 142" fill="none" stroke="#F05AA8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M177 75 C164 59 142 56 127 70 C107 89 109 128 128 146 C143 160 166 155 179 139" fill="none" stroke="#45A8E8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M111 63 L126 70 M58 142 L31 158 M177 75 L190 82 M179 139 L169 145" fill="none" stroke-width="5" stroke-linecap="round"/>
-  <path d="M111 63 L126 70 M58 142 L31 158" fill="none" stroke="#F05AA8" stroke-width="5" stroke-linecap="round"/>
-  <path d="M177 75 L190 82 M179 139 L169 145" fill="none" stroke="#45A8E8" stroke-width="5" stroke-linecap="round"/>
+  <div class="hero-brand"><svg viewBox="0 0 240 220" role="img" aria-label="Identidad SILCAB: monograma SC integrado en una arquitectura heptagonal">
+  <path d="M120 12 L190 43 L216 112 L176 181 L101 207 L27 160 L22 77 Z" fill="none" stroke="#8CCBF0" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M22 77 L27 160 L101 207" fill="none" stroke="#F05AA8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M120 12 L190 43 L216 112" fill="none" stroke="#45A8E8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 54 C91 40 63 48 58 70 C53 92 76 101 103 112 C129 123 126 151 105 164 C87 176 62 167 49 151" fill="none" stroke="#F05AA8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 72 C174 53 145 50 127 67 C105 88 105 128 126 150 C145 169 174 164 190 144" fill="none" stroke="#45A8E8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 54 L120 12 M49 151 L27 160 M190 72 L190 43 M190 144 L176 181" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 54 L120 12 M49 151 L27 160" fill="none" stroke="#F05AA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 72 L190 43 M190 144 L176 181" fill="none" stroke="#45A8E8" stroke-width="5" stroke-linecap="round"/>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
