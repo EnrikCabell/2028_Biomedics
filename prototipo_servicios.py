@@ -474,6 +474,29 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
+/* Forzar iconos oscuros por filtro: evita que estilos internos de Streamlit los dejen gris claro. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
+.stApp [data-testid="stTextInput"] button svg,
+.stApp [data-testid="stTextInput"] button svg *,
+.stApp [data-testid="stPasswordInput"] button svg,
+.stApp [data-testid="stPasswordInput"] button svg * {{
+  filter:brightness(0) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+}}
+.stApp [data-testid="stTextInput"] button,
+.stApp [data-testid="stPasswordInput"] button {{
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
 /* Customer: flecha y todos sus trazos en azul marino, sin depender de la estructura interna de BaseWeb. */
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
