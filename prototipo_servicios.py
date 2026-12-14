@@ -580,6 +580,67 @@ button[aria-label*="password" i],
   opacity:1 !important;
   visibility:visible !important;
 }}
+
+/* Reemplazo visual explícito de los iconos nativos: la interacción original se conserva. */
+/* Customer: se oculta la flecha interna de BaseWeb y se dibuja un chevrón propio oscuro. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] {{
+  position:relative !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+  display:none !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
+  content:"" !important;
+  position:absolute !important;
+  right:15px !important;
+  top:50% !important;
+  width:9px !important;
+  height:9px !important;
+  border-right:2.5px solid #092B50 !important;
+  border-bottom:2.5px solid #092B50 !important;
+  transform:translateY(-70%) rotate(45deg) !important;
+  pointer-events:none !important;
+  z-index:20 !important;
+}}
+/* Key Access: el botón nativo sigue funcionando; solo se sustituye el dibujo del ojo. */
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button {{
+  position:relative !important;
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  margin:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#FFFFFF !important;
+  border:0 !important;
+  border-radius:0 6px 6px 0 !important;
+  box-shadow:none !important;
+  color:#092B50 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}}
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button svg,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button svg {{
+  display:none !important;
+}}
+.stApp [data-testid="stTextInput"]:has(input[type="password"]) button::after,
+.stApp [data-testid="stTextInput"]:has(input[type="text"]) button::after {{
+  content:"" !important;
+  display:block !important;
+  width:21px !important;
+  height:21px !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  background-size:21px 21px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
