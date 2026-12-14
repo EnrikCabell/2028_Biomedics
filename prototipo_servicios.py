@@ -567,8 +567,8 @@ with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="-25 -22 380 435" role="img" aria-label="Monograma SC con contorno rosa exterior claramente separado del heptágono azul">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B7E6FA"/>
-      <stop offset="1" stop-color="#76C8EE"/>
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
@@ -665,8 +665,8 @@ st.markdown(f"""
   <div class="hero-brand"><svg viewBox="-25 -22 380 435" role="img" aria-label="Monograma SC con contorno rosa exterior claramente separado del heptágono azul">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B7E6FA"/>
-      <stop offset="1" stop-color="#76C8EE"/>
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
