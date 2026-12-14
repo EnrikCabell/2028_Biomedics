@@ -677,6 +677,43 @@ button[aria-label*="password" i],
   pointer-events:none !important;
 }}
 
+
+/* CUSTOMER: indicador dibujado sobre el contenedor completo, no sobre el SVG de Streamlit. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  position:relative !important;
+  padding-right:48px !important;
+  background:#FFFFFF !important;
+  border:1.5px solid #456783 !important;
+  box-sizing:border-box !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="presentation"] {{
+  display:none !important;
+  visibility:hidden !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div::after {{
+  content:"" !important;
+  position:absolute !important;
+  top:50% !important;
+  right:17px !important;
+  width:11px !important;
+  height:11px !important;
+  display:block !important;
+  border-right:3px solid #092B50 !important;
+  border-bottom:3px solid #092B50 !important;
+  transform:translateY(-70%) rotate(45deg) !important;
+  box-sizing:border-box !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+  z-index:999 !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
