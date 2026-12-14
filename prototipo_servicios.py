@@ -796,6 +796,7 @@ with st.sidebar:
                 else:
                     st.error("Customer o Key incorrectos.")
             st.info("*Restricted Access by Customer & Key*")
+            st.markdown('<div style="text-align:center;font-size:10px;line-height:1.5;color:#FFFFFF;padding:8px 2px 2px;"><i style="font-weight:600;">Created and managed by</i><br><i>Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
             st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
