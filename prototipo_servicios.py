@@ -196,6 +196,47 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
 }}
 
+/* Corrección de contraste del texto de toda la barra lateral: texto claro sobre azul oscuro. */
+.stApp [data-testid="stSidebar"] .brand-name,
+.stApp [data-testid="stSidebar"] .brand-sub,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
+.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+.stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stSidebar"] label,
+.stApp [data-testid="stSidebar"] .stCaption,
+.stApp [data-testid="stSidebar"] [data-testid="stRadio"] *,
+.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] * {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+/* Los controles conservan superficie blanca y texto azul oscuro. */
+.stApp [data-testid="stSidebar"] input,
+.stApp [data-testid="stSidebar"] textarea,
+.stApp [data-testid="stSidebar"] [data-baseweb="select"] input,
+.stApp [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSidebar"] [data-baseweb="select"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stSidebar"] [role="listbox"] *,
+.stApp [data-testid="stSidebar"] [role="option"] * {
+  background-color:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp [data-testid="stSidebar"] .stButton button:not([kind="primary"]) {
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp [data-testid="stSidebar"] .stButton button[kind="primary"] {
+  background:#64B5E8 !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  border:1px solid #64B5E8 !important;
+}
+
 footer {{visibility:hidden;}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
 .hero-ornament span {{ display:block;width:48px;height:1.5px;background:linear-gradient(90deg,transparent,{SKY}); }}
