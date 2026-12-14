@@ -69,6 +69,8 @@ h1,h2,h3 {{ color:{NAVY}; }}
 .stButton button[kind="primary"] {{ color:#FFFFFF !important; background:{ROYAL} !important; border-color:{ROYAL} !important; }}
 [data-testid="stAlert"] {{ background:#EAF4FC !important; color:{NAVY} !important; border:1px solid #B9D9EF !important; }}
 [data-testid="stAlert"] p, [data-testid="stAlert"] div {{ color:{NAVY} !important; }}
+.st-key-access_notice [data-testid="stAlert"] p,
+.st-key-access_notice_main [data-testid="stAlert"] p {{ text-align:center !important; }}
 [data-testid="stDataFrame"], [data-testid="stDataEditor"] {{ color:{NAVY} !important; }}
 [data-testid="stWidgetLabel"] p, label, .stMarkdown p {{ color:#243B53 !important; }}
 /* Campos claros: fondo blanco y texto azul oscuro, también en la barra lateral */
@@ -795,7 +797,8 @@ with st.sidebar:
                         st.rerun()
                 else:
                     st.error("Customer o Key incorrectos.")
-            st.info("<div style=\"text-align:center;\"><i>Restricted Access by</i><br><i>Customer &amp; Key</i></div>")
+            with st.container(key="access_notice"):
+                st.info("*Restricted Access by*  \n*Customer & Key*")
             st.markdown('<div style="text-align:center;font-size:10px;line-height:1.5;color:#FFFFFF;padding:8px 2px 2px;"><i style="font-weight:400;">Created and managed by</i><br><i style="font-weight:700;">Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
             st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
@@ -879,7 +882,8 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
                 st.rerun()
         else:
             st.error("Customer o Key incorrectos.")
-    st.info("<div style=\"text-align:center;\"><i>Restricted Access by</i><br><i>Customer &amp; Key</i></div>")
+    with st.container(key="access_notice_main"):
+        st.info("*Restricted Access by*  \n*Customer & Key*")
     st.stop()
 
 permiso_vista_activa = "ver_entrega" if perfil == "Entrega" else PERMISO_VISTA.get(perfil_cuenta, "")
