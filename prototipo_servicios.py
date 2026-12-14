@@ -508,11 +508,9 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: flecha dibujada en el contenedor del widget para que siempre quede visible. */
-.stApp .st-key-login_customer {{
-  position:relative !important;
-}}
+/* Customer: flecha dentro del control, centrada respecto al campo de 42 px. */
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  position:relative !important;
   min-height:42px !important;
   height:42px !important;
   padding-right:42px !important;
@@ -521,14 +519,15 @@ footer {{
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
   display:none !important;
 }}
-.stApp .st-key-login_customer::after {{
+.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
   content:"" !important;
   position:absolute !important;
+  top:50% !important;
   right:13px !important;
-  bottom:12px !important;
   width:18px !important;
   height:18px !important;
   display:block !important;
+  transform:translateY(-50%) !important;
   z-index:999 !important;
   pointer-events:none !important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092B50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
