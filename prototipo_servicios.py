@@ -239,6 +239,19 @@ h1,h2,h3 {{ color:{NAVY}; }}
   border:1px solid #FFFFFF !important;
 }}
 
+/* Botón de acceso: letras azul rey, forzadas también en el formulario. */
+.stApp [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button,
+.stApp [data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button *,
+.stApp [data-testid="stSidebar"] button[kind="primaryFormSubmit"],
+.stApp [data-testid="stSidebar"] button[kind="primaryFormSubmit"] * {{
+  background-color:#64B5E8 !important;
+  color:#123B78 !important;
+  -webkit-text-fill-color:#123B78 !important;
+  border-color:#64B5E8 !important;
+  opacity:1 !important;
+}}
+
+
 /* Aviso de acceso: caja blanca con texto azul marino legible. */
 .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
 .stApp [data-testid="stSidebar"] [data-testid="stAlert"] > div {{
@@ -447,7 +460,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 100" role="img" aria-label="Logotipo SILCAB: monograma SC delineado dentro de heptágono geométrico"><path d="M22 8 H82 L105 31 L98 68 L70 91 H30 L7 51 Z" fill="none" stroke="#8CCBF0" stroke-width="3.4" stroke-linejoin="miter"/><text x="43" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="none" stroke="#FF8FC7" stroke-width="1.8" stroke-linejoin="round">S</text><text x="77" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="700" fill="none" stroke="#75CCFF" stroke-width="1.8" stroke-linejoin="round">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 100" role="img" aria-label="Logotipo SILCAB: símbolo geométrico de siete lados con monograma SC"><path d="M18 12 L78 5 L108 34 L101 70 L67 94 L27 86 L5 48 Z" fill="none" stroke="#8CCBF0" stroke-width="3.1" stroke-linejoin="round"/><path d="M52 28 C44 23 31 27 30 38 C29 47 43 49 51 53 C61 58 56 71 45 74 C37 76 29 72 25 67" fill="none" stroke="#FF8FC7" stroke-width="4" stroke-linecap="round"/><path d="M91 34 C85 27 72 27 66 36 C58 48 62 66 74 71 C81 74 88 71 93 65" fill="none" stroke="#75CCFF" stroke-width="4" stroke-linecap="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
@@ -459,7 +472,7 @@ with st.sidebar:
                     options=customers_disponibles,
                     index=0,
                 )
-                clave_login = st.text_input("Key", type="default", placeholder="Escribe tu Key")
+                clave_login = st.text_input("Key", type="default")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
