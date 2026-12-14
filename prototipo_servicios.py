@@ -131,6 +131,71 @@ h1,h2,h3 {{ color:{NAVY}; }}
   border:1px solid #A9C5D9 !important;
   border-radius:8px !important;
 }}
+
+/* Contraste reforzado: no usar texto claro sobre superficies claras. */
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] *,
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] li,
+.stApp [data-testid="stMarkdownContainer"] span,
+.stApp [data-testid="stCaptionContainer"] *,
+.stApp [data-testid="stMetricLabel"],
+.stApp [data-testid="stMetricValue"],
+.stApp [data-testid="stMetricDelta"] {
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp [data-testid="stAlert"] *,
+.stApp [data-testid="stNotification"] * {
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp [data-baseweb="select"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-baseweb="popover"] *,
+.stApp [role="listbox"] *,
+.stApp [role="option"] * {
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp input, .stApp textarea,
+.stApp [data-baseweb="select"] input {
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+.stApp input::placeholder, .stApp textarea::placeholder {
+  color:#52677D !important;
+  -webkit-text-fill-color:#52677D !important;
+  opacity:1 !important;
+}
+.stApp .stButton button:not([kind="primary"]),
+.stApp [data-testid="stDownloadButton"] button {
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  border:1px solid #8AA6BF !important;
+}
+.stApp .stButton button[kind="primary"] {
+  background:#123B78 !important;
+  color:#FFFFFF !important;
+  border:1px solid #123B78 !important;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] .stCaption {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea,
+[data-testid="stSidebar"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [role="option"] * {
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+}
+
 footer {{visibility:hidden;}}
 .hero-ornament {{ display:flex;align-items:center;justify-content:center;gap:9px;margin:1px auto 0; }}
 .hero-ornament span {{ display:block;width:48px;height:1.5px;background:linear-gradient(90deg,transparent,{SKY}); }}
@@ -322,7 +387,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 110" role="img" aria-label="Logotipo SILCAB: heptágono ancho arriba y terminado en punta abajo, con monograma SC"><path d="M8 7 H92 L99 35 L82 71 L50 106 L18 71 L1 35 Z" fill="#092B50" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><text x="38" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#FF8FC7">S</text><text x="67" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="900" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100" role="img" aria-label="Logotipo SILCAB: heptágono geométrico sin punta inferior, con monograma SC"><path d="M18 7 H79 L97 36 L82 82 L59 94 H25 L3 55 L3 31 Z" fill="#061A38" stroke="#8CCBF0" stroke-width="4" stroke-linejoin="round"/><text x="39" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="900" fill="#FF8FC7">S</text><text x="67" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="39" font-weight="900" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Key Access")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
