@@ -474,21 +474,22 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Customer: flecha dibujada en el propio control, sin depender del SVG interno de Streamlit. */
+/* Customer: selector nativo sin iconos ni capas CSS personalizadas. */
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  background-color:#FFFFFF !important;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"),
-    linear-gradient(to right, transparent calc(100% - 44px), #1769AA calc(100% - 44px)) !important;
-  background-repeat:no-repeat,no-repeat !important;
-  background-position:right 13px center, right center !important;
-  background-size:19px 19px, 44px 100% !important;
-  padding-right:48px !important;
-  box-sizing:border-box !important;
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  opacity:0 !important;
-  visibility:hidden !important;
+  display:block !important;
+  width:20px !important;
+  height:20px !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  filter:none !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
@@ -536,20 +537,6 @@ footer {{
   stroke-linecap:round !important;
   stroke-linejoin:round !important;
   opacity:1 !important;
-}}
-/* Último refuerzo de contraste para los iconos nativos de BaseWeb/Streamlit. */
-[data-baseweb="select"] svg,
-[data-baseweb="select"] svg *,
-button[aria-label*="password" i] svg,
-button[aria-label*="password" i] svg *,
-[data-testid="stTextInput"] button svg,
-[data-testid="stTextInput"] button svg * {{
-  color:#092B50 !important;
-  fill:#092B50 !important;
-  stroke:#092B50 !important;
-  filter:brightness(0) saturate(100%) !important;
-  opacity:1 !important;
-  visibility:visible !important;
 }}
 button[aria-label*="password" i],
 [data-testid="stTextInput"] button {{
