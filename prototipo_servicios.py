@@ -72,16 +72,12 @@ h1,h2,h3 {{ color:{NAVY}; }}
 .stApp input, .stApp textarea,
 .stApp [data-baseweb="input"] input,
 .stApp [data-baseweb="textarea"] textarea,
-.stApp [data-baseweb="select"] input,
-.stApp [data-baseweb="select"] div,
-.stApp [data-baseweb="select"] span,
 .stApp [data-testid="stNumberInput"] input,
 .stApp [data-testid="stDateInput"] input {{
   background-color:#FFFFFF !important;
   color:{NAVY} !important;
   -webkit-text-fill-color:{NAVY} !important;
 }}
-.stApp [data-baseweb="select"] > div,
 .stApp [data-baseweb="input"] > div,
 .stApp [data-baseweb="textarea"] > div {{
   background-color:#FFFFFF !important;
@@ -92,7 +88,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#64748B !important;
   opacity:1 !important;
 }}
-[data-testid="stSidebar"] [data-baseweb="select"] *,
 [data-testid="stSidebar"] [data-baseweb="input"] input,
 [data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
 [data-testid="stSidebar"] input,
@@ -101,7 +96,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:{NAVY} !important;
   background-color:#FFFFFF !important;
 }}
-[data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-baseweb="input"] > div,
 [data-testid="stSidebar"] [data-baseweb="textarea"] > div {{
   background-color:#FFFFFF !important;
@@ -112,7 +106,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:{NAVY} !important;
   background-color:#FFFFFF !important;
 }}
-[data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill:{NAVY} !important; }}
 [data-testid="stSidebar"] .stButton button[kind="primary"] {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
@@ -152,7 +145,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-.stApp [data-baseweb="select"] [data-testid="stMarkdownContainer"] *,
 .stApp [data-baseweb="popover"] *,
 .stApp [role="listbox"] *,
 .stApp [role="option"] * {{
@@ -160,7 +152,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
   -webkit-text-fill-color:#092B50 !important;
 }}
 .stApp input, .stApp textarea,
-.stApp [data-baseweb="select"] input {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
@@ -191,7 +182,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
 }}
 [data-testid="stSidebar"] input,
 [data-testid="stSidebar"] textarea,
-[data-testid="stSidebar"] [data-baseweb="select"] *,
 [data-testid="stSidebar"] [role="option"] * {{
   background:#FFFFFF !important;
   color:#092B50 !important;
@@ -217,8 +207,6 @@ h1,h2,h3 {{ color:{NAVY}; }}
 .stApp [data-testid="stSidebar"] textarea,
 .stApp [data-testid="stSidebar"] [data-baseweb="input"] input,
 .stApp [data-testid="stSidebar"] [data-baseweb="textarea"] textarea,
-.stApp [data-testid="stSidebar"] [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
 .stApp [data-testid="stSidebar"] [role="listbox"],
 .stApp [data-testid="stSidebar"] [role="option"],
 .stApp [data-testid="stSidebar"] [role="option"] * {{
@@ -366,11 +354,8 @@ footer {{
 /* Campos de captura: blanco con texto azul marino, también en la barra lateral. */
 .stApp input,
 .stApp textarea,
-.stApp [data-baseweb="select"] input,
-.stApp [data-baseweb="select"] [role="combobox"],
 .stApp [data-baseweb="input"] > div,
 .stApp [data-baseweb="textarea"] > div,
-.stApp [data-baseweb="select"] > div {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
@@ -562,12 +547,9 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: flecha dibujada en el contenedor real del select, no en su div interno. */
+/* CUSTOMER: estilos exclusivos del selectbox con key login_customer. */
 .stApp .st-key-login_customer [data-baseweb="select"] {{
-  position:relative !important;
   width:100% !important;
-  background:#D63384 !important;
-  border-radius:9px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
   min-height:50px !important;
@@ -577,7 +559,6 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
-  padding-right:46px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"],
 .stApp .st-key-login_customer [data-baseweb="select"] input,
@@ -586,29 +567,23 @@ button[aria-label*="password" i],
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
+/* Se conserva el chevron nativo: blanco y visible solo en Customer. */
 .stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:none !important;
-  visibility:hidden !important;
-  opacity:0 !important;
-}}
-/* Chevron blanco centrado, independiente del SVG que Streamlit vuelve a pintar. */
-.stApp .st-key-login_customer [data-baseweb="select"]::after {{
-  content:"" !important;
-  position:absolute !important;
   display:block !important;
-  width:10px !important;
-  height:10px !important;
-  right:18px !important;
-  top:50% !important;
-  margin-top:-7px !important;
-  border-right:3px solid #FFFFFF !important;
-  border-bottom:3px solid #FFFFFF !important;
-  transform:rotate(45deg) !important;
-  background:transparent !important;
-  opacity:1 !important;
   visibility:visible !important;
-  pointer-events:none !important;
-  z-index:999 !important;
+  opacity:1 !important;
+  width:20px !important;
+  height:20px !important;
+  color:#FFFFFF !important;
+  fill:none !important;
+  stroke:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] svg path,
+.stApp .st-key-login_customer [data-baseweb="select"] svg polyline,
+.stApp .st-key-login_customer [data-baseweb="select"] svg line {{
+  fill:none !important;
+  stroke:#FFFFFF !important;
+  stroke-width:2.5px !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
