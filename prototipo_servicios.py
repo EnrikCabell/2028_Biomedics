@@ -564,17 +564,15 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma tipográfico SC dentro de un heptágono de siete lados">
-  <path d="M160 13 L265 59 L289 169 L220 258 L100 258 L31 169 L55 59 Z"
-        fill="none" stroke="#243F59" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M73 88 H247 M73 192 H247" stroke="#243F59" stroke-width="2" opacity=".28"/>
-  <text x="143" y="181" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="142"
-        font-weight="700" fill="#E94D9B">S</text>
-  <text x="207" y="181" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="142"
-        font-weight="700" fill="#3698D4">C</text>
-  <path d="M153 92 L169 92 L169 190 L153 190 Z" fill="#243F59"/>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC tipográfico integrado en un heptágono de siete lados">
+  <path d="M160 15 L265 60 L287 170 L218 259 L102 259 L33 170 L55 60 Z"
+        fill="#173B61"/>
+  <path d="M160 27 L255 67 L275 166 L211 247 L109 247 L45 166 L65 67 Z"
+        fill="#F7FAFD"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="132" letter-spacing="-16">
+    <text x="69" y="183" fill="#E84F9D">S</text>
+    <text x="140" y="183" fill="#3698D4">C</text>
+  </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -655,17 +653,15 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma tipográfico SC dentro de un heptágono de siete lados">
-  <path d="M160 13 L265 59 L289 169 L220 258 L100 258 L31 169 L55 59 Z"
-        fill="none" stroke="#243F59" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M73 88 H247 M73 192 H247" stroke="#243F59" stroke-width="2" opacity=".28"/>
-  <text x="143" y="181" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="142"
-        font-weight="700" fill="#E94D9B">S</text>
-  <text x="207" y="181" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="142"
-        font-weight="700" fill="#3698D4">C</text>
-  <path d="M153 92 L169 92 L169 190 L153 190 Z" fill="#243F59"/>
+  <div class="hero-brand"><svg viewBox="0 0 320 280" role="img" aria-label="Monograma SC tipográfico integrado en un heptágono de siete lados">
+  <path d="M160 15 L265 60 L287 170 L218 259 L102 259 L33 170 L55 60 Z"
+        fill="#173B61"/>
+  <path d="M160 27 L255 67 L275 166 L211 247 L109 247 L45 166 L65 67 Z"
+        fill="#F7FAFD"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="132" letter-spacing="-16">
+    <text x="69" y="183" fill="#E84F9D">S</text>
+    <text x="140" y="183" fill="#3698D4">C</text>
+  </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
