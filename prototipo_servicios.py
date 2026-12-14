@@ -474,26 +474,58 @@ footer {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
 }}
-/* Flecha de Customer e icono de mostrar contraseña: azul marino visible. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg,
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg *,
-.stApp [data-testid="stTextInput"] button,
-.stApp [data-testid="stTextInput"] button svg,
-.stApp [data-testid="stTextInput"] button svg *,
-.stApp [data-baseweb="input"] button,
-.stApp [data-baseweb="input"] button svg,
-.stApp [data-baseweb="input"] button svg * {{
+/* Flecha del selector Customer: oscura y definida sobre blanco. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] svg {{
   color:#092B50 !important;
   fill:#092B50 !important;
-  stroke:#092B50 !important;
-  -webkit-text-fill-color:#092B50 !important;
+  stroke:none !important;
   opacity:1 !important;
-  visibility:visible !important;
+  width:16px !important;
+  height:16px !important;
 }}
-.stApp [data-testid="stTextInput"] button,
-.stApp [data-baseweb="input"] button {{
-  background:#FFFFFF !important;
-  border:1px solid #D5E0EA !important;
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"] svg path {{
+  fill:#092B50 !important;
+  stroke:none !important;
+}}
+/* Botón de visibilidad de contraseña: centrado, compacto y con trazo limpio. */
+.stApp [data-testid="stPasswordInput"] button,
+.stApp [data-testid="stTextInput"] button[aria-label*="password"],
+.stApp [data-testid="stTextInput"] button[aria-label*="Password"] {{
+  width:40px !important;
+  min-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  padding:0 !important;
+  margin:0 4px 0 0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:#092B50 !important;
+  opacity:1 !important;
+}}
+.stApp [data-testid="stPasswordInput"] button svg,
+.stApp [data-testid="stTextInput"] button[aria-label*="password"] svg,
+.stApp [data-testid="stTextInput"] button[aria-label*="Password"] svg {{
+  width:19px !important;
+  height:19px !important;
+  display:block !important;
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:1.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}}
+.stApp [data-testid="stPasswordInput"] button svg *,
+.stApp [data-testid="stTextInput"] button[aria-label*="password"] svg *,
+.stApp [data-testid="stTextInput"] button[aria-label*="Password"] svg * {{
+  fill:none !important;
+  stroke:#092B50 !important;
+  stroke-width:1.8px !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
 }}
 </style>
 """, unsafe_allow_html=True)
