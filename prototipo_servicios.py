@@ -593,6 +593,18 @@ button[aria-label*="password" i],
 }}
 
 
+/* Indicador de apertura Customer: flecha dibujada en el extremo derecho del campo. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  background-color:#FFFFFF !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23092B50' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:right 12px center !important;
+  background-size:19px 19px !important;
+  padding-right:38px !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div > div:last-child {{
+  padding-right:22px !important;
+}}
 </style>
 """, unsafe_allow_html=True)
 
