@@ -567,10 +567,12 @@ with st.sidebar:
     st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 330 390" role="img" aria-label="Monograma SC con el costado derecho del heptágono abierto para dar espacio a la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F08ABF"/>
-      <stop offset="1" stop-color="#D92F83"/>
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
+  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
+        fill="none" stroke="#E84F9D" stroke-width="19" stroke-linejoin="miter"/>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
   <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
@@ -662,10 +664,12 @@ st.markdown(f"""
   <div class="hero-brand"><svg viewBox="0 0 330 390" role="img" aria-label="Monograma SC con el costado derecho del heptágono abierto para dar espacio a la C">
   <defs>
     <linearGradient id="silcabFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F08ABF"/>
-      <stop offset="1" stop-color="#D92F83"/>
+      <stop offset="0" stop-color="#102A45"/>
+      <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
   </defs>
+  <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
+        fill="none" stroke="#E84F9D" stroke-width="19" stroke-linejoin="miter"/>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         fill="none" stroke="url(#silcabFrame)" stroke-width="13" stroke-linejoin="miter"/>
   <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
