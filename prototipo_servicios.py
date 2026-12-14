@@ -281,9 +281,9 @@ footer {{visibility:hidden;}}
 .hero::after {{ right:-43px;bottom:-43px; }}
 
 /* Contraste definitivo: cada superficie usa texto de alto contraste. */
-.stApp [data-testid="stSidebar"] {
+.stApp [data-testid="stSidebar"] {{
   background:linear-gradient(180deg,#092B50,#123B78) !important;
-}
+}}
 .stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
 .stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
 .stApp [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
@@ -291,10 +291,10 @@ footer {{visibility:hidden;}}
 .stApp [data-testid="stSidebar"] label,
 .stApp [data-testid="stSidebar"] .stCaption,
 .stApp [data-testid="stSidebar"] [data-testid="stRadio"] *,
-.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] * {
+.stApp [data-testid="stSidebar"] [data-testid="stCheckbox"] * {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
-}
+}}
 /* Campos de captura: blanco con texto azul marino, también en la barra lateral. */
 .stApp input,
 .stApp textarea,
@@ -302,43 +302,43 @@ footer {{visibility:hidden;}}
 .stApp [data-baseweb="select"] [role="combobox"],
 .stApp [data-baseweb="input"] > div,
 .stApp [data-baseweb="textarea"] > div,
-.stApp [data-baseweb="select"] > div {
+.stApp [data-baseweb="select"] > div {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 .stApp input::placeholder,
-.stApp textarea::placeholder {
+.stApp textarea::placeholder {{
   color:#52677D !important;
   -webkit-text-fill-color:#52677D !important;
   opacity:1 !important;
-}
+}}
 .stApp [data-baseweb="popover"] *,
 .stApp [role="listbox"],
 .stApp [role="option"],
-.stApp [role="option"] * {
+.stApp [role="option"] * {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 /* Botón azul rey: texto blanco. Los botones secundarios son blancos con texto oscuro. */
 .stApp .stButton button[kind="primary"],
 .stApp [data-testid="stFormSubmitButton"] button,
 .stApp button[kind="primaryFormSubmit"],
-.stApp [data-testid="stDownloadButton"] button[kind="primary"] {
+.stApp [data-testid="stDownloadButton"] button[kind="primary"] {{
   background:#123B78 !important;
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   border:1px solid #123B78 !important;
   opacity:1 !important;
-}
+}}
 .stApp .stButton button:not([kind="primary"]),
-.stApp [data-testid="stDownloadButton"] button:not([kind="primary"]) {
+.stApp [data-testid="stDownloadButton"] button:not([kind="primary"]) {{
   background:#FFFFFF !important;
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
   border:1px solid #8AA6BF !important;
-}
+}}
 /* Textos de contenido sobre las superficies claras del área de trabajo. */
 .stApp [data-testid="stWidgetLabel"],
 .stApp [data-testid="stWidgetLabel"] *,
@@ -348,28 +348,28 @@ footer {{visibility:hidden;}}
 .stApp [data-testid="stMetricLabel"],
 .stApp [data-testid="stMetricValue"],
 .stApp [data-testid="stMetricDelta"],
-.stApp h1, .stApp h2, .stApp h3 {
+.stApp h1, .stApp h2, .stApp h3 {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
+}}
 .stApp [data-testid="stAlert"],
-.stApp [data-testid="stNotification"] {
+.stApp [data-testid="stNotification"] {{
   background:#EAF4FC !important;
   border:1px solid #B9D9EF !important;
-}
+}}
 .stApp [data-testid="stAlert"] *,
-.stApp [data-testid="stNotification"] * {
+.stApp [data-testid="stNotification"] * {{
   color:#092B50 !important;
   -webkit-text-fill-color:#092B50 !important;
-}
-.stApp [data-testid="stMetric"] {
+}}
+.stApp [data-testid="stMetric"] {{
   background:#FFFFFF !important;
   color:#092B50 !important;
-}
+}}
 .stApp [data-testid="stDataFrame"],
-.stApp [data-testid="stDataEditor"] {
+.stApp [data-testid="stDataEditor"] {{
   color:#092B50 !important;
-}
+}}
 
 
 /* El encabezado conserva texto blanco sobre su fondo azul rey. */
@@ -564,7 +564,7 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: S rosa y C azul formadas por cuadros de colores dentro de un heptágono"><path d="M14 8 L106 8 L119 37 L94 79 L60 112 L26 79 L1 37 Z" fill="none" stroke="#8CCBF0" stroke-width="3.4" stroke-linejoin="round"/><rect x="34.4" y="28" width="4.8" height="5.5" rx="0.6" fill="#F46BB6"/><rect x="69.4" y="28" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="39.8" y="28" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="74.8" y="28" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/><rect x="45.2" y="28" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="80.2" y="28" width="4.8" height="5.5" rx="0.6" fill="#4DAFEF"/><rect x="50.6" y="28" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="85.6" y="28" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="29" y="34.2" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="64" y="34.2" width="4.8" height="5.5" rx="0.6" fill="#4DAFEF"/><rect x="29" y="40.4" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="64" y="40.4" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="64" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="34.4" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="39.8" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="45.2" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="64" y="52.8" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/><rect x="50.6" y="52.8" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="64" y="59" width="4.8" height="5.5" rx="0.6" fill="#75CCFF"/><rect x="50.6" y="59" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="29" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="34.4" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="69.4" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="39.8" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="74.8" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#75CCFF"/><rect x="45.2" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FF8FC7"/><rect x="80.2" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="85.6" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: letras S rosa y C azul formadas por cuadros de colores dentro del heptágono"><path d="M14 8 L106 8 L119 37 L94 79 L60 112 L26 79 L1 37 Z" fill="none" stroke="#8CCBF0" stroke-width="3.4" stroke-linejoin="round"/><rect x="25" y="25" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="30.2" y="25" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="71.2" y="25" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="35.4" y="25" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="76.4" y="25" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="40.6" y="25" width="4.4" height="5.8" rx="0.65" fill="#FF9BCF"/><rect x="81.6" y="25" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/><rect x="45.8" y="25" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="86.8" y="25" width="4.4" height="5.8" rx="0.65" fill="#75CCFF"/><rect x="25" y="32.2" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="66" y="32.2" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="25" y="39.4" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="66" y="39.4" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="25" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#FF9BCF"/><rect x="66" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/><rect x="30.2" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="35.4" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="40.6" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="66" y="53.8" width="4.4" height="5.8" rx="0.65" fill="#75CCFF"/><rect x="45.8" y="53.8" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="66" y="61" width="4.4" height="5.8" rx="0.65" fill="#9BDEFF"/><rect x="45.8" y="61" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="25" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="30.2" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="71.2" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#9BDEFF"/><rect x="35.4" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="76.4" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="40.6" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="81.6" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="86.8" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
@@ -650,7 +650,7 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: S rosa y C azul formadas por cuadros de colores dentro de un heptágono"><path d="M14 8 L106 8 L119 37 L94 79 L60 112 L26 79 L1 37 Z" fill="none" stroke="#8CCBF0" stroke-width="3.4" stroke-linejoin="round"/><rect x="34.4" y="28" width="4.8" height="5.5" rx="0.6" fill="#F46BB6"/><rect x="69.4" y="28" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="39.8" y="28" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="74.8" y="28" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/><rect x="45.2" y="28" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="80.2" y="28" width="4.8" height="5.5" rx="0.6" fill="#4DAFEF"/><rect x="50.6" y="28" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="85.6" y="28" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="29" y="34.2" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="64" y="34.2" width="4.8" height="5.5" rx="0.6" fill="#4DAFEF"/><rect x="29" y="40.4" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="64" y="40.4" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="64" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="34.4" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="39.8" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="45.2" y="46.6" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="64" y="52.8" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/><rect x="50.6" y="52.8" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="64" y="59" width="4.8" height="5.5" rx="0.6" fill="#75CCFF"/><rect x="50.6" y="59" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="29" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FFB0D8"/><rect x="34.4" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#E95CA8"/><rect x="69.4" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#3998E0"/><rect x="39.8" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FF9BCF"/><rect x="74.8" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#75CCFF"/><rect x="45.2" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#FF8FC7"/><rect x="80.2" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#9BDEFF"/><rect x="85.6" y="65.2" width="4.8" height="5.5" rx="0.6" fill="#68C8F5"/></svg></div>
+  <div class="hero-brand"><svg viewBox="0 0 120 120" role="img" aria-label="Logotipo SILCAB: letras S rosa y C azul formadas por cuadros de colores dentro del heptágono"><path d="M14 8 L106 8 L119 37 L94 79 L60 112 L26 79 L1 37 Z" fill="none" stroke="#8CCBF0" stroke-width="3.4" stroke-linejoin="round"/><rect x="25" y="25" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="30.2" y="25" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="71.2" y="25" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="35.4" y="25" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="76.4" y="25" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="40.6" y="25" width="4.4" height="5.8" rx="0.65" fill="#FF9BCF"/><rect x="81.6" y="25" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/><rect x="45.8" y="25" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="86.8" y="25" width="4.4" height="5.8" rx="0.65" fill="#75CCFF"/><rect x="25" y="32.2" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="66" y="32.2" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="25" y="39.4" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="66" y="39.4" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="25" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#FF9BCF"/><rect x="66" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/><rect x="30.2" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="35.4" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="40.6" y="46.6" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="66" y="53.8" width="4.4" height="5.8" rx="0.65" fill="#75CCFF"/><rect x="45.8" y="53.8" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="66" y="61" width="4.4" height="5.8" rx="0.65" fill="#9BDEFF"/><rect x="45.8" y="61" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="25" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="30.2" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#F46BB6"/><rect x="71.2" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#9BDEFF"/><rect x="35.4" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#FFB0D8"/><rect x="76.4" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#68C8F5"/><rect x="40.6" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#E95CA8"/><rect x="81.6" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#4DAFEF"/><rect x="86.8" y="68.2" width="4.4" height="5.8" rx="0.65" fill="#3998E0"/></svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
   <p>Control y seguimiento de servicios · Registro · Asignación automática · Laboratorio · Supervisión · Historial</p>
