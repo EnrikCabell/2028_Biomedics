@@ -564,26 +564,10 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico vertical de siete lados">
-  <path d="M110 8 L190 55 L210 185 L165 350 L55 350 L10 185 L30 55 Z"
-        fill="#102A45" stroke="#39A8E8" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M110 25 L177 65 L192 182 L153 332 L67 332 L28 182 L43 65 Z"
-        fill="#F7FAFD" stroke="#315B7C" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
-        fill="none" stroke="#70D5FF" stroke-width="3.5" stroke-linecap="round"/>
-  <g fill="#70D5FF">
-    <circle cx="110" cy="8" r="4"/><circle cx="190" cy="55" r="4"/>
-    <circle cx="210" cy="185" r="4"/><circle cx="165" cy="350" r="4"/>
-    <circle cx="55" cy="350" r="4"/><circle cx="10" cy="185" r="4"/>
-    <circle cx="30" cy="55" r="4"/>
-  </g>
-  <g fill="none" stroke="#9ACBE6" stroke-width="1.8" opacity=".9">
-    <path d="M110 31 V49 H124 M174 74 H160 V89 M194 185 H179 V200 M160 326 H145 V310 M60 326 H75 V310 M26 185 H41 V200 M46 74 H60 V89"/>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
-    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
-    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
-  </g>
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 190 130" role="img" aria-label="Monograma SC">
+  <text x="7" y="108" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-12">
+    <tspan fill="#E84F9D">S</tspan><tspan fill="#3698D4" dx="-8">C</tspan>
+  </text>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
@@ -664,26 +648,10 @@ if not tiene_permiso(permiso_vista_activa):
 st.markdown(f"""
 <div class="hero">
   <div style="font-size:11px;letter-spacing:2.5px;color:#BBDDF4;font-weight:800">PLATAFORMA DE GESTIÓN</div>
-  <div class="hero-brand"><svg viewBox="0 0 220 400" role="img" aria-label="Monograma SC en heptágono tecnológico vertical de siete lados">
-  <path d="M110 8 L190 55 L210 185 L165 350 L55 350 L10 185 L30 55 Z"
-        fill="#102A45" stroke="#39A8E8" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M110 25 L177 65 L192 182 L153 332 L67 332 L28 182 L43 65 Z"
-        fill="#F7FAFD" stroke="#315B7C" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M110 8 V25 M190 55 L177 65 M210 185 L192 182 M165 350 L153 332 M55 350 L67 332 M10 185 L28 182 M30 55 L43 65"
-        fill="none" stroke="#70D5FF" stroke-width="3.5" stroke-linecap="round"/>
-  <g fill="#70D5FF">
-    <circle cx="110" cy="8" r="4"/><circle cx="190" cy="55" r="4"/>
-    <circle cx="210" cy="185" r="4"/><circle cx="165" cy="350" r="4"/>
-    <circle cx="55" cy="350" r="4"/><circle cx="10" cy="185" r="4"/>
-    <circle cx="30" cy="55" r="4"/>
-  </g>
-  <g fill="none" stroke="#9ACBE6" stroke-width="1.8" opacity=".9">
-    <path d="M110 31 V49 H124 M174 74 H160 V89 M194 185 H179 V200 M160 326 H145 V310 M60 326 H75 V310 M26 185 H41 V200 M46 74 H60 V89"/>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
-    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
-    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
-  </g>
+  <div class="hero-brand"><svg viewBox="0 0 190 130" role="img" aria-label="Monograma SC">
+  <text x="7" y="108" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-12">
+    <tspan fill="#E84F9D">S</tspan><tspan fill="#3698D4" dx="-8">C</tspan>
+  </text>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
   <div class="hero-ornament"><span></span><i></i><span></span></div>
