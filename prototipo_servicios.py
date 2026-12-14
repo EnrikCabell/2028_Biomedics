@@ -579,7 +579,7 @@ with st.sidebar:
     <text x="150" y="143" font-size="126" fill="#E84F9D">S</text>
     <text x="150" y="247" font-size="126" fill="#3698D4">C</text>
   </g>
-  <path d="M150 139 L150 151" stroke="#E84F9D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M111 137 C132 141 166 150 190 158" fill="none" stroke="#70D5FF" stroke-width="9" stroke-linecap="round"/>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
     if autenticacion_activa:
