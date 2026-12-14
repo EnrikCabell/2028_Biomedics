@@ -570,9 +570,7 @@ with st.sidebar:
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
-    <clipPath id="silcabSOverlapSidebar">
-      <text x="82" y="222" font-family="Arial, Helvetica, sans-serif" font-size="184" font-weight="800" letter-spacing="-15">S</text>
-    </clipPath>
+    <clipPath id="silcabWeaveSidebar"><rect x="142" y="148" width="48" height="58"/></clipPath>
   </defs>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         transform="translate(-19.8 -23.4) scale(1.12)"
@@ -582,9 +580,9 @@ with st.sidebar:
   <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
         fill="none" stroke="#F6B5D5" stroke-width="2.5" opacity=".9" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
-    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
     <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12">C</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".92" clip-path="url(#silcabSOverlapSidebar)" style="mix-blend-mode:multiply">C</text>
+    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" clip-path="url(#silcabWeaveSidebar)" style="mix-blend-mode:multiply">C</text>
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
@@ -672,9 +670,7 @@ st.markdown(f"""
       <stop offset="0" stop-color="#102A45"/>
       <stop offset="1" stop-color="#3698D4"/>
     </linearGradient>
-    <clipPath id="silcabSOverlapHero">
-      <text x="82" y="222" font-family="Arial, Helvetica, sans-serif" font-size="184" font-weight="800" letter-spacing="-15">S</text>
-    </clipPath>
+    <clipPath id="silcabWeaveHero"><rect x="142" y="148" width="48" height="58"/></clipPath>
   </defs>
   <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z"
         transform="translate(-19.8 -23.4) scale(1.12)"
@@ -684,9 +680,9 @@ st.markdown(f"""
   <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z"
         fill="none" stroke="#F6B5D5" stroke-width="2.5" opacity=".9" stroke-linejoin="miter"/>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
-    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
     <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12">C</text>
-    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" opacity=".92" clip-path="url(#silcabSOverlapHero)" style="mix-blend-mode:multiply">C</text>
+    <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
+    <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" clip-path="url(#silcabWeaveHero)" style="mix-blend-mode:multiply">C</text>
   </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
