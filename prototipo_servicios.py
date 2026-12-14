@@ -562,17 +562,14 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: reglas aisladas para el selector de acceso.
-   Se conserva la flecha SVG nativa de Streamlit; no se dibuja una segunda flecha. */
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"],
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] {{
+/* CUSTOMER: selector de acceso. Se apunta al testid del widget, no a clases generadas por key. */
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] {{
   position:relative !important;
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -582,34 +579,34 @@ button[aria-label*="password" i],
   border:2px solid #8A174F !important;
   border-radius:9px !important;
   box-shadow:none !important;
-  padding-right:12px !important;
+  padding-right:42px !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] span,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] span {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] svg,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
+  content:"" !important;
+  position:absolute !important;
+  z-index:99 !important;
+  right:17px !important;
+  top:50% !important;
+  width:11px !important;
+  height:11px !important;
+  border-right:3px solid #FFFFFF !important;
+  border-bottom:3px solid #FFFFFF !important;
+  transform:translateY(-70%) rotate(45deg) !important;
   display:block !important;
-  visibility:visible !important;
+  pointer-events:none !important;
   opacity:1 !important;
-  color:#FFFFFF !important;
-  fill:#FFFFFF !important;
-  stroke:#FFFFFF !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] svg path,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"] svg path {{
-  fill:#FFFFFF !important;
-  stroke:#FFFFFF !important;
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+  opacity:0 !important;
 }}
-.stApp [data-testid="stSidebar"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div,
-.stApp [data-testid="stMain"] [data-testid="stForm"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
