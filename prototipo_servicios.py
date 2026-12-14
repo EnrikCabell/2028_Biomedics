@@ -460,8 +460,8 @@ if entorno_silcab == "production" and not autenticacion_activa:
     st.stop()
 
 with st.sidebar:
-    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 100" role="img" aria-label="Logotipo SILCAB: símbolo geométrico de siete lados con monograma SC"><path d="M18 12 L78 5 L108 34 L101 70 L67 94 L27 86 L5 48 Z" fill="none" stroke="#8CCBF0" stroke-width="3.1" stroke-linejoin="round"/><path d="M52 28 C44 23 31 27 30 38 C29 47 43 49 51 53 C61 58 56 71 45 74 C37 76 29 72 25 67" fill="none" stroke="#FF8FC7" stroke-width="4" stroke-linecap="round"/><path d="M91 34 C85 27 72 27 66 36 C58 48 62 66 74 71 C81 74 88 71 93 65" fill="none" stroke="#75CCFF" stroke-width="4" stroke-linecap="round"/></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
-    st.markdown("### Key Access")
+    st.markdown("""<div class="brand"><div class="brand-mark"><svg viewBox="0 0 120 100" role="img" aria-label="Logotipo SILCAB: heptágono sencillo con letras SC"><path d="M20 8 H80 L106 35 L96 73 L62 92 L25 83 L6 47 Z" fill="none" stroke="#8CCBF0" stroke-width="3.2" stroke-linejoin="round"/><text x="43" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#FF8FC7">S</text><text x="76" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#75CCFF">C</text></svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
+    st.markdown("### Acceso")
     if autenticacion_activa:
         if st.session_state.get("silcab_usuario") not in usuarios_configurados:
             st.session_state.pop("silcab_usuario", None)
@@ -472,7 +472,7 @@ with st.sidebar:
                     options=customers_disponibles,
                     index=0,
                 )
-                clave_login = st.text_input("Key", type="default")
+                clave_login = st.text_input("Key Access", type="default")
                 ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
             if ingresar:
                 cuenta = usuarios_configurados.get(usuario_login.strip(), {})
