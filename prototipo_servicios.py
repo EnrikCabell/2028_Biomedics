@@ -715,48 +715,35 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: control reconstruido visualmente en azul rey con flecha blanca de alto contraste. */
+/* CUSTOMER: selector azul rey; se conserva la flecha nativa de Streamlit. */
+.stApp .st-key-login_customer [data-testid="stSelectbox"] [data-baseweb="select"] > div,
 .stApp .st-key-login_customer [data-baseweb="select"] > div {{
-  position:relative !important;
-  min-height:44px !important;
-  padding-right:46px !important;
-  background:#123B78 !important;
+  background-color:#123B78 !important;
   border:2px solid #8CCBFF !important;
   border-radius:8px !important;
+  min-height:46px !important;
   box-shadow:none !important;
-  overflow:visible !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div * {{
+.stApp .st-key-login_customer [data-baseweb="select"],
+.stApp .st-key-login_customer [data-baseweb="select"] *,
+.stApp .st-key-login_customer [data-baseweb="select"] input {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }}
 .stApp .st-key-login_customer [data-baseweb="select"] input {{
-  background:#123B78 !important;
-  color:#FFFFFF !important;
-  -webkit-text-fill-color:#FFFFFF !important;
+  background-color:#123B78 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
-  content:"⌄" !important;
-  position:absolute !important;
-  top:50% !important;
-  right:13px !important;
-  transform:translateY(-58%) !important;
+.stApp .st-key-login_customer [data-baseweb="select"] svg,
+.stApp .st-key-login_customer [data-baseweb="select"] svg path {{
   display:block !important;
   color:#FFFFFF !important;
-  -webkit-text-fill-color:#FFFFFF !important;
-  font-family:Arial,sans-serif !important;
-  font-size:27px !important;
-  font-weight:900 !important;
-  line-height:1 !important;
+  fill:#FFFFFF !important;
+  stroke:#FFFFFF !important;
   opacity:1 !important;
   visibility:visible !important;
-  pointer-events:none !important;
-  z-index:1000 !important;
+  filter:none !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] [data-baseweb="tag"] {{
+.stApp .st-key-login_customer [data-baseweb="tag"] {{
   background:#FFFFFF !important;
   color:#092B50 !important;
 }}
