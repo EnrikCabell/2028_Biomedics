@@ -646,6 +646,37 @@ button[aria-label*="password" i],
 }}
 
 
+
+
+/* Customer: sustituye el indicador interno por una flecha CSS propia y visible. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {{
+  position:relative !important;
+  min-width:38px !important;
+  width:38px !important;
+  height:100% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#FFFFFF !important;
+  opacity:1 !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child svg {{
+  display:none !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child::after {{
+  content:"" !important;
+  display:block !important;
+  width:10px !important;
+  height:10px !important;
+  border-right:3px solid #092B50 !important;
+  border-bottom:3px solid #092B50 !important;
+  transform:rotate(45deg) translateY(-2px) !important;
+  box-sizing:border-box !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
