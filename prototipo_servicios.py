@@ -580,10 +580,9 @@ with st.sidebar:
   <g fill="none" stroke="#9ACBE6" stroke-width="1.8" opacity=".9">
     <path d="M110 31 V49 H124 M174 74 H160 V89 M194 185 H179 V200 M160 326 H145 V310 M60 326 H75 V310 M26 185 H41 V200 M46 74 H60 V89"/>
   </g>
-  <g transform="translate(-22 -38) scale(1.22 1.34)"
-     font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112" letter-spacing="-14">
-    <text x="31" y="222" fill="#E84F9D">S</text>
-    <text x="92" y="222" fill="#3698D4">C</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
+    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
+    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
@@ -681,10 +680,9 @@ st.markdown(f"""
   <g fill="none" stroke="#9ACBE6" stroke-width="1.8" opacity=".9">
     <path d="M110 31 V49 H124 M174 74 H160 V89 M194 185 H179 V200 M160 326 H145 V310 M60 326 H75 V310 M26 185 H41 V200 M46 74 H60 V89"/>
   </g>
-  <g transform="translate(-22 -38) scale(1.22 1.34)"
-     font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112" letter-spacing="-14">
-    <text x="31" y="222" fill="#E84F9D">S</text>
-    <text x="92" y="222" fill="#3698D4">C</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="112">
+    <text x="28" y="222" fill="#E84F9D" textLength="78" lengthAdjust="spacingAndGlyphs">S</text>
+    <text x="106" y="222" fill="#3698D4" textLength="86" lengthAdjust="spacingAndGlyphs">C</text>
   </g>
 </svg></div>
   <div class="hero-title"><span>SILCAB</span></div>
