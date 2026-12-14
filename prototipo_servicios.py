@@ -263,6 +263,16 @@ h1,h2,h3 {{ color:{NAVY}; }}
 }}
 
 
+
+/* Aviso de acceso: mantener texto azul oscuro y cursiva dentro de la caja blanca. */
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] p,
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] p *,
+.stApp [data-testid="stSidebar"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {{
+  color:#092B50 !important;
+  -webkit-text-fill-color:#092B50 !important;
+  font-style:italic !important;
+}}
+
 /* Aviso de acceso: caja blanca con texto azul marino legible. */
 .stApp [data-testid="stSidebar"] [data-testid="stAlert"],
 .stApp [data-testid="stSidebar"] [data-testid="stAlert"] > div {{
