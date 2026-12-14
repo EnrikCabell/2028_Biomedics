@@ -508,9 +508,33 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
+/* Customer: misma caja de icono que Key Access; ambos quedan centrados en 42 × 42 px. */
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] {{
+  min-height:42px !important;
+  height:42px !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+  min-height:42px !important;
+  height:42px !important;
+  align-items:center !important;
+}}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {{
+  width:42px !important;
+  min-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  margin:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 42px !important;
+}}
 .stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  width:18px !important;
-  height:18px !important;
+  width:20px !important;
+  height:20px !important;
+  display:block !important;
+  margin:auto !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
