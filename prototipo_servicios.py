@@ -654,7 +654,32 @@ with st.sidebar:
   </g>
 </svg></div><div><span class="brand-name">SILCAB</span><span class="brand-sub">SISTEMA DE GESTIÓN<br>Y CONTROL DE SERVICIOS</span></div></div>""", unsafe_allow_html=True)
     st.markdown("### Acceso")
-    if autenticacion_activa and st.session_state.get("silcab_usuario") in usuarios_configurados:
+    if autenticacion_activa:
+        if st.session_state.get("silcab_usuario") not in usuarios_configurados:
+            st.session_state.pop("silcab_usuario", None)
+            with st.form("silcab_login"):
+                customers_disponibles = sorted(usuarios_configurados.keys())
+                usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer")
+                clave_login = st.text_input("Key Access", type="password", placeholder="Key Access")
+                ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
+            if ingresar:
+                cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
+                hash_configurado = str(cuenta.get("password_hash", ""))
+                perfil_login = cuenta.get("perfil", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("perfil")) if usuario_login else None
+                if hash_configurado and verificar_password(clave_login, hash_configurado) and perfil_login in PERFILES:
+                    tecnicos_cuenta = cuenta.get("tecnicos", CUENTAS_BASE.get(usuario_login.strip().lower(), {}).get("tecnicos", []))
+                    tecnico_unico = str(cuenta.get("tecnico", "")).strip()
+                    if tecnico_unico and not tecnicos_cuenta:
+                        tecnicos_cuenta = [tecnico_unico]
+                    if perfil_login == "Laboratorio" and not tecnicos_cuenta:
+                        st.error("La cuenta de Laboratorio requiere el campo tecnicos en la configuración.")
+                    else:
+                        st.session_state["silcab_usuario"] = usuario_login.strip()
+                        st.rerun()
+                else:
+                    st.error("Customer o Key incorrectos.")
+            st.info("Acceso protegido por Customer y Key.")
+            st.stop()
         usuario_actual = st.session_state["silcab_usuario"]
         cuenta_actual = usuarios_configurados[usuario_actual]
         perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
@@ -695,7 +720,21 @@ with st.sidebar:
 if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuarios_configurados:
     st.session_state.pop("silcab_usuario", None)
     st.markdown("""
-    <div style="background:linear-gradient(110deg,#092B50,#123B78);padding:24px 18px;border-radius:16px;text-align:center;margin:8px 0 20px;">
+    <div style="background:linear-gradient(110deg,#092B50,#123B78);padding:18px;border-radius:16px;text-align:center;margin:8px 0 20px;">
+      <svg viewBox="-25 -22 380 435" role="img" aria-label="Logo SILCAB" style="width:88px;height:88px;display:block;margin:0 auto 8px;">
+        <defs>
+          <linearGradient id="silcabFrameMobile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102A45"/><stop offset="1" stop-color="#3698D4"/></linearGradient>
+          <clipPath id="silcabWeaveMobile"><rect x="142" y="148" width="48" height="58"/></clipPath>
+        </defs>
+        <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z" transform="translate(-19.8 -23.4) scale(1.12)" fill="none" stroke="#E84F9D" stroke-width="3.5" stroke-linejoin="miter"/>
+        <path d="M150 8 L276 8 L328 132 L296 286 L150 382 L34 286 L2 132 Z" fill="none" stroke="url(#silcabFrameMobile)" stroke-width="13" stroke-linejoin="miter"/>
+        <path d="M150 27 L265 27 L312 135 L284 278 L150 362 L46 278 L16 135 Z" fill="none" stroke="#F6B5D5" stroke-width="2.5" opacity=".9" stroke-linejoin="miter"/>
+        <g font-family="Arial, Helvetica, sans-serif" font-weight="800" isolation="isolate">
+          <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12">C</text>
+          <text x="82" y="222" font-size="184" fill="#E84F9D" letter-spacing="-15">S</text>
+          <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" clip-path="url(#silcabWeaveMobile)" style="mix-blend-mode:multiply">C</text>
+        </g>
+      </svg>
       <div style="font-size:30px;font-weight:900;letter-spacing:4px;color:#FFFFFF;">SILCAB</div>
       <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#D9EFFB;">SISTEMA DE GESTIÓN Y CONTROL DE SERVICIOS</div>
     </div>
