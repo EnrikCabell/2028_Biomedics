@@ -714,6 +714,53 @@ button[aria-label*="password" i],
   -webkit-text-fill-color:#092B50 !important;
 }}
 
+
+/* CUSTOMER: control reconstruido visualmente en azul rey con flecha blanca de alto contraste. */
+.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+  position:relative !important;
+  min-height:44px !important;
+  padding-right:46px !important;
+  background:#123B78 !important;
+  border:2px solid #8CCBFF !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div * {{
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] input {{
+  background:#123B78 !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+  display:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] > div::after {{
+  content:"⌄" !important;
+  position:absolute !important;
+  top:50% !important;
+  right:13px !important;
+  transform:translateY(-58%) !important;
+  display:block !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  font-family:Arial,sans-serif !important;
+  font-size:27px !important;
+  font-weight:900 !important;
+  line-height:1 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+  z-index:1000 !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] [data-baseweb="tag"] {{
+  background:#FFFFFF !important;
+  color:#092B50 !important;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1006,7 +1053,8 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     """, unsafe_allow_html=True)
     st.markdown("### Acceso")
     with st.form("silcab_login_main"):
-        usuario_login = st.text_input("Customer", placeholder="Customer", key="login_customer")
+        customers_disponibles = sorted(usuarios_configurados.keys())
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Customer", key="login_customer")
         clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="current-password")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
