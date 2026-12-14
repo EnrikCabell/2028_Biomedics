@@ -508,32 +508,36 @@ footer {{
   opacity:1 !important;
   visibility:visible !important;
 }}
-/* Customer: el pico se centra dentro de su propia caja, igual que el ojo de Key Access. */
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] {{
+/* Customer: conservar el chevron nativo, en azul marino y centrado en el campo. */
+.stApp .st-key-login_customer [data-baseweb="select"] {{
   position:relative !important;
   min-height:42px !important;
   height:42px !important;
   padding-right:42px !important;
 }}
-.stApp [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
-  display:none !important;
-}}
-.stApp .st-key-login_customer [data-baseweb="select"]::after {{
-  content:"" !important;
+.stApp .st-key-login_customer [data-baseweb="select"] svg {{
   position:absolute !important;
   top:50% !important;
-  right:16px !important;
-  width:10px !important;
-  height:10px !important;
-  box-sizing:border-box !important;
-  border-right:2.5px solid #092B50 !important;
-  border-bottom:2.5px solid #092B50 !important;
-  transform:translateY(-65%) rotate(45deg) !important;
-  transform-origin:center !important;
-  pointer-events:none !important;
+  right:14px !important;
+  left:auto !important;
+  width:18px !important;
+  height:18px !important;
+  display:block !important;
+  margin:0 !important;
+  transform:translateY(-50%) !important;
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  filter:brightness(0) saturate(100%) invert(13%) sepia(28%) saturate(2088%) hue-rotate(174deg) brightness(91%) contrast(98%) !important;
   opacity:1 !important;
   visibility:visible !important;
-  display:block !important;
+  pointer-events:none !important;
+}}
+.stApp .st-key-login_customer [data-baseweb="select"] svg * {{
+  color:#092B50 !important;
+  fill:#092B50 !important;
+  stroke:#092B50 !important;
+  opacity:1 !important;
 }}
 /* Key Access: botón de mostrar/ocultar con icono oscuro y centrado en el campo blanco. */
 .stApp [data-testid="stTextInput"]:has(input[type="password"]) button,
