@@ -562,14 +562,14 @@ button[aria-label*="password" i],
 }}
 
 
-/* CUSTOMER: selector rosa con indicador propio, independiente del SVG interno de Streamlit. */
-.stApp .st-key-login_customer [data-baseweb="select"] {{
+/* CUSTOMER: selector de acceso. Se apunta al testid del widget, no a clases generadas por key. */
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] {{
   position:relative !important;
   width:100% !important;
   background:#D63384 !important;
   border-radius:9px !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] > div {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
   min-height:50px !important;
   height:50px !important;
   box-sizing:border-box !important;
@@ -581,21 +581,17 @@ button[aria-label*="password" i],
   box-shadow:none !important;
   padding-right:42px !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] [role="combobox"],
-.stApp .st-key-login_customer [data-baseweb="select"] input,
-.stApp .st-key-login_customer [data-baseweb="select"] span {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] [role="combobox"],
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input,
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span {{
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   background:transparent !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"] input {{
-  caret-color:#FFFFFF !important;
-}}
-/* Indicador dibujado sobre el control completo: siempre visible, blanco y centrado verticalmente. */
-.stApp .st-key-login_customer [data-baseweb="select"]::after {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]::after {{
   content:"" !important;
   position:absolute !important;
-  z-index:20 !important;
+  z-index:99 !important;
   right:17px !important;
   top:50% !important;
   width:11px !important;
@@ -607,21 +603,14 @@ button[aria-label*="password" i],
   pointer-events:none !important;
   opacity:1 !important;
 }}
-/* Oculta únicamente la flecha interna para evitar duplicados. */
-.stApp .st-key-login_customer [data-baseweb="select"] svg {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   opacity:0 !important;
 }}
-.stApp .st-key-login_customer [data-baseweb="select"]:focus-within > div {{
+.stApp [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {{
   outline:2px solid #FFFFFF !important;
   outline-offset:2px !important;
 }}
-/* Elimina la leyenda tenue de instrucciones junto al campo de clave. */
-.stApp .st-key-login_password [data-testid="InputInstructions"],
-.stApp .st-key-login_password [data-testid="stInputInstructions"],
-.stApp [data-testid="stTextInput"] [data-testid="InputInstructions"],
-.stApp [data-testid="stTextInput"] [data-testid="stInputInstructions"] {{
-  display:none !important;
-}}
+/* Menú desplegado con contraste alto. */
 .stApp [data-baseweb="popover"] [role="listbox"] {{
   background:#FFFFFF !important;
   border:1px solid #8A174F !important;
@@ -634,6 +623,11 @@ button[aria-label*="password" i],
 }}
 .stApp [data-baseweb="popover"] [role="option"]:hover {{
   background:#FCE4F0 !important;
+}}
+/* Oculta las instrucciones tenues que acompañan la clave. */
+.stApp [data-testid="stTextInput"] [data-testid="InputInstructions"],
+.stApp [data-testid="stTextInput"] [data-testid="stInputInstructions"] {{
+  display:none !important;
 }}
 </style>
 """, unsafe_allow_html=True)
