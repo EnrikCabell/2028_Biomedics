@@ -796,7 +796,7 @@ with st.sidebar:
                         st.session_state["silcab_usuario"] = usuario_login.strip()
                         st.rerun()
                 else:
-                    st.error("Customer o Key incorrectos.")
+                    st.error("incorrect customer/key")
             with st.container(key="access_notice"):
                 st.info("*Restricted Access by*  \n*Customer & Key*")
             st.markdown('<div style="text-align:center;font-size:10px;line-height:1.5;color:#FFFFFF;padding:8px 2px 2px;"><i style="font-weight:400;">Created and managed by</i><br><i style="font-weight:700;">Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
@@ -881,7 +881,7 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
                 st.session_state["silcab_usuario"] = usuario_login.strip()
                 st.rerun()
         else:
-            st.error("Customer o Key incorrectos.")
+            st.error("incorrect customer/key")
     with st.container(key="access_notice_main"):
         st.info("*Restricted Access by*  \n*Customer & Key*")
     st.stop()
