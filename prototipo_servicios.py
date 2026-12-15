@@ -863,8 +863,8 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
     st.markdown("### *Access*")
     with st.form("silcab_login_main"):
         customers_disponibles = sorted(usuarios_configurados.keys())
-        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer")
-        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password")
+        usuario_login = st.selectbox("Customer", options=customers_disponibles, index=None, placeholder="Selecciona Customer", key="login_customer_mobile")
+        clave_login = st.text_input("Key Access", type="password", placeholder="Key Access", autocomplete="off", key="login_password_mobile")
         ingresar = st.form_submit_button("Ingresar", type="primary", use_container_width=True)
     if ingresar:
         cuenta = usuarios_configurados.get(usuario_login.strip(), {}) if usuario_login else {}
