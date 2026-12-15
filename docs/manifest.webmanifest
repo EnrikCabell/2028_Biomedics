@@ -1,0 +1,19 @@
+{
+  "name": "SILCAB",
+  "short_name": "SILCAB",
+  "description": "Sistema de Gestión y Control de Servicios",
+  "start_url": "/2028_Biomedics/",
+  "scope": "/2028_Biomedics/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F7FA",
+  "theme_color": "#123B78",
+  "icons": [
+    {
+      "src": "/2028_Biomedics/static/silcab-icon.png",
+      "sizes": "64x73",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
