@@ -30,10 +30,10 @@ jobs:
           python - <<'PY'
           from PIL import Image
           from pathlib import Path
-          src = Image.open("docs/silcab-icon.png").convert("RGBA")
           for size in (180, 192, 512):
-              canvas = Image.new("RGBA", (size, size), "#ffffff")
+              src = Image.open("docs/silcab-icon.png").convert("RGBA")
               src.thumbnail((int(size * 0.78), int(size * 0.78)), Image.Resampling.LANCZOS)
+              canvas = Image.new("RGBA", (size, size), "#ffffff")
               canvas.alpha_composite(src, ((size - src.width)//2, (size - src.height)//2))
               canvas.convert("RGB").save(f"docs/silcab-icon-{size}.png", optimize=True)
           PY
