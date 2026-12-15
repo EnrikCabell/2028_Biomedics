@@ -47,8 +47,8 @@ st.markdown(f"""
 .brand {{ display:flex;align-items:center;gap:13px;padding:10px 0 24px; }}
 .brand-mark {{ width:68px;height:68px;min-width:68px;display:flex;align-items:center;justify-content:center;border-radius:0;background:transparent;border:0;box-shadow:none; }}
 .brand-mark svg {{ width:64px;height:64px;display:block;overflow:visible; }}
-.brand-name {{ display:block;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
-.brand-sub {{ display:block;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
+.brand-name {{ display:block;font-style:italic;font-weight:900;letter-spacing:3px;font-size:27px;line-height:1.05;color:#FFFFFF !important;text-shadow:0 2px 8px rgba(0,0,0,.25); }}
+.brand-sub {{ display:block;font-style:italic;font-size:11px;font-weight:800;letter-spacing:1.05px;color:#FFFFFF !important;margin:7px 0 0;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4); }}
 .hero {{ background:linear-gradient(110deg,{NAVY},{ROYAL} 58%,{BLUE});padding:25px 26px;border-radius:18px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;border:1px solid rgba(140,203,240,.55);box-shadow:0 8px 22px rgba(9,43,80,.16);display:flex;flex-direction:column;align-items:stretch; }}
 .hero-brand {{ display:flex;justify-content:center;align-items:center;margin:0 auto 4px;width:82px;height:82px; }}
 .hero-brand svg {{ width:82px;height:82px;display:block; }}
