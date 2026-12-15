@@ -856,8 +856,8 @@ if autenticacion_activa and st.session_state.get("silcab_usuario") not in usuari
           <text x="139" y="286" font-size="166" fill="#29C5FF" letter-spacing="-12" clip-path="url(#silcabWeaveMobile)" style="mix-blend-mode:multiply">C</text>
         </g>
       </svg>
-      <div style="font-size:30px;font-weight:900;letter-spacing:4px;color:#FFFFFF;">SILCAB</div>
-      <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#D9EFFB;">SISTEMA DE GESTIÓN Y CONTROL DE SERVICIOS</div>
+      <div style="font-size:30px;font-style:italic;font-weight:900;letter-spacing:4px;color:#FFFFFF;">SILCAB</div>
+      <div style="font-size:12px;font-style:italic;font-weight:700;letter-spacing:1px;color:#D9EFFB;">SISTEMA DE GESTIÓN Y CONTROL DE SERVICIOS</div>
     </div>
     """, unsafe_allow_html=True)
     st.markdown("### *Access*")
