@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "SILCAB",
+  "short_name": "SILCAB",
+  "description": "Sistema de Gestión y Control de Servicios",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FA",
+  "theme_color": "#123B78",
+  "icons": [
+    {
+      "src": "/app/static/silcab-icon.png",
+      "sizes": "64x73",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/static/silcab-icon.png",
+      "sizes": "64x73",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
