@@ -800,31 +800,31 @@ with st.sidebar:
             with st.container(key="access_notice"):
                 st.info("*Restricted Access by*  \n*Customer & Key*")
             st.markdown('<div style="text-align:center;font-size:10px;line-height:1.5;color:#FFFFFF;padding:8px 2px 2px;"><i style="font-weight:400;">Created and managed by</i><br><i style="font-weight:700;">Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
-            st.stop()
-        usuario_actual = st.session_state["silcab_usuario"]
-        cuenta_actual = usuarios_configurados[usuario_actual]
-        perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
-        tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
-        tecnico_unico = str(cuenta_actual.get("tecnico", "")).strip()
-        if tecnico_unico and not tecnicos_usuario:
-            tecnicos_usuario = [tecnico_unico]
-        if usuario_actual == "laboratorio" and not tecnicos_usuario:
-            tecnicos_usuario = ["Técnico A", "Raúl"]
-        elif usuario_actual == "ajustes" and not tecnicos_usuario:
-            tecnicos_usuario = ["Alberto", "Yon"]
-        elif usuario_actual == "inge" and not tecnicos_usuario:
-            tecnicos_usuario = ["Ing. Echeverría"]
-        st.write(f"**Customer:** {usuario_actual}")
-        st.caption(f"Perfil: {perfil_cuenta}")
-        areas_disponibles = [perfil_cuenta]
-        if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
-            areas_disponibles.append("Entrega")
-        perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa")
-        if perfil_cuenta == "Laboratorio":
-            st.caption("Personal asociado: " + ", ".join(tecnicos_usuario))
-        if st.button("Exit", use_container_width=True, key="silcab_exit", type="secondary"):
-            st.session_state.pop("silcab_usuario", None)
-            st.rerun()
+            else:
+            usuario_actual = st.session_state["silcab_usuario"]
+            cuenta_actual = usuarios_configurados[usuario_actual]
+            perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
+            tecnicos_usuario = list(cuenta_actual.get("tecnicos", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("tecnicos", [])))
+            tecnico_unico = str(cuenta_actual.get("tecnico", "")).strip()
+            if tecnico_unico and not tecnicos_usuario:
+                tecnicos_usuario = [tecnico_unico]
+            if usuario_actual == "laboratorio" and not tecnicos_usuario:
+                tecnicos_usuario = ["Técnico A", "Raúl"]
+            elif usuario_actual == "ajustes" and not tecnicos_usuario:
+                tecnicos_usuario = ["Alberto", "Yon"]
+            elif usuario_actual == "inge" and not tecnicos_usuario:
+                tecnicos_usuario = ["Ing. Echeverría"]
+            st.write(f"**Customer:** {usuario_actual}")
+            st.caption(f"Perfil: {perfil_cuenta}")
+            areas_disponibles = [perfil_cuenta]
+            if "ver_entrega" in MATRIZ_PERMISOS.get(perfil_cuenta, []):
+                areas_disponibles.append("Entrega")
+            perfil = st.selectbox("Acceso habilitado", areas_disponibles, key="silcab_area_activa")
+            if perfil_cuenta == "Laboratorio":
+                st.caption("Personal asociado: " + ", ".join(tecnicos_usuario))
+            if st.button("Exit", use_container_width=True, key="silcab_exit", type="secondary"):
+                st.session_state.pop("silcab_usuario", None)
+                st.rerun()
     elif not autenticacion_activa:
         perfil = st.selectbox("Vista de demostración", PERFILES)
         perfil_cuenta = perfil
