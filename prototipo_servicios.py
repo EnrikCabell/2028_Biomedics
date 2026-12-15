@@ -800,7 +800,7 @@ with st.sidebar:
             with st.container(key="access_notice"):
                 st.info("*Restricted Access by*  \n*Customer & Key*")
             st.markdown('<div style="text-align:center;font-size:10px;line-height:1.5;color:#FFFFFF;padding:8px 2px 2px;"><i style="font-weight:400;">Created and managed by</i><br><i style="font-weight:700;">Juan Enrique Cabello Vargas MSc. &amp; PhD.</i></div>', unsafe_allow_html=True)
-            else:
+        else:
             usuario_actual = st.session_state["silcab_usuario"]
             cuenta_actual = usuarios_configurados[usuario_actual]
             perfil_cuenta = cuenta_actual.get("perfil", CUENTAS_BASE.get(usuario_actual.lower(), {}).get("perfil"))
