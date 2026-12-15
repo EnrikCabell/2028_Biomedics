@@ -653,7 +653,7 @@ CUENTAS_BASE = {
 PERMISOS = {
     "ver_recepcion": "Consultar Recepción",
     "registrar_servicios": "Registrar servicios",
-    "registrar_pagos_auxiliares": "Registrar pagos de auxiliares",
+    "registrar_pagos_auxiliares": "Registrar pagos de equipo y auxiliares",
     "ver_laboratorio": "Consultar Laboratorio",
     "actualizar_laboratorio": "Actualizar estatus y reportes",
     "registrar_pagos_equipos": "Registrar pagos de equipos",
@@ -1075,7 +1075,7 @@ if perfil == "Recepción":
               correo = st.text_input("Correo electrónico", placeholder="cliente@correo.com")
               contacto = st.text_input("Contacto", placeholder="Teléfono")
               empresa_cliente = st.text_input("Empresa del cliente", placeholder="Razón social")
-              categoria = st.selectbox("Categoría del equipo", ["Auxiliares auditivos", "Equipo audiológico"])
+              categoria = st.selectbox("Categoría del equipo", ["Auxiliares auditivos", "Equipo audiológico"], format_func=lambda x: "Equipo y auxiliares auditivos" if x == "Auxiliares auditivos" else x)
               equipo = st.text_input("Equipo / auxiliar", placeholder="Marca y modelo")
           with c2:
               serial = st.text_input("Número de serie", placeholder="Número de serie")
@@ -1178,9 +1178,9 @@ if perfil == "Recepción":
                       guardar_registro(registro_pago)
                       st.success(f"Pago {pago['Folio de pago']} registrado para revisión de Cobranza.")
         else:
-            st.info("Tu perfil no tiene permiso para registrar pagos de auxiliares.")
+            st.info("Tu perfil no tiene permiso para registrar pagos de equipo y auxiliares.")
     else:
-        st.info("No hay servicios de auxiliares auditivos registrados para capturar pagos.")
+        st.info("No hay servicios de equipo y auxiliares auditivos registrados para capturar pagos.")
 
 elif perfil == "Laboratorio":
     header("LABORATORIO", "Bandeja de laboratorio", "Servicios asignados al personal técnico. La información procede de los registros de Recepción.")
@@ -1506,7 +1506,7 @@ else:
         st.markdown("#### Reglas para asignación automática")
         asignaciones = pd.DataFrame([
             ["Equipo audiológico", "Ing. Echeverría", 60], ["Equipo audiológico", "Raúl", 40],
-            ["Auxiliares (excepto cambio de tubo)", "Técnico A", 60], ["Auxiliares (excepto cambio de tubo)", "Raúl", 40],
+            ["Equipo y auxiliares (excepto cambio de tubo)", "Técnico A", 60], ["Equipo y auxiliares (excepto cambio de tubo)", "Raúl", 40],
             ["Cambio de tubo", "Alberto", 50], ["Cambio de tubo", "Yon", 50],
         ], columns=["Categoría / excepción", "Técnico", "Porcentaje"])
         st.data_editor(asignaciones, use_container_width=True, hide_index=True, disabled=True, column_config={"Porcentaje": st.column_config.NumberColumn("Porcentaje", min_value=0, max_value=100, step=5, format="%d%%")})
@@ -1541,7 +1541,7 @@ else:
         else:
             st.warning("La matriz se puede preparar en modo de demostración, pero la protección de producción exige cuentas y contraseñas en Streamlit Secrets.")
     with tab3:
-        st.markdown("**Auxiliares auditivos**")
+        st.markdown("**Equipo y auxiliares auditivos**")
         st.write(", ".join(servicios_aux))
         st.markdown("**Equipo audiológico**")
         st.write(", ".join(servicios_equipo))
