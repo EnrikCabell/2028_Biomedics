@@ -10,15 +10,15 @@
   "theme_color": "#123B78",
   "icons": [
     {
-      "src": "./silcab-icon.svg?v=10",
-      "sizes": "any",
+      "src": "./silcab-icon.svg?v=11",
+      "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./silcab-icon.png?v=10",
-      "sizes": "64x73",
-      "type": "image/png",
+      "src": "./silcab-icon.svg?v=11",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
