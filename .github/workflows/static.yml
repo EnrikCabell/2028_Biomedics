@@ -24,6 +24,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Generar iconos PWA en tamaños oficiales
+        run: |
+          python -m pip install pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          src = Image.open("docs/silcab-icon.png").convert("RGBA")
+          for size in (192, 512):
+              canvas = Image.new("RGBA", (size, size), "#ffffff")
+              src.thumbnail((int(size * 0.78), int(size * 0.78)), Image.Resampling.LANCZOS)
+              canvas.alpha_composite(src, ((size - src.width)//2, (size - src.height)//2))
+              canvas.convert("RGB").save(f"docs/silcab-icon-{size}.png", optimize=True)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./docs
