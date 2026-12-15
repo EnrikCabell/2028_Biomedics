@@ -10,10 +10,10 @@
   "theme_color": "#123B78",
   "icons": [
     {
-      "src": "./silcab-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./silcab-icon.png?v=8",
+      "sizes": "64x73",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
